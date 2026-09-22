@@ -43,7 +43,6 @@ next-env.d.ts
 # IDE
 .idea/
 
-
 # Private runtime data and local agent state
 .agents/
 .codex/
