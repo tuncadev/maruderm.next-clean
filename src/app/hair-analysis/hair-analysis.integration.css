@@ -1,0 +1,17 @@
+.hair-diagnostic__start-copy > .button--dark {
+  border-color: #242126;
+  color: #fff;
+  background: #242126;
+  box-shadow: 0 16px 34px rgba(36, 33, 38, 0.22);
+}
+
+.hair-diagnostic__start-copy > .button--dark:hover {
+  border-color: var(--hair-purple);
+  background: var(--hair-purple);
+  box-shadow: 0 18px 38px rgba(111, 67, 213, 0.28);
+}
+
+.hair-diagnostic__start-copy > .button--dark:focus-visible {
+  outline: 3px solid rgba(130, 84, 232, 0.35);
+  outline-offset: 3px;
+}

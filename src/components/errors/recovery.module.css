@@ -1,0 +1,46 @@
+.page {
+  box-sizing: border-box;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  min-height: 50vh;
+  color: #252525;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.page h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.2;
+}
+
+.page p,
+.inline p {
+  margin: 0 0 16px;
+  line-height: 1.6;
+}
+
+.inline {
+  padding: 16px;
+  margin-block: 16px;
+  border: 1px solid #d8c6c0;
+  border-radius: 8px;
+  background: #fff8f5;
+  color: #592e25;
+}
+
+.reload {
+  padding: 12px 20px;
+  min-height: 44px;
+  border: 1px solid #252525;
+  border-radius: 6px;
+  color: #fff;
+  background: #252525;
+  font: inherit;
+  cursor: pointer;
+}
+
+.reload:focus-visible {
+  outline: 3px solid #916349;
+  outline-offset: 3px;
+}

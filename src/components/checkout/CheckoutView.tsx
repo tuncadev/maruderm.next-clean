@@ -1,0 +1,368 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { useCart } from "@/components/cart/CartProvider";
+import { updateCheckoutAddressAction, selectShippingRateAction, submitCheckoutAction } from "@/app/actions/checkout";
+import NovaPoshtaPicker from "@/components/checkout/NovaPoshtaPicker";
+import { imageDimensions } from "@/lib/url";
+import type { Address } from "@/lib/cart";
+import type { NovaPoshtaCity, NovaPoshtaWarehouse } from "@/lib/novaPoshta";
+import type { BacsAccount } from "@/lib/payment";
+import { useStorefrontI18n } from "@/i18n/StorefrontI18nProvider";
+import { localizePathname } from "@/i18n/pathname";
+import RecoveryMessage from "@/components/errors/RecoveryMessage";
+import { storefrontErrorCopy } from "@/lib/storefrontError";
+
+type ShippingMethod = "nova_poshta" | "local_pickup";
+type PaymentMethod = "hutko" | "cod" | "bacs";
+
+const LATIN_LETTERS = /[a-zA-Z]/;
+
+function hasLatinChars(value: string): boolean {
+  return LATIN_LETTERS.test(value);
+}
+
+const PICKUP_ADDRESS = {
+  address1: 'просп. Полковника Гуляєва, 107/1, ТРЦ "Маяк А1", 6 поверх, офіс 602',
+  address2: "Одеський район",
+  city: "с. Лиманка",
+  state: "UA51",
+  postcode: "67809",
+};
+
+function emptyAddress(seed: { firstName: string; lastName: string; email: string }): Address {
+  return {
+    firstName: seed.firstName,
+    lastName: seed.lastName,
+    company: "",
+    address1: "",
+    address2: "",
+    city: "",
+    state: "",
+    postcode: "",
+    country: "UA",
+    email: seed.email,
+    phone: "",
+  };
+}
+
+export default function CheckoutView({
+  initialContact,
+  bacsAccount,
+}: {
+  initialContact: { firstName: string; lastName: string; email: string };
+  bacsAccount: BacsAccount | null;
+}) {
+  const { cart, ready, refresh, removeItem, pending: cartPending, error: cartError } = useCart();
+  const { locale, dictionary } = useStorefrontI18n();
+  const labels = dictionary.ui;
+  const supportedPaymentMethods: { id: PaymentMethod; title: string; description: string }[] = [
+    { id: "hutko", title: labels.cardOnline, description: labels.cardOnlineDescription },
+    { id: "cod", title: labels.cashOnDelivery, description: labels.cashOnDeliveryDescription },
+    { id: "bacs", title: labels.bankTransfer, description: labels.bankTransferDescription },
+  ];
+  const paymentMethods = cart.paymentMethods.flatMap((id) =>
+    supportedPaymentMethods.filter((method) => method.id === id),
+  );
+  const router = useRouter();
+  const [form, setForm] = useState<Address>(() => emptyAddress(initialContact));
+  const [patronymic, setPatronymic] = useState("");
+  const [shippingMethod, setShippingMethod] = useState<ShippingMethod>("nova_poshta");
+  const [selectedPaymentMethod, setPaymentMethod] = useState<PaymentMethod | null>(null);
+  const paymentMethod = paymentMethods.find((method) => method.id === selectedPaymentMethod)?.id
+    ?? paymentMethods[0]?.id;
+  const [npCity, setNpCity] = useState<NovaPoshtaCity | null>(null);
+  const [npWarehouse, setNpWarehouse] = useState<NovaPoshtaWarehouse | null>(null);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  function setField(field: keyof Address, value: string) {
+    setForm((current) => ({ ...current, [field]: value }));
+  }
+
+  const requiresCyrillicName = shippingMethod === "nova_poshta";
+  const firstNameHasLatin = requiresCyrillicName && hasLatinChars(form.firstName);
+  const lastNameHasLatin = requiresCyrillicName && hasLatinChars(form.lastName);
+  const patronymicHasLatin = requiresCyrillicName && hasLatinChars(patronymic);
+  const hasNameError = firstNameHasLatin || lastNameHasLatin || patronymicHasLatin;
+
+  async function handleSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    setError(null);
+
+    if (shippingMethod === "nova_poshta" && (!npCity || !npWarehouse)) {
+      setError(labels.chooseNpLocation);
+      return;
+    }
+
+    if (hasNameError) {
+      setError(labels.cyrillicNameError);
+      return;
+    }
+
+    setPending(true);
+
+    try {
+      const lastName = patronymic.trim() ? `${form.lastName} ${patronymic.trim()}` : form.lastName;
+      const address: Address =
+        shippingMethod === "nova_poshta"
+          ? {
+              ...form,
+              lastName,
+              city: npCity?.name ?? "",
+              address1: npWarehouse?.name ?? "",
+              address2: "",
+              state: npCity?.state ?? "",
+              postcode: "",
+              country: "UA",
+            }
+          : { ...form, lastName, ...PICKUP_ADDRESS, country: "UA" };
+
+      const updatedCart = await updateCheckoutAddressAction({ billing: address, shipping: address });
+
+      const ratePrefix = shippingMethod === "nova_poshta" ? "nova_poshta_shipping" : "local_pickup";
+      const rate = updatedCart.shippingRates.find((item) => item.rateId.startsWith(ratePrefix));
+
+      if (!rate) {
+        setError(labels.unavailableShipping);
+        return;
+      }
+
+      const cartWithShipping = await selectShippingRateAction(rate.rateId);
+      if (!paymentMethod || !cartWithShipping.paymentMethods.includes(paymentMethod)) {
+        await refresh();
+        setError(labels.unavailablePayment);
+        return;
+      }
+      const cookieLanguage = document.cookie.match(/(?:^|;\s*)maruderm_locale=(uk|ru)(?:;|$)/)?.[1];
+      const language: "uk" | "ru" = cookieLanguage === "ru" ? "ru" : "uk";
+      const result = await submitCheckoutAction({
+        billing: address,
+        shipping: address,
+        paymentMethod,
+        language,
+        novaPoshta: shippingMethod === "nova_poshta" && npCity && npWarehouse
+          ? { cityRef: npCity.ref, warehouseRef: npWarehouse.ref }
+          : undefined,
+      });
+
+      if (paymentMethod === "hutko" && result.redirectUrl) {
+        window.location.assign(result.redirectUrl);
+        return;
+      }
+
+      await refresh();
+      router.push(
+        `${localizePathname("/checkout/success", locale)}?orderNumber=${result.orderNumber}&total=${encodeURIComponent(cartWithShipping.totalHtml)}`,
+      );
+    } catch {
+      setError(storefrontErrorCopy[locale].message);
+      await refresh();
+    } finally {
+      setPending(false);
+    }
+  }
+
+  if (ready && cart.items.length === 0 && cartError) return <RecoveryMessage locale={locale} />;
+
+  if (ready && cart.items.length === 0) {
+    return (
+      <div className="cart-page__empty">
+        <p>{dictionary.cart.empty}</p>
+        <Link className="button button--dark" href={localizePathname("/catalog", locale)}>
+          {labels.goToCatalog}
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="checkout-layout">
+      <form className="checkout-form" onSubmit={handleSubmit}>
+        <section className="account-form-card" data-analytics-checkout-step="contact">
+          <h2>{labels.contactDetails}</h2>
+          <div className="account-fields">
+            <label>
+              <span>{labels.firstName}</span>
+              <input
+                type="text"
+                required
+                className={firstNameHasLatin ? "is-invalid" : undefined}
+                value={form.firstName}
+                onChange={(event) => setField("firstName", event.target.value)}
+              />
+              {firstNameHasLatin && <small className="checkout-field-error">{labels.cyrillicNameError}</small>}
+            </label>
+            <label>
+              <span>{labels.lastName}</span>
+              <input
+                type="text"
+                required
+                className={lastNameHasLatin ? "is-invalid" : undefined}
+                value={form.lastName}
+                onChange={(event) => setField("lastName", event.target.value)}
+              />
+              {lastNameHasLatin && <small className="checkout-field-error">{labels.cyrillicNameError}</small>}
+            </label>
+            <label>
+              <span>{labels.patronymic}</span>
+              <input
+                type="text"
+                className={patronymicHasLatin ? "is-invalid" : undefined}
+                value={patronymic}
+                onChange={(event) => setPatronymic(event.target.value)}
+              />
+              {patronymicHasLatin && <small className="checkout-field-error">{labels.cyrillicNameError}</small>}
+            </label>
+            <label>
+              <span>Email</span>
+              <input
+                type="email"
+                required
+                value={form.email}
+                onChange={(event) => setField("email", event.target.value)}
+              />
+            </label>
+            <label>
+              <span>{labels.phone}</span>
+              <input
+                type="tel"
+                required
+                value={form.phone}
+                onChange={(event) => setField("phone", event.target.value)}
+              />
+            </label>
+          </div>
+        </section>
+
+        <section className="account-form-card" data-analytics-checkout-step="delivery">
+          <h2>{labels.deliveryMethod}</h2>
+          <div className="checkout-shipping-methods">
+            <label className={`checkout-shipping-method${shippingMethod === "nova_poshta" ? " is-selected" : ""}`}>
+              <input
+                type="radio"
+                name="shippingMethod"
+                checked={shippingMethod === "nova_poshta"}
+                onChange={() => setShippingMethod("nova_poshta")}
+              />
+              <span>{labels.novaPoshtaBranch}</span>
+            </label>
+            <label className={`checkout-shipping-method${shippingMethod === "local_pickup" ? " is-selected" : ""}`}>
+              <input
+                type="radio"
+                name="shippingMethod"
+                checked={shippingMethod === "local_pickup"}
+                onChange={() => setShippingMethod("local_pickup")}
+              />
+              <span>{labels.pickup}</span>
+            </label>
+          </div>
+
+          {shippingMethod === "nova_poshta" ? (
+            <NovaPoshtaPicker
+              city={npCity}
+              warehouse={npWarehouse}
+              onCityChange={setNpCity}
+              onWarehouseChange={setNpWarehouse}
+            />
+          ) : (
+            <div className="checkout-pickup-address">
+              <p>{locale === "ru" ? 'просп. Полковника Гуляева, 107/1, ТРЦ "Маяк А1", 6 этаж, офис 602' : PICKUP_ADDRESS.address1}</p>
+              <p>
+                {locale === "ru" ? "Украина" : "Україна"}, {PICKUP_ADDRESS.postcode}, {locale === "ru" ? "Одесская область, Одесский район" : `Одеська область, ${PICKUP_ADDRESS.address2}`}, {PICKUP_ADDRESS.city}
+              </p>
+            </div>
+          )}
+        </section>
+
+        <section className="account-form-card" data-analytics-checkout-step="payment">
+          <h2>{labels.paymentMethod}</h2>
+          {ready && paymentMethods.length === 0 && <p>{labels.noPaymentMethods}</p>}
+          <div className="checkout-payment-methods">
+            {paymentMethods.map((method) => (
+              <label
+                key={method.id}
+                className={`checkout-payment-method${paymentMethod === method.id ? " is-selected" : ""}`}
+              >
+                <div className="checkout-payment-method__head">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    checked={paymentMethod === method.id}
+                    onChange={() => setPaymentMethod(method.id)}
+                  />
+                  <span>{method.title}</span>
+                </div>
+                <p className="checkout-payment-method__desc">{method.description}</p>
+                {method.id === "bacs" && paymentMethod === "bacs" && bacsAccount && (
+                  <dl className="checkout-bacs-account">
+                    <div>
+                      <dt>{labels.recipient}</dt>
+                      <dd>{bacsAccount.accountName}</dd>
+                    </div>
+                    <div>
+                      <dt>{labels.bank}</dt>
+                      <dd>{bacsAccount.bankName}</dd>
+                    </div>
+                    <div>
+                      <dt>IBAN</dt>
+                      <dd>{bacsAccount.iban}</dd>
+                    </div>
+                  </dl>
+                )}
+              </label>
+            ))}
+          </div>
+        </section>
+
+        {cartError || error === storefrontErrorCopy[locale].message
+          ? <RecoveryMessage locale={locale} />
+          : error && <p className="auth-form__error" role="alert">{error}</p>}
+
+        <button
+          className="button button--dark checkout-submit"
+          type="submit"
+          data-analytics-checkout-step="confirmation"
+          disabled={!ready || cartPending || pending || hasNameError}
+        >
+          {pending ? labels.processingOrder : `${labels.confirmOrder} · ${cart.totalHtml}`}
+        </button>
+      </form>
+
+      <aside className="cart-summary checkout-summary">
+        <div className="checkout-summary__heading">
+          <h2>{labels.yourOrder}</h2>
+          <Link href={localizePathname("/cart", locale)}>{labels.editCart}</Link>
+        </div>
+        <div className="checkout-summary__items">
+          {cart.items.map((item) => (
+            <div className="checkout-summary__item" key={item.key}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={item.image} alt={item.name} {...imageDimensions(item.image)} />
+              <div>
+                <span>{item.name}</span>
+                <small>{item.quantity} {labels.unitsShort}</small>
+              </div>
+              <strong>{item.lineTotalHtml}</strong>
+              <button
+                type="button"
+                className="checkout-summary__remove"
+                aria-label={`${labels.remove} ${item.name} ${labels.removeFromOrder}`}
+                disabled={cartPending}
+                onClick={() => removeItem(item.key)}
+              >
+                ×
+              </button>
+            </div>
+          ))}
+        </div>
+        <div className="cart-summary__row">
+          <span>{labels.goods} ({cart.itemsCount})</span>
+          <strong>{cart.totalHtml}</strong>
+        </div>
+      </aside>
+    </div>
+  );
+}
