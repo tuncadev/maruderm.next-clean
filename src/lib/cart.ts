@@ -1,0 +1,333 @@
+import { getSession, basicAuthHeader, clearSession } from "@/lib/session";
+import { getCartToken, getCartNonce, storeCartTokens } from "@/lib/cartSession";
+import { proxyMediaUrls } from "@/lib/url";
+
+const WORDPRESS_URL = process.env.WORDPRESS_URL;
+
+if (!WORDPRESS_URL) {
+  throw new Error("WORDPRESS_URL is not set. Add it to .env.local.");
+}
+
+export interface CartItem {
+  key: string;
+  productId: number;
+  name: string;
+  quantity: number;
+  minQuantity: number;
+  maxQuantity: number;
+  image: string;
+  permalink: string;
+  priceHtml: string;
+  lineTotalHtml: string;
+}
+
+export interface Address {
+  firstName: string;
+  lastName: string;
+  company: string;
+  address1: string;
+  address2: string;
+  city: string;
+  state: string;
+  postcode: string;
+  country: string;
+  email: string;
+  phone: string;
+}
+
+export interface ShippingRate {
+  rateId: string;
+  name: string;
+  description: string;
+  deliveryTime: string;
+  priceHtml: string;
+  selected: boolean;
+}
+
+export interface Cart {
+  paymentMethods: string[];
+  items: CartItem[];
+  itemsCount: number;
+  totalHtml: string;
+  needsShipping: boolean;
+  shippingRates: ShippingRate[];
+  billingAddress: Address;
+  shippingAddress: Address;
+}
+
+function formatMoney(
+  amount: string,
+  minorUnit: number,
+  symbol: string,
+  prefix: string,
+  suffix: string,
+  decimalSeparator: string,
+): string {
+  const value = Number(amount) / 10 ** minorUnit;
+  const formatted = value.toFixed(minorUnit).replace(".", decimalSeparator);
+
+  return `${prefix}${formatted}${suffix || ` ${symbol}`}`;
+}
+
+interface StoreApiPrices {
+  price: string;
+  currency_minor_unit: number;
+  currency_symbol: string;
+  currency_prefix: string;
+  currency_suffix: string;
+  currency_decimal_separator: string;
+}
+
+interface StoreApiItem {
+  key: string;
+  id: number;
+  name: string;
+  quantity: number;
+  quantity_limits: { minimum: number; maximum: number };
+  permalink: string;
+  images: { thumbnail: string }[];
+  prices: StoreApiPrices;
+  totals: { line_total: string; line_total_tax: string } & StoreApiPrices;
+}
+
+interface StoreApiAddress {
+  first_name: string;
+  last_name: string;
+  company: string;
+  address_1: string;
+  address_2: string;
+  city: string;
+  state: string;
+  postcode: string;
+  country: string;
+  email?: string;
+  phone: string;
+}
+
+interface StoreApiShippingRate {
+  rate_id: string;
+  name: string;
+  description: string;
+  delivery_time: string;
+  selected: boolean;
+  price: string;
+  currency_minor_unit: number;
+  currency_symbol: string;
+  currency_prefix: string;
+  currency_suffix: string;
+  currency_decimal_separator: string;
+}
+
+interface StoreApiCart {
+  payment_methods?: string[];
+  items: StoreApiItem[];
+  items_count: number;
+  totals: { total_price: string } & StoreApiPrices;
+  needs_shipping: boolean;
+  shipping_rates: { shipping_rates: StoreApiShippingRate[] }[];
+  billing_address: StoreApiAddress;
+  shipping_address: StoreApiAddress;
+}
+
+function mapAddress(address: StoreApiAddress): Address {
+  return {
+    firstName: address.first_name,
+    lastName: address.last_name,
+    company: address.company,
+    address1: address.address_1,
+    address2: address.address_2,
+    city: address.city,
+    state: address.state,
+    postcode: address.postcode,
+    country: address.country,
+    email: address.email ?? "",
+    phone: address.phone,
+  };
+}
+
+function mapShippingRate(rate: StoreApiShippingRate): ShippingRate {
+  return {
+    rateId: rate.rate_id,
+    name: rate.name,
+    description: rate.description,
+    deliveryTime: rate.delivery_time,
+    selected: rate.selected,
+    priceHtml: formatMoney(
+      rate.price,
+      rate.currency_minor_unit,
+      rate.currency_symbol,
+      rate.currency_prefix,
+      rate.currency_suffix,
+      rate.currency_decimal_separator,
+    ),
+  };
+}
+
+function mapCart(data: StoreApiCart): Cart {
+  return {
+    paymentMethods: data.payment_methods ?? [],
+    itemsCount: data.items_count,
+    totalHtml: formatMoney(
+      data.totals.total_price,
+      data.totals.currency_minor_unit,
+      data.totals.currency_symbol,
+      data.totals.currency_prefix,
+      data.totals.currency_suffix,
+      data.totals.currency_decimal_separator,
+    ),
+    needsShipping: data.needs_shipping,
+    shippingRates: (data.shipping_rates[0]?.shipping_rates ?? []).map(mapShippingRate),
+    billingAddress: mapAddress(data.billing_address),
+    shippingAddress: mapAddress(data.shipping_address),
+    items: data.items.map((item) => ({
+      key: item.key,
+      productId: item.id,
+      name: item.name,
+      quantity: item.quantity,
+      minQuantity: item.quantity_limits.minimum,
+      maxQuantity: item.quantity_limits.maximum,
+      image: proxyMediaUrls(item.images[0]?.thumbnail ?? ""),
+      permalink: item.permalink,
+      priceHtml: formatMoney(
+        item.prices.price,
+        item.prices.currency_minor_unit,
+        item.prices.currency_symbol,
+        item.prices.currency_prefix,
+        item.prices.currency_suffix,
+        item.prices.currency_decimal_separator,
+      ),
+      lineTotalHtml: formatMoney(
+        String(Number(item.totals.line_total) + Number(item.totals.line_total_tax)),
+        item.totals.currency_minor_unit,
+        item.totals.currency_symbol,
+        item.totals.currency_prefix,
+        item.totals.currency_suffix,
+        item.totals.currency_decimal_separator,
+      ),
+    })),
+  };
+}
+
+export async function storeApiRawRequest<T>(
+  path: string,
+  init: RequestInit & { needsNonce?: boolean } = {},
+): Promise<T> {
+  const [session, cartToken] = await Promise.all([getSession(), getCartToken()]);
+  let cartNonce = await getCartNonce();
+
+  // Mutations need a nonce tied to the current cart/session. On a brand new
+  // session there isn't one yet, so establish it with a GET first.
+  if (init.needsNonce && !cartNonce) {
+    await getCart();
+    cartNonce = await getCartNonce();
+  }
+
+  const headers = new Headers(init.headers);
+  headers.set("Content-Type", "application/json");
+
+  if (session) {
+    headers.set("Authorization", basicAuthHeader(session));
+  } else if (cartToken) {
+    headers.set("Cart-Token", cartToken);
+  }
+
+  if (init.needsNonce && cartNonce) {
+    headers.set("Nonce", cartNonce);
+  }
+
+  const res = await fetch(`${WORDPRESS_URL}/wp-json/wc/store/v1${path}`, {
+    ...init,
+    headers,
+    cache: "no-store",
+  });
+
+  await storeCartTokens(res.headers);
+
+  if (res.status === 401 && session) {
+    // The stored Application Password no longer works (revoked, account
+    // deleted). Clear the zombie session and retry once as a guest so the
+    // request still succeeds instead of failing outright.
+    await clearSession();
+    return storeApiRawRequest<T>(path, init);
+  }
+
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({ message: `HTTP ${res.status}` }));
+    throw new Error(body.message ?? `Store API request failed (${res.status})`);
+  }
+
+  return (await res.json()) as T;
+}
+
+async function storeApiRequest(
+  path: string,
+  init: RequestInit & { needsNonce?: boolean } = {},
+): Promise<Cart> {
+  return mapCart(await storeApiRawRequest<StoreApiCart>(path, init));
+}
+
+export async function getCart(): Promise<Cart> {
+  return storeApiRequest("/cart");
+}
+
+export async function addToCart(productId: number, quantity = 1): Promise<Cart> {
+  return storeApiRequest("/cart/add-item", {
+    method: "POST",
+    needsNonce: true,
+    body: JSON.stringify({ id: productId, quantity }),
+  });
+}
+
+export async function updateCartItem(key: string, quantity: number): Promise<Cart> {
+  return storeApiRequest("/cart/update-item", {
+    method: "POST",
+    needsNonce: true,
+    body: JSON.stringify({ key, quantity }),
+  });
+}
+
+export async function removeCartItem(key: string): Promise<Cart> {
+  return storeApiRequest("/cart/remove-item", {
+    method: "POST",
+    needsNonce: true,
+    body: JSON.stringify({ key }),
+  });
+}
+
+function addressPayload(address: Partial<Address>): Record<string, string> {
+  return {
+    first_name: address.firstName ?? "",
+    last_name: address.lastName ?? "",
+    company: address.company ?? "",
+    address_1: address.address1 ?? "",
+    address_2: address.address2 ?? "",
+    city: address.city ?? "",
+    state: address.state ?? "",
+    postcode: address.postcode ?? "",
+    country: address.country ?? "UA",
+    ...(address.email !== undefined ? { email: address.email } : {}),
+    phone: address.phone ?? "",
+  };
+}
+
+export async function updateCustomerAddress(input: {
+  billing: Address;
+  shipping: Address;
+}): Promise<Cart> {
+  return storeApiRequest("/cart/update-customer", {
+    method: "POST",
+    needsNonce: true,
+    body: JSON.stringify({
+      billing_address: addressPayload(input.billing),
+      shipping_address: addressPayload(input.shipping),
+    }),
+  });
+}
+
+export async function selectShippingRate(rateId: string): Promise<Cart> {
+  return storeApiRequest("/cart/select-shipping-rate", {
+    method: "POST",
+    needsNonce: true,
+    body: JSON.stringify({ rate_id: rateId }),
+  });
+}

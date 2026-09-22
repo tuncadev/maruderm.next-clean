@@ -1,0 +1,164 @@
+name: Deploy production
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: maruderm-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate-build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      WORDPRESS_GRAPHQL_URL: ${{ secrets.WORDPRESS_GRAPHQL_URL }}
+      WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+      SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
+      MARUDERM_MULTILINGUAL_ENABLED: "false"
+
+    steps:
+      - name: Check out master
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Verify production WordPress contract
+        run: |
+          payload='{"query":"query ProductionContract { marudermProductsByIds(ids: []) { purchasable badge { tone label } } }"}'
+          response="$(curl --fail-with-body --silent --show-error \
+            --max-time 20 \
+            --header 'Content-Type: application/json' \
+            --data "$payload" \
+            "$WORDPRESS_GRAPHQL_URL")"
+          node -e '
+            const response = JSON.parse(process.argv[1]);
+            const products = response?.data?.marudermProductsByIds;
+            if (response.errors?.length || !Array.isArray(products)) {
+              console.error("Production WordPress does not satisfy the required GraphQL contract.");
+              for (const error of response.errors ?? []) console.error(`- ${error.message}`);
+              process.exit(1);
+            }
+          ' "$response"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate
+        run: npm run lint
+
+      - name: Build standalone release
+        run: |
+          npm run build
+          mkdir -p deployment/release/.next
+          cp -a .next/standalone/. deployment/release/
+          cp -a .next/static deployment/release/.next/static
+          if [[ -d public ]]; then
+            cp -a public deployment/release/public
+          else
+            mkdir deployment/release/public
+          fi
+          tar -C deployment/release -czf "deployment/${GITHUB_SHA}.tar.gz" .
+          (cd deployment && sha256sum "${GITHUB_SHA}.tar.gz" > "${GITHUB_SHA}.sha256")
+
+      - name: Configure SSH
+        env:
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Upload and activate release
+        env:
+          SSHPASS: ${{ secrets.SSH_PASSWORD }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          remote_incoming="/home/citymody/maruderm.com.ua/deploy-incoming"
+          sshpass -e ssh "$SSH_USER@$SSH_HOST" "mkdir -p '$remote_incoming'"
+          sshpass -e scp \
+            "deployment/${GITHUB_SHA}.tar.gz" \
+            "deployment/${GITHUB_SHA}.sha256" \
+            scripts/production-release.sh \
+            "$SSH_USER@$SSH_HOST:$remote_incoming/"
+          sshpass -e ssh "$SSH_USER@$SSH_HOST" \
+            "bash '$remote_incoming/production-release.sh' activate '$GITHUB_SHA'"
+
+      - name: Restart managed Node.js
+        env:
+          UKRAINE_COM_UA_API: ${{ secrets.UKRAINE_COM_UA_API }}
+        run: |
+          response="$({ curl --fail-with-body --silent --show-error \
+            --request POST \
+            --header "Authorization: Bearer $UKRAINE_COM_UA_API" \
+            --data 'host_id=3422002' \
+            https://adm.tools/action/hosting/account/nodejs/reload/; } 2>&1)"
+          node -e 'const response = JSON.parse(process.argv[1]); if (!response.result) process.exit(1)' "$response"
+
+      - name: Verify production
+        id: healthcheck
+        continue-on-error: true
+        run: |
+          health_paths=("/" "/catalog" "/ru" "/ru/catalog" "/robots.txt" "/media/uploads/2026/04/logo-5.png")
+          response_body="$(mktemp)"
+          trap 'rm -f "$response_body"' EXIT
+          for attempt in $(seq 1 36); do
+            all_healthy=true
+            for path in "${health_paths[@]}"; do
+              if ! curl --fail --silent --show-error --max-time 15 \
+                --output "$response_body" \
+                "https://www.maruderm.com.ua${path}"; then
+                all_healthy=false
+                break
+              fi
+              if grep --quiet --ignore-case --extended-regexp \
+                'This page couldn.t load|Application error: a server-side exception|Internal Server Error' \
+                "$response_body"; then
+                all_healthy=false
+                break
+              fi
+            done
+            if [[ "$all_healthy" == true ]]; then
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+
+      - name: Roll back failed release
+        if: steps.healthcheck.outcome == 'failure'
+        env:
+          SSHPASS: ${{ secrets.SSH_PASSWORD }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          UKRAINE_COM_UA_API: ${{ secrets.UKRAINE_COM_UA_API }}
+        run: |
+          remote_script="/home/citymody/maruderm.com.ua/deploy-incoming/production-release.sh"
+          sshpass -e ssh "$SSH_USER@$SSH_HOST" "bash '$remote_script' rollback '$GITHUB_SHA'"
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --header "Authorization: Bearer $UKRAINE_COM_UA_API" \
+            --data 'host_id=3422002' \
+            https://adm.tools/action/hosting/account/nodejs/reload/ >/dev/null
+          exit 1
+
+      - name: Confirm deployed commit
+        if: steps.healthcheck.outcome == 'success'
+        env:
+          SSHPASS: ${{ secrets.SSH_PASSWORD }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          deployed="$(sshpass -e ssh "$SSH_USER@$SSH_HOST" 'readlink /home/citymody/maruderm.com.ua/www/current')"
+          test "$deployed" = "../next-releases/$GITHUB_SHA"
