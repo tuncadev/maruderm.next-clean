@@ -24,8 +24,8 @@ const order = loadModule("../src/lib/order.ts");
 
 test("custom completed/cancelled statuses have localized labels and terminal filtering", () => {
   for (const status of ["KEYCRM_12", "keycrm-12", "wc-keycrm-12"]) {
-    assert.equal(order.orderStatusLabel(status, "uk"), "Виконано");
-    assert.equal(order.orderStatusLabel(status, "ru"), "Выполнено");
+    assert.equal(order.orderStatusLabel(status, "uk"), "Замовлення виконано");
+    assert.equal(order.orderStatusLabel(status, "ru"), "Заказ выполнен");
     assert.equal(order.orderDisplayStatus(status), "completed");
   }
   assert.equal(order.orderStatusLabel("KEYCRM_19", "uk"), "Скасовано");
