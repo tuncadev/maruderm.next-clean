@@ -147,8 +147,8 @@ prune_releases() {
 
   keep["$current_name"]=1
   keep["$previous_name"]=1
-  mapfile -t releases < <(find "$RELEASES_ROOT" -mindepth 1 -maxdepth 1 -type d \
-    -printf '%T@ %f\n' | sort -nr | cut -d ' ' -f 2-)
+  mapfile -t releases <<< "$(find "$RELEASES_ROOT" -mindepth 1 -maxdepth 1 -type d \
+    -printf '%T@ %f\n' | sort -nr | cut -d ' ' -f 2-)"
 
   # Keep one more recent release as a second rollback option.
   for name in "${releases[@]}"; do
