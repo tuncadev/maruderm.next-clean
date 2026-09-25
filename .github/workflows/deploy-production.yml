@@ -162,3 +162,13 @@ jobs:
         run: |
           deployed="$(sshpass -e ssh "$SSH_USER@$SSH_HOST" 'readlink /home/citymody/maruderm.com.ua/www/current')"
           test "$deployed" = "../next-releases/$GITHUB_SHA"
+
+      - name: Prune older production releases
+        if: success() && steps.healthcheck.outcome == 'success'
+        env:
+          SSHPASS: ${{ secrets.SSH_PASSWORD }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          remote_script="/home/citymody/maruderm.com.ua/deploy-incoming/production-release.sh"
+          sshpass -e ssh "$SSH_USER@$SSH_HOST" "bash '$remote_script' prune '$GITHUB_SHA'"

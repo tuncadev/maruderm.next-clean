@@ -127,6 +127,57 @@ rollback_release() {
   mv -Tf "$WEB_ROOT/current.rollback" "$CURRENT_LINK"
 }
 
+prune_releases() {
+  local current_target current_name previous_target previous_name name path archive
+  local -a releases
+  local -A keep=()
+
+  [[ -L "$CURRENT_LINK" ]]
+  current_target="$(readlink "$CURRENT_LINK")"
+  [[ "$current_target" == "../next-releases/$RELEASE_SHA" ]]
+  current_name="$RELEASE_SHA"
+  [[ -d "$RELEASES_ROOT/$current_name" ]]
+
+  # The previous release is needed by the automatic rollback path.
+  [[ -f "$PREVIOUS_STATE" ]]
+  previous_target="$(cat "$PREVIOUS_STATE")"
+  [[ "$previous_target" =~ ^\.\./next-releases/([0-9a-f]{40}|baseline-[0-9a-f]{40}|[0-9]{8}T[0-9]{6}Z)$ ]]
+  previous_name="${previous_target##*/}"
+  [[ -d "$RELEASES_ROOT/$previous_name" ]]
+
+  keep["$current_name"]=1
+  keep["$previous_name"]=1
+  mapfile -t releases < <(find "$RELEASES_ROOT" -mindepth 1 -maxdepth 1 -type d \
+    -printf '%T@ %f\n' | sort -nr | cut -d ' ' -f 2-)
+
+  # Keep one more recent release as a second rollback option.
+  for name in "${releases[@]}"; do
+    [[ "$name" =~ ^([0-9a-f]{40}|baseline-[0-9a-f]{40}|[0-9]{8}T[0-9]{6}Z)$ ]] || continue
+    if (( ${#keep[@]} >= 3 )); then
+      break
+    fi
+    keep["$name"]=1
+  done
+
+  for name in "${releases[@]}"; do
+    [[ "$name" =~ ^([0-9a-f]{40}|baseline-[0-9a-f]{40}|[0-9]{8}T[0-9]{6}Z)$ ]] || continue
+    [[ -n "${keep[$name]:-}" ]] && continue
+    path="$RELEASES_ROOT/$name"
+    [[ -d "$path" && ! -L "$path" ]]
+    rm -r -- "$path"
+    rm -f -- "$STATE_ROOT/$name.previous"
+  done
+
+  for archive in "$INCOMING_ROOT"/*.tar.gz; do
+    [[ -f "$archive" && ! -L "$archive" ]] || continue
+    name="${archive##*/}"
+    name="${name%.tar.gz}"
+    [[ "$name" =~ ^[0-9a-f]{40}$ ]] || continue
+    [[ -n "${keep[$name]:-}" ]] && continue
+    rm -f -- "$archive" "$INCOMING_ROOT/$name.sha256"
+  done
+}
+
 validate_sha
 
 case "$ACTION" in
@@ -139,8 +190,11 @@ case "$ACTION" in
   rollback)
     rollback_release
     ;;
+  prune)
+    prune_releases
+    ;;
   *)
-    echo "Usage: $0 {bootstrap|activate|rollback} <40-character-sha>" >&2
+    echo "Usage: $0 {bootstrap|activate|rollback|prune} <40-character-sha>" >&2
     exit 2
     ;;
 esac
