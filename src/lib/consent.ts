@@ -1,5 +1,5 @@
 export const CONSENT_COOKIE = "maruderm_consent";
-export const CONSENT_VERSION = 1;
+export const CONSENT_VERSION = 2;
 export const CONSENT_MAX_AGE = 60 * 60 * 24 * 180;
 
 export type ConsentChoices = {

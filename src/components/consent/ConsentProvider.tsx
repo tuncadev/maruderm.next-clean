@@ -20,6 +20,7 @@ import {
 } from "@/lib/consent";
 import { useStorefrontI18n } from "@/i18n/StorefrontI18nProvider";
 import { localizePathname } from "@/i18n/pathname";
+import { revokeMetaConsent } from "@/lib/metaPixel";
 
 type ConsentContextValue = {
   choices: ConsentChoices;
@@ -86,6 +87,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
   const save = useCallback((next: ConsentChoices) => {
     const secure = location.protocol === "https:" ? "; Secure" : "";
     document.cookie = `${CONSENT_COOKIE}=${serializeConsent(next)}; Max-Age=${CONSENT_MAX_AGE}; Path=/; SameSite=Lax${secure}`;
+    if (!next.marketing) revokeMetaConsent();
     if (!next.functional) OPTIONAL_STORAGE_KEYS.forEach((key) => localStorage.removeItem(key));
     setChoices(next);
     setDraft(next);

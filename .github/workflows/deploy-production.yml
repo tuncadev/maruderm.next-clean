@@ -55,7 +55,9 @@ jobs:
         run: npm ci
 
       - name: Validate
-        run: npm run lint
+        run: |
+          node --test scripts/meta-pixel.test.mjs
+          npm run lint
 
       - name: Build standalone release
         run: |

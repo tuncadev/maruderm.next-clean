@@ -7,6 +7,7 @@ import { CartProvider } from "@/components/cart/CartProvider";
 import { WishlistProvider } from "@/components/wishlist/WishlistProvider";
 import { ConsentProvider } from "@/components/consent/ConsentProvider";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import MetaPixelTracker from "@/components/MetaPixelTracker";
 import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { getRequestLocale } from "@/i18n/request";
 import { LOCALE_DEFINITIONS } from "@/i18n/config";
@@ -59,6 +60,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <StorefrontI18nProvider locale={locale} dictionary={dictionary}>
         <ConsentProvider>
           <AnalyticsTracker />
+          <MetaPixelTracker />
           <CartProvider>
             <WishlistProvider>
               <SiteHeader />
