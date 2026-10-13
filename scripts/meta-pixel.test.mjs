@@ -66,9 +66,12 @@ test("marketing consent loads the supplied pixel once and tracks distinct naviga
   assert.equal(h.scripts.length, 1);
   assert.equal(h.scripts[0].src, "https://connect.facebook.net/en_US/fbevents.js");
   assert.deepEqual(h.queue().filter(([name]) => name === "init"), [["init", "1457829669604773"]]);
-  assert.equal(h.queue().filter(([name]) => name === "trackSingle").length, 4);
-  assert.ok(h.queue().filter(([name]) => name === "trackSingle").every((command) =>
-    command[1] === "1457829669604773" && command[2] === "PageView"));
+  assert.equal(h.queue().filter(([name]) => name === "track").length, 1);
+  assert.equal(h.queue().filter(([name]) => name === "trackSingle").length, 3);
+  assert.equal(h.window.fbq.disablePushState, true);
+  assert.ok(h.queue().filter(([name]) => name === "track").every((command) => command[1] === "PageView"));
+  assert.ok(h.queue().every(([name, choice]) => !(name === "consent" && choice === "revoke")),
+    "a startup revoke would prevent the real vendor from draining the queue");
 });
 
 test("withdrawal before script load discards queued views and grants; renewed consent works", () => {
@@ -78,7 +81,7 @@ test("withdrawal before script load discards queued views and grants; renewed co
   h.choose(false);
   h.revokeMetaConsent();
   h.trackMetaPageView("/catalog");
-  assert.ok(h.queue().every(([name, choice]) => name !== "trackSingle" && !(name === "consent" && choice === "grant")));
+  assert.deepEqual(h.queue(), [["consent", "revoke"]]);
   assert.deepEqual(h.queue()[0], ["consent", "revoke"]);
   assert.ok(h.clearedCookies.some((cookie) => cookie.startsWith("_fbp=") && cookie.includes("Domain=maruderm.com.ua")));
   assert.ok(h.clearedCookies.some((cookie) => cookie.startsWith("_fbc=")));
@@ -86,7 +89,8 @@ test("withdrawal before script load discards queued views and grants; renewed co
   h.trackMetaPageView("/");
   assert.equal(h.scripts.length, 1);
   assert.equal(h.queue().filter(([name]) => name === "init").length, 1);
-  assert.equal(h.queue().filter(([name]) => name === "trackSingle").length, 1);
+  assert.equal(h.queue().filter(([name]) => name === "track").length, 1);
+  assert.ok(h.queue().every(([name, choice]) => !(name === "consent" && choice === "revoke")));
 });
 
 test("withdrawal after vendor load revokes consent and prevents subsequent views", () => {

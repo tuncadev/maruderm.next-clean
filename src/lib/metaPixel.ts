@@ -11,10 +11,12 @@ type Pixel = {
   push: Pixel;
   loaded: boolean;
   version: string;
+  disablePushState?: boolean;
 };
 type PixelWindow = Window & { fbq?: Pixel; _fbq?: Pixel };
 
 let initialized = false;
+let initialPageViewSent = false;
 let lastPath: string | null = null;
 
 function marketingAllowed(): boolean {
@@ -33,6 +35,8 @@ function bootstrap(): Pixel {
     pixel.push = pixel;
     pixel.loaded = true;
     pixel.version = "2.0";
+    // Next.js navigation is tracked explicitly, avoiding automatic duplicates.
+    pixel.disablePushState = true;
     target.fbq = pixel;
     target._fbq = pixel;
   }
@@ -42,14 +46,18 @@ function bootstrap(): Pixel {
 export function trackMetaPageView(path: string): void {
   if (!marketingAllowed()) return;
   const pixel = bootstrap();
+  // A queued revoke stops Meta's startup queue. Remove it only after renewed
+  // consent; once loaded, grant is executed immediately by the vendor.
+  if (!pixel.callMethod) {
+    pixel.queue = pixel.queue.filter((command) => !(command[0] === "consent" && command[1] === "revoke"));
+  }
+  pixel("consent", "grant");
   if (!initialized) {
-    pixel("consent", "revoke");
     // Keep this integration limited to the supplied PageView event.
     pixel("set", "autoConfig", false, PIXEL_ID);
     pixel("init", PIXEL_ID);
     initialized = true;
   }
-  pixel("consent", "grant");
   if (!document.getElementById(SCRIPT_ID)) {
     const script = document.createElement("script");
     script.id = SCRIPT_ID;
@@ -64,17 +72,20 @@ export function trackMetaPageView(path: string): void {
   // React effect replays must not count the same navigation twice.
   if (lastPath === path) return;
   lastPath = path;
-  pixel("trackSingle", PIXEL_ID, "PageView");
+  if (!initialPageViewSent) pixel("track", "PageView");
+  else pixel("trackSingle", PIXEL_ID, "PageView");
+  initialPageViewSent = true;
 }
 
 export function revokeMetaConsent(): void {
   const pixel = (window as PixelWindow).fbq;
   if (pixel) {
     // Discard pending events if consent changes while the vendor script loads.
-    pixel.queue = pixel.queue.filter((command) =>
-      !["track", "trackSingle"].includes(String(command[0])) &&
-      !(command[0] === "consent" && command[1] === "grant"),
-    );
+    if (!pixel.callMethod) {
+      pixel.queue = [];
+      initialized = false;
+      initialPageViewSent = false;
+    }
     pixel("consent", "revoke");
   }
   lastPath = null;
