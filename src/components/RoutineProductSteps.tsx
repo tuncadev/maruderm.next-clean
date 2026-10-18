@@ -1,3 +1,4 @@
+import "@/app/product-templates.css";
 import ProductCard from "@/components/ProductCard";
 import type { Locale } from "@/i18n/config";
 import type { ProductCard as ProductCardData } from "@/lib/homepage";

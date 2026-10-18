@@ -1,5 +1,6 @@
 "use client";
 
+import "@/app/product-templates.css";
 import "@/app/catalog/catalog.css";
 import { useMemo, useState } from "react";
 import Link from "next/link";
