@@ -32,7 +32,7 @@ export default function ProductPurchase({ product }: { product: ProductDetail })
 
   const handleAddToCart = async () => {
     setJustAdded(false);
-    await addItem(product.databaseId, quantity);
+    if (!(await addItem(product.databaseId, quantity))) return;
     if (choices.analytics) {
       void sendAnalyticsEvent({
         eventType: "add_to_cart",

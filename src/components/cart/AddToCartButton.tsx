@@ -28,7 +28,10 @@ export default function AddToCartButton({ productId, productName }: { productId:
     setStatus("pending");
 
     try {
-      await addItem(productId, 1);
+      if (!(await addItem(productId, 1))) {
+        setStatus("idle");
+        return;
+      }
       if (choices.analytics) {
         void sendAnalyticsEvent({
           eventType: "add_to_cart",

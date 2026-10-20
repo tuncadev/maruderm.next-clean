@@ -107,3 +107,37 @@ test("withdrawal after vendor load revokes consent and prevents subsequent views
   h.trackMetaPageView("/catalog");
   assert.deepEqual(calls.slice(-2), [["consent", "grant"], ["trackSingle", "1457829669604773", "PageView"]]);
 });
+
+test("AddToCart sends product id, real value and currency once, only with marketing consent", () => {
+  const h = harness();
+  const addition = { productId: 412, quantity: 2, unitPrice: 549.5, currency: "UAH" };
+  h.trackMetaAddToCart(addition);
+  h.choose(false);
+  h.trackMetaAddToCart(addition);
+  assert.equal(h.window.fbq, undefined);
+  assert.equal(h.scripts.length, 0);
+
+  h.choose(true);
+  h.trackMetaPageView("/");
+  h.trackMetaAddToCart(addition);
+  const events = h.queue().filter(([name, , event]) => name === "trackSingle" && event === "AddToCart");
+  assert.equal(events.length, 1);
+  const [, pixelId, , params, options] = events[0];
+  assert.equal(pixelId, "1457829669604773");
+  assert.deepEqual(JSON.parse(JSON.stringify(params)), {
+    content_ids: ["412"], content_type: "product", contents: [{ id: "412", quantity: 2 }],
+    value: 1099, currency: "UAH",
+  });
+  assert.ok(options.eventID);
+  assert.equal(h.scripts.length, 1);
+  assert.equal(h.queue().filter(([name]) => name === "init").length, 1);
+});
+
+test("AddToCart before any pageview still initializes the pixel once", () => {
+  const h = harness();
+  h.choose(true);
+  h.trackMetaAddToCart({ productId: 7, quantity: 1, unitPrice: 0.1 + 0.2, currency: "UAH" });
+  assert.deepEqual(h.queue().filter(([name]) => name === "init"), [["init", "1457829669604773"]]);
+  const [event] = h.queue().filter(([, , name]) => name === "AddToCart");
+  assert.equal(event[3].value, 0.3);
+});

@@ -43,8 +43,8 @@ function bootstrap(): Pixel {
   return target.fbq;
 }
 
-export function trackMetaPageView(path: string): void {
-  if (!marketingAllowed()) return;
+// Grants consent, initializes the pixel and loads the vendor script once.
+function preparePixel(): Pixel {
   const pixel = bootstrap();
   // A queued revoke stops Meta's startup queue. Remove it only after renewed
   // consent; once loaded, grant is executed immediately by the vendor.
@@ -53,7 +53,7 @@ export function trackMetaPageView(path: string): void {
   }
   pixel("consent", "grant");
   if (!initialized) {
-    // Keep this integration limited to the supplied PageView event.
+    // Automatic events stay off; only the events sent from this module are tracked.
     pixel("set", "autoConfig", false, PIXEL_ID);
     pixel("init", PIXEL_ID);
     initialized = true;
@@ -69,12 +69,39 @@ export function trackMetaPageView(path: string): void {
     };
     document.head.appendChild(script);
   }
+  return pixel;
+}
+
+export function trackMetaPageView(path: string): void {
+  if (!marketingAllowed()) return;
+  const pixel = preparePixel();
   // React effect replays must not count the same navigation twice.
   if (lastPath === path) return;
   lastPath = path;
   if (!initialPageViewSent) pixel("track", "PageView");
   else pixel("trackSingle", PIXEL_ID, "PageView");
   initialPageViewSent = true;
+}
+
+export type MetaCartAddition = {
+  productId: number;
+  quantity: number;
+  unitPrice: number;
+  currency: string;
+};
+
+// Called once per confirmed Store API add; failed adds never reach this.
+export function trackMetaAddToCart({ productId, quantity, unitPrice, currency }: MetaCartAddition): void {
+  if (!marketingAllowed()) return;
+  const id = String(productId);
+  const eventID = globalThis.crypto?.randomUUID?.() ?? `atc-${id}-${Date.now()}`;
+  preparePixel()("trackSingle", PIXEL_ID, "AddToCart", {
+    content_ids: [id],
+    content_type: "product",
+    contents: [{ id, quantity }],
+    value: Math.round(unitPrice * quantity * 100) / 100,
+    currency,
+  }, { eventID });
 }
 
 export function revokeMetaConsent(): void {

@@ -18,6 +18,9 @@ export interface CartItem {
   image: string;
   permalink: string;
   priceHtml: string;
+  /** Current unit price (sale price when active) in major currency units. */
+  unitPrice: number;
+  currency: string;
   lineTotalHtml: string;
 }
 
@@ -71,6 +74,7 @@ function formatMoney(
 
 interface StoreApiPrices {
   price: string;
+  currency_code: string;
   currency_minor_unit: number;
   currency_symbol: string;
   currency_prefix: string;
@@ -196,6 +200,8 @@ function mapCart(data: StoreApiCart): Cart {
         item.prices.currency_suffix,
         item.prices.currency_decimal_separator,
       ),
+      unitPrice: Number(item.prices.price) / 10 ** item.prices.currency_minor_unit,
+      currency: item.prices.currency_code,
       lineTotalHtml: formatMoney(
         String(Number(item.totals.line_total) + Number(item.totals.line_total_tax)),
         item.totals.currency_minor_unit,

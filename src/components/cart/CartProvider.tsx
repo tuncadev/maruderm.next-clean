@@ -17,16 +17,18 @@ import {
 } from "@/app/actions/cart";
 import { useStorefrontI18n } from "@/i18n/StorefrontI18nProvider";
 import { storefrontErrorCopy } from "@/lib/storefrontError";
+import { trackMetaAddToCart } from "@/lib/metaPixel";
 
 interface CartContextValue {
   cart: Cart;
   ready: boolean;
   pending: boolean;
   error: string | null;
-  addItem: (productId: number, quantity?: number) => Promise<void>;
-  updateItem: (key: string, quantity: number) => Promise<void>;
-  removeItem: (key: string) => Promise<void>;
-  refresh: () => Promise<void>;
+  // Each action resolves true only when the Store API confirmed it.
+  addItem: (productId: number, quantity?: number) => Promise<boolean>;
+  updateItem: (key: string, quantity: number) => Promise<boolean>;
+  removeItem: (key: string) => Promise<boolean>;
+  refresh: () => Promise<boolean>;
 }
 
 const EMPTY_ADDRESS: Address = {
@@ -74,30 +76,37 @@ export function CartProvider({ children }: { children: ReactNode }) {
       .finally(() => setReady(true));
   }, [failureMessage]);
 
-  const run = useCallback(async (task: () => Promise<Cart>) => {
+  const run = useCallback(async (task: () => Promise<Cart>): Promise<Cart | null> => {
     setPending(true);
     setError(null);
 
     try {
       const next = await task();
       setCart(next);
+      return next;
     } catch {
       setError(failureMessage);
+      return null;
     } finally {
       setPending(false);
     }
   }, [failureMessage]);
 
   const addItem = useCallback(
-    (productId: number, quantity = 1) => run(() => addToCartAction(productId, quantity)),
+    async (productId: number, quantity = 1) => {
+      const next = await run(() => addToCartAction(productId, quantity));
+      const item = next?.items.find((entry) => entry.productId === productId);
+      if (item) trackMetaAddToCart({ productId, quantity, unitPrice: item.unitPrice, currency: item.currency });
+      return next !== null;
+    },
     [run],
   );
   const updateItem = useCallback(
-    (key: string, quantity: number) => run(() => updateCartItemAction(key, quantity)),
+    (key: string, quantity: number) => run(() => updateCartItemAction(key, quantity)).then(Boolean),
     [run],
   );
-  const removeItem = useCallback((key: string) => run(() => removeCartItemAction(key)), [run]);
-  const refresh = useCallback(() => run(() => getCartAction()), [run]);
+  const removeItem = useCallback((key: string) => run(() => removeCartItemAction(key)).then(Boolean), [run]);
+  const refresh = useCallback(() => run(() => getCartAction()).then(Boolean), [run]);
 
   return (
     <CartContext.Provider value={{ cart, ready, pending, error, addItem, updateItem, removeItem, refresh }}>

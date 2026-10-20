@@ -98,7 +98,7 @@ const dictionary = {
     analytics: "Аналітичні",
     analyticsDescription: "Анонімна статистика переглядів, взаємодій і кроків оформлення без персональних даних та IP-адрес.",
     marketing: "Маркетингові",
-    marketingDescription: "Meta Pixel: передавання переглядів сторінок до Meta для вимірювання реклами та ремаркетингу.",
+    marketingDescription: "Meta Pixel: передавання до Meta переглядів сторінок і товарів та додавань до кошика для вимірювання реклами та ремаркетингу.",
     saveChoice: "Зберегти вибір",
     emailOrLogin: "Email або логін",
     password: "Пароль",
