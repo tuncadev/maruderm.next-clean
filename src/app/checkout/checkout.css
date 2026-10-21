@@ -376,3 +376,15 @@
 .checkout-success__card .button {
   margin-top: 14px;
 }
+.checkout-result__bank {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin: 8px 0 24px;
+  text-align: left;
+}
+.checkout-result__bank .bank-payment-qr {
+  flex-direction: column;
+  margin: 0;
+  text-align: center;
+}

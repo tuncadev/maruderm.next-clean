@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useAccountTab } from "@/components/account/AccountTabContext";
 import { orderStatusLabel, orderDisplayStatus, type OrderSummary } from "@/lib/order";
 import { orderAgainAction } from "@/app/actions/dashboard";
@@ -10,6 +11,7 @@ import { imageDimensions } from "@/lib/url";
 import { PackageIcon, AccountChevronIcon } from "@/components/account/icons";
 import { useLocaleText, useStorefrontI18n } from "@/i18n/StorefrontI18nProvider";
 import { localizePathname } from "@/i18n/pathname";
+import { BANK_DETAILS_PATH, bankDetailsQuery } from "@/lib/routes";
 
 type Filter = "all" | "active" | "completed";
 
@@ -87,6 +89,11 @@ function OrderRow({
           <small>{t("Оплата", "Оплата")}</small>
           <strong>{order.paymentMethod}</strong>
           <span>{order.isPaid ? t("Сплачено", "Оплачено") : t("Очікує оплати", "Ожидает оплаты")}</span>
+          {order.isBankTransfer && !order.isPaid && (
+            <Link className="account-order__bank-details" href={`${localizePathname(BANK_DETAILS_PATH, locale)}${bankDetailsQuery({ orderNumber: order.orderNumber, amount: order.totalAmount })}`}>
+              {t("Реквізити та QR-код для оплати", "Реквизиты и QR-код для оплаты")}
+            </Link>
+          )}
         </div>
         <div className="account-order__detail-actions">
           {order.orderAgainEligible && (

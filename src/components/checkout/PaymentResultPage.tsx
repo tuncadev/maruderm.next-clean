@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { CheckIcon } from "@/components/icons";
 import type { Locale } from "@/i18n/config";
@@ -16,6 +17,7 @@ type PaymentResultPageProps = {
   secondaryHref?: string;
   secondaryLabel?: string;
   locale: Locale;
+  children?: ReactNode;
 };
 
 export default function PaymentResultPage({
@@ -29,6 +31,7 @@ export default function PaymentResultPage({
   secondaryHref,
   secondaryLabel,
   locale,
+  children,
 }: PaymentResultPageProps) {
   return (
     <main className={`checkout-success checkout-result checkout-result--${tone}`}>
@@ -45,6 +48,7 @@ export default function PaymentResultPage({
           <h1>{title}</h1>
           <p>{description}</p>
           {detail && <p className="checkout-result__detail">{detail}</p>}
+          {children}
           <div className="checkout-result__actions">
             <Link className="button button--dark" href={localizePathname(primaryHref, locale)}>{primaryLabel}</Link>
             {secondaryHref && secondaryLabel && (

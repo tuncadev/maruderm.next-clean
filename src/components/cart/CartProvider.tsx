@@ -57,6 +57,7 @@ const EMPTY_CART: Cart = {
   subtotalHtml: "",
   coupons: [],
   totalHtml: "",
+  totalAmount: "",
   needsShipping: false,
   shippingRates: [],
   billingAddress: EMPTY_ADDRESS,

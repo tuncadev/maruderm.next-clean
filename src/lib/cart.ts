@@ -60,6 +60,8 @@ export interface Cart {
   subtotalHtml: string;
   coupons: AppliedCoupon[];
   totalHtml: string;
+  /** Order total in major currency units, e.g. "630.00". */
+  totalAmount: string;
   needsShipping: boolean;
   shippingRates: ShippingRate[];
   billingAddress: Address;
@@ -212,6 +214,7 @@ function mapCart(data: StoreApiCart): Cart {
       data.totals.currency_suffix,
       data.totals.currency_decimal_separator,
     ),
+    totalAmount: (Number(data.totals.total_price) / 10 ** data.totals.currency_minor_unit).toFixed(data.totals.currency_minor_unit),
     needsShipping: data.needs_shipping,
     shippingRates: (data.shipping_rates[0]?.shipping_rates ?? []).map(mapShippingRate),
     billingAddress: mapAddress(data.billing_address),

@@ -35,6 +35,8 @@ const DASHBOARD_QUERY = `
           datePaid
           status
           total
+          totalRaw: total(format: RAW)
+          paymentMethod
           paymentMethodTitle
           shipping { ${ADDRESS_FIELDS} }
           billing { ${ADDRESS_FIELDS} }
@@ -57,6 +59,8 @@ interface RawOrder {
   datePaid: string | null;
   status: string;
   total: string;
+  totalRaw: string;
+  paymentMethod: string | null;
   paymentMethodTitle: string;
   shipping: CustomerAddress;
   billing: CustomerAddress;
@@ -92,12 +96,14 @@ function mapOrder(order: RawOrder, locale: "uk" | "ru"): OrderSummary {
     date: order.date,
     status,
     totalHtml: order.total,
+    totalAmount: order.totalRaw,
     itemCount: order.lineItems.nodes.reduce((sum, item) => sum + item.quantity, 0),
     lineItems: order.lineItems.nodes.map((item) => ({ productId: item.productId, quantity: item.quantity })),
     deliveryAddress: deliveryAddress(order, locale),
     shippingMethod: order.shippingLines.nodes[0]?.methodTitle || (locale === "ru" ? "Способ доставки уточняется" : "Спосіб доставки уточнюється"),
     paymentMethod: order.paymentMethodTitle || (locale === "ru" ? "Способ оплаты не указан" : "Спосіб оплати не вказаний"),
     isPaid: Boolean(order.datePaid),
+    isBankTransfer: order.paymentMethod === "bacs",
     orderAgainEligible: ORDER_AGAIN_ELIGIBLE_STATUSES.has(status),
   };
 }

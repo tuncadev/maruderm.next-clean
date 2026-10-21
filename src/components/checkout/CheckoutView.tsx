@@ -10,7 +10,7 @@ import NovaPoshtaPicker from "@/components/checkout/NovaPoshtaPicker";
 import { imageDimensions } from "@/lib/url";
 import type { Address } from "@/lib/cart";
 import type { NovaPoshtaCity, NovaPoshtaWarehouse } from "@/lib/novaPoshta";
-import type { BacsAccount } from "@/lib/payment";
+import { bankDetailRows } from "@/lib/bank-details";
 import { useStorefrontI18n } from "@/i18n/StorefrontI18nProvider";
 import { localizePathname } from "@/i18n/pathname";
 import RecoveryMessage from "@/components/errors/RecoveryMessage";
@@ -51,10 +51,8 @@ function emptyAddress(seed: { firstName: string; lastName: string; email: string
 
 export default function CheckoutView({
   initialContact,
-  bacsAccount,
 }: {
   initialContact: { firstName: string; lastName: string; email: string };
-  bacsAccount: BacsAccount | null;
 }) {
   const { cart, ready, refresh, removeItem, pending: cartPending, error: cartError } = useCart();
   const { locale, dictionary } = useStorefrontI18n();
@@ -155,8 +153,11 @@ export default function CheckoutView({
       }
 
       await refresh();
+      const bankTransferQuery = paymentMethod === "bacs"
+        ? `&payment=bacs&amount=${encodeURIComponent(cartWithShipping.totalAmount)}`
+        : "";
       router.push(
-        `${localizePathname("/checkout/success", locale)}?orderNumber=${result.orderNumber}&total=${encodeURIComponent(cartWithShipping.totalHtml)}`,
+        `${localizePathname("/checkout/success", locale)}?orderNumber=${result.orderNumber}&total=${encodeURIComponent(cartWithShipping.totalHtml)}${bankTransferQuery}`,
       );
     } catch {
       setError(storefrontErrorCopy[locale].message);
@@ -297,20 +298,14 @@ export default function CheckoutView({
                   <span>{method.title}</span>
                 </div>
                 <p className="checkout-payment-method__desc">{method.description}</p>
-                {method.id === "bacs" && paymentMethod === "bacs" && bacsAccount && (
+                {method.id === "bacs" && paymentMethod === "bacs" && (
                   <dl className="checkout-bacs-account">
-                    <div>
-                      <dt>{labels.recipient}</dt>
-                      <dd>{bacsAccount.accountName}</dd>
-                    </div>
-                    <div>
-                      <dt>{labels.bank}</dt>
-                      <dd>{bacsAccount.bankName}</dd>
-                    </div>
-                    <div>
-                      <dt>IBAN</dt>
-                      <dd>{bacsAccount.iban}</dd>
-                    </div>
+                    {bankDetailRows(locale).map((row) => (
+                      <div key={row.label}>
+                        <dt>{row.label}</dt>
+                        <dd>{row.value}</dd>
+                      </div>
+                    ))}
                   </dl>
                 )}
               </label>

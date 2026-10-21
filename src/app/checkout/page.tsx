@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getCurrentUser } from "@/lib/auth";
-import { getBacsAccount } from "@/lib/payment";
 import CheckoutView from "@/components/checkout/CheckoutView";
 import { createMetadata } from "@/lib/seo";
 import { getRequestLocale } from "@/i18n/request";
@@ -15,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function CheckoutPage() {
   const locale = await getRequestLocale();
-  const [user, bacsAccount, dictionary] = await Promise.all([getCurrentUser(), getBacsAccount(), getDictionary(locale)]);
+  const [user, dictionary] = await Promise.all([getCurrentUser(), getDictionary(locale)]);
 
   return (
     <main className="checkout-page">
@@ -30,7 +29,6 @@ export default async function CheckoutPage() {
             lastName: user?.lastName ?? "",
             email: user?.email ?? "",
           }}
-          bacsAccount={bacsAccount}
         />
       </div>
     </main>

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BankPaymentQr from "@/components/bank-details/BankPaymentQr";
 import CopyValueButton from "@/components/bank-details/CopyValueButton";
-import { getBacsAccount } from "@/lib/payment";
+import { bankDetailRows } from "@/lib/bank-details";
+import { parseOrderNumber, parsePaymentAmount } from "@/lib/payment-qr";
 import { BANK_DETAILS_PATH } from "@/lib/routes";
 import { createMetadata } from "@/lib/seo";
 import { getRequestLocale } from "@/i18n/request";
@@ -21,38 +23,36 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function BankDetailsPage() {
+export default async function BankDetailsPage(props: PageProps<"/rekvizyty">) {
+  const searchParams = await props.searchParams;
   const locale = await getRequestLocale();
+  const orderNumber = parseOrderNumber(searchParams.order);
+  const amount = parsePaymentAmount(searchParams.amount);
   const t = (ukrainian: string, russian: string) => locale === "ru" ? russian : ukrainian;
-  const account = await getBacsAccount();
-  const rows = account ? [
-    { label: t("Отримувач", "Получатель"), value: account.accountName },
-    { label: "IBAN", value: account.iban },
-    { label: t("Банк", "Банк"), value: account.bankName },
-    { label: t("Номер рахунку", "Номер счета"), value: account.accountNumber },
-  ].filter((row) => row.value.trim() !== "") : [];
+  const rows = bankDetailRows(locale);
 
   return (
     <main className="bank-details">
       <article className="shell">
         <p className="kicker">{t("Банківський переказ", "Банковский перевод")}</p>
         <h1>{t("Реквізити для оплати", "Реквизиты для оплаты")}</h1>
-        {rows.length > 0 ? (
-          <>
-            <p>{t("Перекажіть точну суму замовлення за реквізитами нижче. У призначенні платежу вкажіть номер замовлення.", "Переведите точную сумму заказа по реквизитам ниже. В назначении платежа укажите номер заказа.")}</p>
-            <dl className="bank-details__list">
-              {rows.map((row) => (
-                <div key={row.label} className="bank-details__row">
-                  <dt>{row.label}</dt>
-                  <dd>{row.value}</dd>
-                  <CopyValueButton value={row.value} label={t("Копіювати", "Копировать")} copiedLabel={t("Скопійовано", "Скопировано")} />
-                </div>
-              ))}
-            </dl>
-          </>
-        ) : (
-          <p role="alert">{t("Реквізити тимчасово недоступні. Будь ласка, зверніться до нас, перш ніж переказувати кошти.", "Реквизиты временно недоступны. Пожалуйста, свяжитесь с нами, прежде чем переводить средства.")}</p>
+        <p>{t("Здійсніть оплату безпосередньо на наш банківський рахунок. Вкажіть номер замовлення в коментарі до платежу. Замовлення буде відправлено після надходження коштів.", "Оплатите заказ непосредственно на наш банковский счет. Укажите номер заказа в комментарии к платежу. Заказ будет отправлен после поступления средств.")}</p>
+        {orderNumber && (
+          <p className="bank-details__order">
+            {t("Замовлення", "Заказ")} <strong>№ {orderNumber}</strong>
+            {amount && <>{" · "}{t("сума до сплати", "сумма к оплате")} <strong>{amount} ₴</strong></>}
+          </p>
         )}
+        <dl className="bank-details__list">
+          {rows.map((row) => (
+            <div key={row.label} className="bank-details__row">
+              <dt>{row.label}</dt>
+              <dd>{row.value}</dd>
+              <CopyValueButton value={row.value} label={t("Копіювати", "Копировать")} copiedLabel={t("Скопійовано", "Скопировано")} />
+            </div>
+          ))}
+        </dl>
+        <BankPaymentQr amount={amount} orderNumber={orderNumber} locale={locale} />
         <p>{t("Маєте питання щодо оплати?", "Есть вопросы по оплате?")} <Link href={localizePathname("/kontakty", locale)}>{t("Зв’яжіться з нами", "Свяжитесь с нами")}</Link>.</p>
       </article>
     </main>

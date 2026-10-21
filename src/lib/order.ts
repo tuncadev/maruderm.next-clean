@@ -17,12 +17,15 @@ export interface OrderSummary {
   date: string;
   status: string;
   totalHtml: string;
+  /** Order total in major currency units, e.g. "630.00". */
+  totalAmount: string;
   itemCount: number;
   lineItems: OrderLineItem[];
   deliveryAddress: string;
   shippingMethod: string;
   paymentMethod: string;
   isPaid: boolean;
+  isBankTransfer: boolean;
   orderAgainEligible: boolean;
 }
 
