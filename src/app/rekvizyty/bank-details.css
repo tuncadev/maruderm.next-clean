@@ -1,0 +1,15 @@
+.bank-details { padding: 74px 0 100px; }
+.bank-details article { max-width: 820px; }
+.bank-details h1 { margin: 8px 0 28px; font-size: clamp(38px, 6vw, 64px); }
+.bank-details p { color: var(--muted); font-size: 15px; line-height: 1.75; }
+.bank-details__list { display: grid; margin: 28px 0; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.bank-details__row { display: grid; grid-template-columns: minmax(120px, 180px) 1fr auto; align-items: center; gap: 8px 16px; padding: 16px 20px; }
+.bank-details__row + .bank-details__row { border-top: 1px solid var(--line); }
+.bank-details__row dt { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+.bank-details__row dd { margin: 0; color: var(--ink); font-size: 16px; font-weight: 600; word-break: break-word; }
+.bank-details__copy { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 13px; background: transparent; cursor: pointer; }
+.bank-details__copy:hover { background: #f1f0ec; }
+@media (max-width: 640px) {
+  .bank-details__row { grid-template-columns: 1fr auto; }
+  .bank-details__row dt { grid-column: 1 / -1; }
+}

@@ -93,6 +93,10 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/:locale(ru)?/rekvizyty",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         source: "/:machineFile(robots\\.txt|llms\\.txt|llms-full\\.txt)",
         headers: [
           {

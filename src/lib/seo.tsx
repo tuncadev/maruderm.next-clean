@@ -23,6 +23,7 @@ interface MetadataInput {
   path: string;
   image?: string;
   index?: boolean;
+  follow?: boolean;
   type?: "website" | "article";
   languagePaths?: Partial<Record<Locale, string>>;
 }
@@ -52,6 +53,7 @@ export function createMetadata({
   path,
   image,
   index = true,
+  follow = true,
   type = "website",
   languagePaths,
 }: MetadataInput): Metadata {
@@ -83,10 +85,10 @@ export function createMetadata({
     },
     robots: {
       index,
-      follow: true,
+      follow,
       googleBot: {
         index,
-        follow: true,
+        follow,
         "max-image-preview": "large",
         "max-snippet": -1,
         "max-video-preview": -1,
