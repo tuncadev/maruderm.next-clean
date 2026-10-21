@@ -3,6 +3,7 @@
 import Link from "next/link";
 import RecoveryMessage from "@/components/errors/RecoveryMessage";
 import { useCart } from "@/components/cart/CartProvider";
+import CartTotals from "@/components/cart/CartTotals";
 import { toInternalPath, imageDimensions } from "@/lib/url";
 import { useStorefrontI18n } from "@/i18n/StorefrontI18nProvider";
 import { localizePathname } from "@/i18n/pathname";
@@ -73,10 +74,7 @@ export default function CartPageView() {
 
       <aside className="cart-summary">
         <h2>{dictionary.cart.total}</h2>
-        <div className="cart-summary__row">
-          <span>{dictionary.ui.goods} ({cart.itemsCount})</span>
-          <strong>{cart.totalHtml}</strong>
-        </div>
+        <CartTotals />
         <Link className="button button--dark cart-summary__cta" href={localizePathname("/checkout", locale)}>
           {dictionary.ui.placeOrder}
         </Link>

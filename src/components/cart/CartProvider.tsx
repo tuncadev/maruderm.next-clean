@@ -11,8 +11,10 @@ import {
 import type { Address, Cart } from "@/lib/cart";
 import {
   addToCartAction,
+  applyCouponAction,
   getCartAction,
   removeCartItemAction,
+  removeCouponAction,
   updateCartItemAction,
 } from "@/app/actions/cart";
 import { useStorefrontI18n } from "@/i18n/StorefrontI18nProvider";
@@ -28,6 +30,9 @@ interface CartContextValue {
   addItem: (productId: number, quantity?: number) => Promise<boolean>;
   updateItem: (key: string, quantity: number) => Promise<boolean>;
   removeItem: (key: string) => Promise<boolean>;
+  // Resolves "rejected" when WooCommerce refused the code itself.
+  applyCoupon: (code: string) => Promise<"applied" | "rejected" | "failed">;
+  removeCoupon: (code: string) => Promise<boolean>;
   refresh: () => Promise<boolean>;
 }
 
@@ -49,6 +54,8 @@ const EMPTY_CART: Cart = {
   paymentMethods: [],
   items: [],
   itemsCount: 0,
+  subtotalHtml: "",
+  coupons: [],
   totalHtml: "",
   needsShipping: false,
   shippingRates: [],
@@ -106,10 +113,26 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [run],
   );
   const removeItem = useCallback((key: string) => run(() => removeCartItemAction(key)).then(Boolean), [run]);
+  const applyCoupon = useCallback(async (code: string) => {
+    setPending(true);
+    setError(null);
+
+    try {
+      const result = await applyCouponAction(code);
+      // A refused swap may have changed the applied codes; show the real cart.
+      setCart(result.ok ? result.cart : await getCartAction());
+      return result.ok ? "applied" : result.reason;
+    } catch {
+      return "failed";
+    } finally {
+      setPending(false);
+    }
+  }, []);
+  const removeCoupon = useCallback((code: string) => run(() => removeCouponAction(code)).then(Boolean), [run]);
   const refresh = useCallback(() => run(() => getCartAction()).then(Boolean), [run]);
 
   return (
-    <CartContext.Provider value={{ cart, ready, pending, error, addItem, updateItem, removeItem, refresh }}>
+    <CartContext.Provider value={{ cart, ready, pending, error, addItem, updateItem, removeItem, applyCoupon, removeCoupon, refresh }}>
       {children}
     </CartContext.Provider>
   );

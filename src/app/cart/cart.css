@@ -108,6 +108,88 @@
   font-size: 13px;
     margin-bottom: 35px
 }
+.cart-summary__row:has(+ .cart-summary__discount),
+.cart-summary__row:has(+ .cart-summary__total) {
+  margin-bottom: 12px;
+}
+.cart-summary__discount {
+  color: #319350;
+}
+.cart-summary__discount span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cart-summary__discount button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.cart-summary__discount button:hover {
+  color: var(--ink);
+}
+.cart-summary__total {
+  font-weight: 600;
+}
+.promo-form {
+  margin: -13px 0 22px;
+}
+.promo-form > label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.promo-form > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+.promo-form input,
+.promo-form button {
+  height: 48px;
+  border: 0;
+  background: transparent;
+}
+.promo-form input {
+  min-width: 0;
+  padding: 0 14px;
+  outline: 0;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+.promo-form input::placeholder {
+  text-transform: none;
+}
+.promo-form > div:focus-within {
+  border-color: var(--purple);
+}
+.promo-form button {
+  padding: 0 14px;
+  color: var(--purple);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.promo-form button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.promo-form p {
+  min-height: 16px;
+  margin: 7px 2px 0;
+  color: #b54455;
+  font-size: 12px;
+}
+.promo-form p.is-success {
+  color: #288342;
+}
 .cart-summary__note {
   color: var(--muted);
   font-size: 11px;

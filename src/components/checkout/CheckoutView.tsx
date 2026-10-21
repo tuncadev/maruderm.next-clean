@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useCart } from "@/components/cart/CartProvider";
+import CartTotals from "@/components/cart/CartTotals";
 import { updateCheckoutAddressAction, selectShippingRateAction, submitCheckoutAction } from "@/app/actions/checkout";
 import NovaPoshtaPicker from "@/components/checkout/NovaPoshtaPicker";
 import { imageDimensions } from "@/lib/url";
@@ -358,10 +359,7 @@ export default function CheckoutView({
             </div>
           ))}
         </div>
-        <div className="cart-summary__row">
-          <span>{labels.goods} ({cart.itemsCount})</span>
-          <strong>{cart.totalHtml}</strong>
-        </div>
+        <CartTotals />
       </aside>
     </div>
   );

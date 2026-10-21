@@ -47,10 +47,18 @@ export interface ShippingRate {
   selected: boolean;
 }
 
+export interface AppliedCoupon {
+  code: string;
+  discountHtml: string;
+}
+
 export interface Cart {
   paymentMethods: string[];
   items: CartItem[];
   itemsCount: number;
+  /** Goods before coupon discounts. */
+  subtotalHtml: string;
+  coupons: AppliedCoupon[];
   totalHtml: string;
   needsShipping: boolean;
   shippingRates: ShippingRate[];
@@ -91,7 +99,12 @@ interface StoreApiItem {
   permalink: string;
   images: { thumbnail: string }[];
   prices: StoreApiPrices;
-  totals: { line_total: string; line_total_tax: string } & StoreApiPrices;
+  totals: { line_subtotal: string; line_subtotal_tax: string } & StoreApiPrices;
+}
+
+interface StoreApiCoupon {
+  code: string;
+  totals: { total_discount: string; total_discount_tax: string } & StoreApiPrices;
 }
 
 interface StoreApiAddress {
@@ -126,7 +139,8 @@ interface StoreApiCart {
   payment_methods?: string[];
   items: StoreApiItem[];
   items_count: number;
-  totals: { total_price: string } & StoreApiPrices;
+  coupons?: StoreApiCoupon[];
+  totals: { total_price: string; total_items: string; total_items_tax: string } & StoreApiPrices;
   needs_shipping: boolean;
   shipping_rates: { shipping_rates: StoreApiShippingRate[] }[];
   billing_address: StoreApiAddress;
@@ -167,10 +181,29 @@ function mapShippingRate(rate: StoreApiShippingRate): ShippingRate {
   };
 }
 
+function formatPrices(amount: number, prices: StoreApiPrices): string {
+  return formatMoney(
+    String(amount),
+    prices.currency_minor_unit,
+    prices.currency_symbol,
+    prices.currency_prefix,
+    prices.currency_suffix,
+    prices.currency_decimal_separator,
+  );
+}
+
 function mapCart(data: StoreApiCart): Cart {
   return {
     paymentMethods: data.payment_methods ?? [],
     itemsCount: data.items_count,
+    subtotalHtml: formatPrices(Number(data.totals.total_items) + Number(data.totals.total_items_tax), data.totals),
+    coupons: (data.coupons ?? []).map((coupon) => ({
+      code: coupon.code,
+      discountHtml: formatPrices(
+        Number(coupon.totals.total_discount) + Number(coupon.totals.total_discount_tax),
+        coupon.totals,
+      ),
+    })),
     totalHtml: formatMoney(
       data.totals.total_price,
       data.totals.currency_minor_unit,
@@ -202,16 +235,21 @@ function mapCart(data: StoreApiCart): Cart {
       ),
       unitPrice: Number(item.prices.price) / 10 ** item.prices.currency_minor_unit,
       currency: item.prices.currency_code,
-      lineTotalHtml: formatMoney(
-        String(Number(item.totals.line_total) + Number(item.totals.line_total_tax)),
-        item.totals.currency_minor_unit,
-        item.totals.currency_symbol,
-        item.totals.currency_prefix,
-        item.totals.currency_suffix,
-        item.totals.currency_decimal_separator,
+      // Before coupons, so lines add up to the goods subtotal; the summary
+      // shows each coupon's discount separately.
+      lineTotalHtml: formatPrices(
+        Number(item.totals.line_subtotal) + Number(item.totals.line_subtotal_tax),
+        item.totals,
       ),
     })),
   };
+}
+
+export class StoreApiError extends Error {
+  constructor(message: string, readonly code: string, readonly status: number) {
+    super(message);
+    this.name = "StoreApiError";
+  }
 }
 
 export async function storeApiRawRequest<T>(
@@ -281,7 +319,7 @@ async function requestStoreApi<T>(
   }
 
   if (!res.ok) {
-    throw new Error(errorBody?.message ?? `Store API request failed (${res.status})`);
+    throw new StoreApiError(errorBody?.message ?? `Store API request failed (${res.status})`, errorBody?.code ?? "", res.status);
   }
 
   return (await res.json()) as T;
@@ -319,6 +357,22 @@ export async function removeCartItem(key: string): Promise<Cart> {
     method: "POST",
     needsNonce: true,
     body: JSON.stringify({ key }),
+  });
+}
+
+export async function applyCoupon(code: string): Promise<Cart> {
+  return storeApiRequest("/cart/apply-coupon", {
+    method: "POST",
+    needsNonce: true,
+    body: JSON.stringify({ code }),
+  });
+}
+
+export async function removeCoupon(code: string): Promise<Cart> {
+  return storeApiRequest("/cart/remove-coupon", {
+    method: "POST",
+    needsNonce: true,
+    body: JSON.stringify({ code }),
   });
 }
 
