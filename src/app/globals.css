@@ -2844,6 +2844,9 @@ a {
   gap: 8px 18px;
   margin-top: 22px;
 }
+.footer-payments {
+  margin-top: 20px;
+}
 .footer-grid .footer-socials a {
   color: var(--ink);
   font-size: 11px;

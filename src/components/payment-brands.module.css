@@ -1,0 +1,35 @@
+.brands {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+/* Keep original artwork proportions, colors and clear space in both placements.
+   Mastercard's SVG already includes a quarter-circle of clear space.
+   Visa is at least 23px high, with more than 0.5x clear space on every side. */
+.mark {
+  display: inline-flex;
+  flex: 0 0 112px;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 64px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.mark img {
+  display: block;
+  flex: none;
+  height: auto;
+}
+
+.mastercard {
+  width: 76px;
+}
+
+.visa {
+  width: 74px;
+}

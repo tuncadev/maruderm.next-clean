@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useCart } from "@/components/cart/CartProvider";
 import CartTotals from "@/components/cart/CartTotals";
+import PaymentBrands from "@/components/PaymentBrands";
 import { updateCheckoutAddressAction, selectShippingRateAction, submitCheckoutAction } from "@/app/actions/checkout";
 import NovaPoshtaPicker from "@/components/checkout/NovaPoshtaPicker";
 import { imageDimensions } from "@/lib/url";
@@ -298,6 +299,11 @@ export default function CheckoutView({
                   <span>{method.title}</span>
                 </div>
                 <p className="checkout-payment-method__desc">{method.description}</p>
+                {method.id === "hutko" && (
+                  <div className="checkout-payment-brands">
+                    <PaymentBrands locale={locale} />
+                  </div>
+                )}
                 {method.id === "bacs" && paymentMethod === "bacs" && (
                   <dl className="checkout-bacs-account">
                     {bankDetailRows(locale).map((row) => (

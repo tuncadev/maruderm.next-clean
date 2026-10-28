@@ -107,6 +107,9 @@
   font-size: 12px;
   line-height: 1.5;
 }
+.checkout-payment-brands {
+  margin: 12px 0 0 26px;
+}
 .checkout-bacs-account {
   grid-template-columns: 1fr 1fr;
   gap: 10px 16px;

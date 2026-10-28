@@ -3,6 +3,7 @@ import { getFooterData } from "@/lib/footer";
 import { toInternalPath } from "@/lib/url";
 import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
 import FooterSubscribeForm from "@/components/FooterSubscribeForm";
+import PaymentBrands from "@/components/PaymentBrands";
 import { getRequestLocale } from "@/i18n/request";
 import { localizePathname } from "@/i18n/pathname";
 import { SOCIAL_PROFILES } from "@/lib/seo";
@@ -31,6 +32,9 @@ export default async function SiteFooter() {
               </a>
             ))}
           </nav>
+          <div className="footer-payments">
+            <PaymentBrands locale={locale} />
+          </div>
         </div>
         <div>
           <h3>{footer.catalogHeading}</h3>

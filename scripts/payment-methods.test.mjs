@@ -33,6 +33,8 @@ function checkout(ids, selected = null, afterShipping = ids, failure = null) {
     "@/i18n/StorefrontI18nProvider": { useStorefrontI18n: () => ({ locale: "uk", dictionary: { ui: {} } }) },
     "@/i18n/pathname": { localizePathname: (path) => path },
     "@/lib/url": { imageDimensions: () => ({}) },
+    "@/lib/bank-details": { bankDetailRows: () => [] },
+    "@/components/PaymentBrands": { default: "payment-brands" },
     "@/lib/storefrontError": { storefrontErrorCopy: { uk: { message: "Помилка" } } },
     "@/app/actions/checkout": {
       updateCheckoutAddressAction: async () => ({ shippingRates: [{ rateId: "local_pickup:1" }] }),
@@ -43,7 +45,7 @@ function checkout(ids, selected = null, afterShipping = ids, failure = null) {
   const View = load("../src/components/checkout/CheckoutView.tsx", (id) => dependencies[id] ?? {}, {
     document: { cookie: "" },
   }).default;
-  const tree = View({ initialContact: {}, bacsAccount: null });
+  const tree = View({ initialContact: {} });
   const nodes = [];
   function visit(node) {
     if (Array.isArray(node)) return node.forEach(visit);
@@ -52,12 +54,13 @@ function checkout(ids, selected = null, afterShipping = ids, failure = null) {
     visit(node.props?.children);
   }
   visit(tree);
-  return { calls, errors, radios: nodes.filter((n) => n.type === "input" && n.props.name === "paymentMethod"), submit: () => nodes.find((n) => n.type === "form").props.onSubmit({ preventDefault() {} }) };
+  return { calls, errors, brands: nodes.filter((n) => n.type === "payment-brands"), radios: nodes.filter((n) => n.type === "input" && n.props.name === "paymentMethod"), submit: () => nodes.find((n) => n.type === "form").props.onSubmit({ preventDefault() {} }) };
 }
 
 test("disabled COD is hidden and Woo's first supported method is selected", async () => {
   const view = checkout(["bacs", "hutko"], "cod");
   assert.equal(view.radios.length, 2);
+  assert.equal(view.brands.length, 1);
   assert.equal(view.radios[0].props.checked, true);
   await view.submit();
   assert.equal(view.calls[0], "bacs");
@@ -72,6 +75,7 @@ test("an enabled customer selection is retained", async () => {
 
 test("shipping removes eligibility: refresh without submitting a different payment method", async () => {
   const view = checkout(["cod", "bacs"], "cod", ["bacs"]);
+  assert.equal(view.brands.length, 0);
   await view.submit();
   assert.deepEqual(view.calls, ["refresh"]);
 });
@@ -80,6 +84,7 @@ test("empty or unsupported gateway lists never create an order", async () => {
   for (const ids of [[], ["unsupported_gateway"]]) {
     const view = checkout(ids);
     assert.equal(view.radios.length, 0);
+    assert.equal(view.brands.length, 0);
     await view.submit();
     assert.deepEqual(view.calls, ["refresh"]);
   }
