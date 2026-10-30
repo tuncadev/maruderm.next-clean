@@ -1,0 +1,138 @@
+/* Matches the 50px account/checkout fields (account.css .account-fields input). */
+.select {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  text-align: left;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 50px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.trigger:hover,
+.trigger[aria-expanded="true"],
+.trigger:focus-visible {
+  border-color: var(--purple);
+  outline: 0;
+}
+
+.trigger[aria-expanded="true"],
+.trigger:focus-visible {
+  box-shadow: 0 0 0 3px rgba(118, 71, 233, 0.08);
+}
+
+.trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.trigger.invalid {
+  border-color: #b3261e;
+}
+
+.trigger > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform 0.2s;
+}
+
+.trigger[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+
+.value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.options {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 6px);
+  left: 0;
+  width: min(280px, 80vw);
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(32, 32, 35, 0.12);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.above {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.active {
+  background: var(--soft-surface);
+}
+
+.option[aria-selected="true"] {
+  color: var(--purple);
+  font-weight: 600;
+}
+
+.option[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.label {
+  flex: 1;
+}
+
+.hint {
+  flex: none;
+  color: #636368;
+}
+
+.check {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger,
+  .trigger > svg {
+    transition: none;
+  }
+}

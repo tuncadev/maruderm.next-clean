@@ -1,0 +1,48 @@
+/* Same layout as an .account-fields label: caption, 50px control, small notes. */
+.field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.caption {
+  color: #4f4f54;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.country {
+  flex: 0 0 112px;
+}
+
+.flag {
+  display: inline-flex;
+  flex: none;
+  width: 21px;
+  height: 14px;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(32, 32, 35, 0.1);
+}
+
+.flag svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hint {
+  color: #636368;
+  font-size: 11px;
+  line-height: 1.4;
+}

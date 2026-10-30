@@ -20,7 +20,7 @@ function checkout(ids, selected = null, afterShipping = ids, failure = null) {
   const cart = { paymentMethods: ids, items: [], itemsCount: 1, totalHtml: "100", shippingRates: [] };
   // A minimal product keeps the checkout form mounted.
   cart.items = [{ key: "fixture", name: "Крем", image: "", quantity: 1 }];
-  const states = [{ firstName: "Іван", lastName: "Тест", email: "" }, "", "local_pickup", selected, null, null, false, null];
+  const states = [{ firstName: "Іван", lastName: "Тест", email: "", phone: "+380 67 123 45 67" }, "", "local_pickup", selected, null, null, false, false, null];
   const jsx = (type, props) => ({ type, props });
   const dependencies = {
     "react": { useState: () => {
@@ -34,7 +34,8 @@ function checkout(ids, selected = null, afterShipping = ids, failure = null) {
     "@/i18n/pathname": { localizePathname: (path) => path },
     "@/lib/url": { imageDimensions: () => ({}) },
     "@/lib/bank-details": { bankDetailRows: () => [] },
-    "@/components/PaymentBrands": { default: "payment-brands" },
+    "@/components/PaymentBrands": { default: "payment-brands", PaymentProviderLogo: "provider-logo" },
+    "@/lib/phone-countries": { validPhone: (phone) => phone === "+380 67 123 45 67" },
     "@/lib/storefrontError": { storefrontErrorCopy: { uk: { message: "Помилка" } } },
     "@/app/actions/checkout": {
       updateCheckoutAddressAction: async () => ({ shippingRates: [{ rateId: "local_pickup:1" }] }),
@@ -54,23 +55,33 @@ function checkout(ids, selected = null, afterShipping = ids, failure = null) {
     visit(node.props?.children);
   }
   visit(tree);
-  return { calls, errors, brands: nodes.filter((n) => n.type === "payment-brands"), radios: nodes.filter((n) => n.type === "input" && n.props.name === "paymentMethod"), submit: () => nodes.find((n) => n.type === "form").props.onSubmit({ preventDefault() {} }) };
+  return { calls, errors, brands: nodes.filter((n) => n.type === "payment-brands"), providers: nodes.filter((n) => n.type === "provider-logo").map((n) => n.props.provider), radios: nodes.filter((n) => n.type === "input" && n.props.name === "paymentMethod"), submit: () => nodes.find((n) => n.type === "form").props.onSubmit({ preventDefault() {} }) };
 }
 
-test("disabled COD is hidden and Woo's first supported method is selected", async () => {
+test("disabled COD is hidden and the first method in display order is selected", async () => {
   const view = checkout(["bacs", "hutko"], "cod");
   assert.equal(view.radios.length, 2);
   assert.equal(view.brands.length, 1);
   assert.equal(view.radios[0].props.checked, true);
   await view.submit();
-  assert.equal(view.calls[0], "bacs");
+  assert.equal(view.calls[0], "hutko");
 });
 
 test("an enabled customer selection is retained", async () => {
-  const view = checkout(["bacs", "hutko"], "hutko");
+  const view = checkout(["bacs", "hutko"], "bacs");
   assert.equal(view.radios[1].props.checked, true);
   await view.submit();
-  assert.equal(view.calls[0], "hutko");
+  assert.equal(view.calls[0], "bacs");
+});
+
+test("methods follow the owner's order and online cards show their provider logos", async () => {
+  const view = checkout(["cod", "bacs", "novapay-gateway", "hutko"], "novapay-gateway");
+  assert.equal(view.radios.length, 4);
+  assert.deepEqual(view.providers, ["hutko", "novapay"]);
+  assert.equal(view.brands.length, 2);
+  assert.equal(view.radios[1].props.checked, true);
+  await view.submit();
+  assert.equal(view.calls[0], "novapay-gateway");
 });
 
 test("shipping removes eligibility: refresh without submitting a different payment method", async () => {

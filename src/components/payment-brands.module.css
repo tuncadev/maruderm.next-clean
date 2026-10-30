@@ -2,21 +2,21 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   max-width: 100%;
 }
 
 /* Keep original artwork proportions, colors and clear space in both placements.
    Mastercard's SVG already includes a quarter-circle of clear space.
-   Visa is at least 23px high, with more than 0.5x clear space on every side. */
+   Sizes are half of the 2026-10-28 placement (owner request 2026-10-30). */
 .mark {
   display: inline-flex;
-  flex: 0 0 112px;
+  flex: 0 0 56px;
   align-items: center;
   justify-content: center;
-  width: 112px;
-  height: 64px;
-  border-radius: 8px;
+  width: 56px;
+  height: 32px;
+  border-radius: 4px;
   background: #fff;
 }
 
@@ -27,9 +27,24 @@
 }
 
 .mastercard {
-  width: 76px;
+  width: 38px;
 }
 
 .visa {
-  width: 74px;
+  width: 37px;
+}
+
+/* Provider marks sit beside the method title at the title's visual height. */
+.provider {
+  display: block;
+  flex: none;
+  height: auto;
+}
+
+.hutko {
+  width: 56px;
+}
+
+.novapay {
+  width: 80px;
 }

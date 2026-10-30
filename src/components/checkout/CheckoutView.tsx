@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useCart } from "@/components/cart/CartProvider";
 import CartTotals from "@/components/cart/CartTotals";
-import PaymentBrands from "@/components/PaymentBrands";
+import PaymentBrands, { PaymentProviderLogo, type PaymentProvider } from "@/components/PaymentBrands";
 import { updateCheckoutAddressAction, selectShippingRateAction, submitCheckoutAction } from "@/app/actions/checkout";
 import NovaPoshtaPicker from "@/components/checkout/NovaPoshtaPicker";
+import PhoneField from "@/components/forms/PhoneField";
+import { validPhone } from "@/lib/phone-countries";
 import { imageDimensions } from "@/lib/url";
 import type { Address } from "@/lib/cart";
 import type { NovaPoshtaCity, NovaPoshtaWarehouse } from "@/lib/novaPoshta";
@@ -18,7 +20,12 @@ import RecoveryMessage from "@/components/errors/RecoveryMessage";
 import { storefrontErrorCopy } from "@/lib/storefrontError";
 
 type ShippingMethod = "nova_poshta" | "local_pickup";
-type PaymentMethod = "hutko" | "cod" | "bacs";
+type PaymentMethod = "hutko" | "novapay-gateway" | "cod" | "bacs";
+
+const ONLINE_PAYMENT_PROVIDERS: Partial<Record<PaymentMethod, PaymentProvider>> = {
+  hutko: "hutko",
+  "novapay-gateway": "novapay",
+};
 
 const LATIN_LETTERS = /[a-zA-Z]/;
 
@@ -58,14 +65,14 @@ export default function CheckoutView({
   const { cart, ready, refresh, removeItem, pending: cartPending, error: cartError } = useCart();
   const { locale, dictionary } = useStorefrontI18n();
   const labels = dictionary.ui;
+  // Display order is fixed by the owner (2026-10-30); Woo decides availability only.
   const supportedPaymentMethods: { id: PaymentMethod; title: string; description: string }[] = [
     { id: "hutko", title: labels.cardOnline, description: labels.cardOnlineDescription },
-    { id: "cod", title: labels.cashOnDelivery, description: labels.cashOnDeliveryDescription },
+    { id: "novapay-gateway", title: labels.cardOnline, description: labels.novaPayOnlineDescription },
     { id: "bacs", title: labels.bankTransfer, description: labels.bankTransferDescription },
+    { id: "cod", title: labels.cashOnDelivery, description: labels.cashOnDeliveryDescription },
   ];
-  const paymentMethods = cart.paymentMethods.flatMap((id) =>
-    supportedPaymentMethods.filter((method) => method.id === id),
-  );
+  const paymentMethods = supportedPaymentMethods.filter((method) => cart.paymentMethods.includes(method.id));
   const router = useRouter();
   const [form, setForm] = useState<Address>(() => emptyAddress(initialContact));
   const [patronymic, setPatronymic] = useState("");
@@ -76,6 +83,7 @@ export default function CheckoutView({
   const [npCity, setNpCity] = useState<NovaPoshtaCity | null>(null);
   const [npWarehouse, setNpWarehouse] = useState<NovaPoshtaWarehouse | null>(null);
   const [pending, setPending] = useState(false);
+  const [phoneChecked, setPhoneChecked] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   function setField(field: keyof Address, value: string) {
@@ -87,6 +95,7 @@ export default function CheckoutView({
   const lastNameHasLatin = requiresCyrillicName && hasLatinChars(form.lastName);
   const patronymicHasLatin = requiresCyrillicName && hasLatinChars(patronymic);
   const hasNameError = firstNameHasLatin || lastNameHasLatin || patronymicHasLatin;
+  const phoneInvalid = phoneChecked && !validPhone(form.phone);
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -99,6 +108,11 @@ export default function CheckoutView({
 
     if (hasNameError) {
       setError(labels.cyrillicNameError);
+      return;
+    }
+
+    if (!validPhone(form.phone)) {
+      setPhoneChecked(true);
       return;
     }
 
@@ -148,7 +162,7 @@ export default function CheckoutView({
           : undefined,
       });
 
-      if (paymentMethod === "hutko" && result.redirectUrl) {
+      if (ONLINE_PAYMENT_PROVIDERS[paymentMethod] && result.redirectUrl) {
         window.location.assign(result.redirectUrl);
         return;
       }
@@ -228,15 +242,14 @@ export default function CheckoutView({
                 onChange={(event) => setField("email", event.target.value)}
               />
             </label>
-            <label>
-              <span>{labels.phone}</span>
-              <input
-                type="tel"
-                required
-                value={form.phone}
-                onChange={(event) => setField("phone", event.target.value)}
-              />
-            </label>
+            <PhoneField
+              id="checkout-phone"
+              label={labels.phone}
+              value={form.phone}
+              locale={locale}
+              invalid={phoneInvalid}
+              onChange={(phone) => setField("phone", phone)}
+            />
           </div>
         </section>
 
@@ -284,10 +297,13 @@ export default function CheckoutView({
           <h2>{labels.paymentMethod}</h2>
           {ready && paymentMethods.length === 0 && <p>{labels.noPaymentMethods}</p>}
           <div className="checkout-payment-methods">
-            {paymentMethods.map((method) => (
+            {paymentMethods.map((method) => {
+              const provider = ONLINE_PAYMENT_PROVIDERS[method.id];
+
+              return (
               <label
                 key={method.id}
-                className={`checkout-payment-method${paymentMethod === method.id ? " is-selected" : ""}`}
+                className={`checkout-payment-method${provider ? ` checkout-payment-method--${provider}` : ""}${paymentMethod === method.id ? " is-selected" : ""}`}
               >
                 <div className="checkout-payment-method__head">
                   <input
@@ -297,9 +313,10 @@ export default function CheckoutView({
                     onChange={() => setPaymentMethod(method.id)}
                   />
                   <span>{method.title}</span>
+                  {provider && <PaymentProviderLogo provider={provider} />}
                 </div>
                 <p className="checkout-payment-method__desc">{method.description}</p>
-                {method.id === "hutko" && (
+                {provider && (
                   <div className="checkout-payment-brands">
                     <PaymentBrands locale={locale} />
                   </div>
@@ -315,7 +332,8 @@ export default function CheckoutView({
                   </dl>
                 )}
               </label>
-            ))}
+              );
+            })}
           </div>
         </section>
 

@@ -21,11 +21,20 @@ Guidelines checked on 2026-10-28:
   specifies a minimum digital mark height of 23px, minimum clear space of 0.25x,
   recommended clear space of 0.5x, and blue/white primary colorways.
 
-Both marks sit on equal white backgrounds. Visa renders at about 24px high with
+Both marks sit on equal white backgrounds. Visa originally rendered at about 24px high with
 at least 0.5x clear space; the Mastercard SVG preserves its built-in clear space.
 Do not crop the SVG, recolor either mark, stretch the images, or remove this
 spacing when changing their presentation. The accessible group label supports
 Ukrainian and Russian; brand names remain unchanged.
 
-These are card acceptance marks. Adding them does not enable NovaPay or change
-the existing Hutko payment integration.
+Size change (owner request 2026-10-30): every mark box was halved to 56x32px
+(Mastercard 38px wide, Visa 37px wide, about 12px high). This is below Visa's
+23px digital minimum noted above; the owner chose the smaller size.
+
+Checkout lists HUTKO, NovaPay, bank transfer, then cash on delivery. Both online
+methods are titled "Онлайн карткою" (ru "Онлайн картой") with the provider mark
+beside the title, Mastercard and Visa below, and the provider's colors on the
+card (HUTKO #e40b2d, NovaPay #690dd3). Provider marks: `hutko` (HUTKO logo from the hutko-payment plugin, stored as
+`public/payment/hutko.png`) and `novapay-gateway` (NovaPay logo from the
+official NovaPay WooCommerce plugin, stored as `public/payment/novapay.svg`).
+The footer shows the card marks only.

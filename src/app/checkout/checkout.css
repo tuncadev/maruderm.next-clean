@@ -103,9 +103,37 @@
 }
 .checkout-payment-method__desc {
   margin: 4px 0 0 26px;
-  color: var(--muted);
+  color: #353535;
   font-size: 12px;
   line-height: 1.5;
+}
+/* Online card methods carry their provider's colors: HUTKO red, NovaPay violet. */
+.checkout-payment-method--hutko {
+  --payment-brand: #e40b2d;
+  --payment-brand-soft: #fdf0f2;
+}
+.checkout-payment-method--novapay {
+  --payment-brand: #690dd3;
+  --payment-brand-soft: #f5effd;
+}
+.checkout-payment-method--hutko,
+.checkout-payment-method--novapay {
+  border-color: var(--payment-brand);
+  border-left-width: 4px;
+  background: #fff;
+}
+.checkout-payment-method--hutko.is-selected,
+.checkout-payment-method--novapay.is-selected {
+  border-color: var(--payment-brand);
+  background: var(--payment-brand-soft);
+}
+.checkout-payment-method--hutko input,
+.checkout-payment-method--novapay input {
+  accent-color: var(--payment-brand);
+}
+.checkout-payment-method--hutko .checkout-payment-method__head span,
+.checkout-payment-method--novapay .checkout-payment-method__head span {
+  color: var(--payment-brand);
 }
 .checkout-payment-brands {
   margin: 12px 0 0 26px;
