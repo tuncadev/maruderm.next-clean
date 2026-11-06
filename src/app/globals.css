@@ -2841,26 +2841,38 @@ a {
 .footer-socials {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
+  gap: 12px;
   margin-top: 22px;
 }
 .footer-payments {
   margin-top: 20px;
 }
 .footer-grid .footer-socials a {
-  color: var(--ink);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 4px;
-  transition: color 180ms ease, text-decoration-color 180ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: #fff;
+  text-decoration: none;
 }
-.footer-grid .footer-socials a:hover,
+.footer-socials a[data-network="instagram"] {
+  background: radial-gradient(circle at 30% 105%, #feda75 0%, #fa7e1e 25%, #d62976 55%, #962fbf 80%, #4f5bd5 100%);
+}
+.footer-socials a[data-network="tiktok"] {
+  background: #111;
+}
+.footer-socials a[data-network="facebook"] {
+  background: #0866ff;
+}
+.footer-grid .footer-socials a:hover {
+  box-shadow: 0 0 0 2px var(--soft-surface), 0 0 0 3px var(--ink);
+}
 .footer-grid .footer-socials a:focus-visible {
-  color: var(--purple);
-  text-decoration-color: currentColor;
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
 }
 .footer-brand .footer-logo {
   display: inline-grid;
