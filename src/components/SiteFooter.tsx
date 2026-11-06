@@ -8,6 +8,35 @@ import { getRequestLocale } from "@/i18n/request";
 import { localizePathname } from "@/i18n/pathname";
 import { SOCIAL_PROFILES } from "@/lib/seo";
 
+function SocialIcon({ network }: { network: (typeof SOCIAL_PROFILES)[number]["label"] }) {
+  if (network === "Instagram") {
+    return (
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" focusable="false">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+
+  if (network === "TikTok") {
+    const note = "M16.6 2H13v13.2a3.1 3.1 0 1 1-2.7-3.1V8.5a6.7 6.7 0 1 0 6.3 6.7V8.6a8.4 8.4 0 0 0 4.9 1.6V6.6A4.9 4.9 0 0 1 16.6 2Z";
+    return (
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <path d={note} fill="#25f4ee" transform="translate(-0.7 -0.5)" />
+        <path d={note} fill="#fe2c55" transform="translate(0.7 0.5)" />
+        <path d={note} fill="currentColor" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M13.5 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.8 1.8-1.8H17V2.3c-.3 0-1.3-.3-2.6-.3-2.7 0-4.4 1.6-4.4 4.6v2.9H7V13h3v9h3.5Z" />
+    </svg>
+  );
+}
+
 export default async function SiteFooter() {
   const locale = await getRequestLocale();
   const footer = await getFooterData(locale);
@@ -27,8 +56,16 @@ export default async function SiteFooter() {
           <p>{footer.description}</p>
           <nav className="footer-socials" aria-label={locale === "ru" ? "Мы в социальных сетях" : "Ми в соціальних мережах"}>
             {SOCIAL_PROFILES.map((profile) => (
-              <a key={profile.label} href={profile.url} target="_blank" rel="noopener noreferrer">
-                {profile.label}
+              <a
+                key={profile.label}
+                href={profile.url}
+                data-network={profile.label.toLowerCase()}
+                aria-label={profile.label}
+                title={profile.label}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <SocialIcon network={profile.label} />
               </a>
             ))}
           </nav>
