@@ -1,5 +1,5 @@
 import { getProduct } from "@/lib/product";
-import { getCatalog } from "@/lib/catalog";
+import { findCatalogCategory, getCatalog } from "@/lib/catalog";
 import { entityPath } from "@/lib/entity-paths";
 import { localizePathname } from "@/i18n/pathname";
 import type { Locale } from "@/i18n/config";
@@ -19,7 +19,7 @@ export async function resolveProductEntity(slug: string[], locale: Locale) {
 export async function resolveCategoryEntity(slug: string[], locale: Locale) {
   const catalog = await getCatalog(locale);
   const leaf = slug.at(-1) ?? "";
-  const category = catalog.categoryOptions.find((option) => option.value === leaf || option.canonicalValue === leaf);
+  const category = findCatalogCategory(catalog, leaf);
   if (!category) return null;
   return {
     catalog,

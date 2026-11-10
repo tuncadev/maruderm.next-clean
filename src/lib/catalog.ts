@@ -62,6 +62,13 @@ export interface Catalog {
   navigationCategories: NavCategory[];
 }
 
+// Existence is independent of product count: a known empty category stays valid.
+export function findCatalogCategory(catalog: Catalog, slug: string) {
+  return catalog.categoryOptions.find(
+    (option) => option.value === slug || option.canonicalValue === slug,
+  );
+}
+
 const CATALOG_QUERY = /* GraphQL */ `
   query MarudermCatalog($language: String!) {
     marudermCatalog(language: $language) {

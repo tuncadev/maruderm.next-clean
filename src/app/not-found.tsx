@@ -14,6 +14,7 @@ const copy = {
     description: "Посилання могло застаріти або адреса змінилася. Повернімося туди, де точно є щось корисне для вашого ритуалу.",
     catalog: "Перейти до каталогу",
     home: "На головну",
+    categories: "Категорії каталогу",
     slowBeauty: "усвідомлена краса",
     dailyRitual: "ваш щоденний ритуал",
     meanwhile: "Поки ми шукаємо сторінку",
@@ -33,6 +34,7 @@ const copy = {
     description: "Ссылка могла устареть или адрес изменился. Вернёмся туда, где точно есть что-то полезное для вашего ритуала.",
     catalog: "Перейти в каталог",
     home: "На главную",
+    categories: "Категории каталога",
     slowBeauty: "осознанная красота",
     dailyRitual: "ваш ежедневный ритуал",
     meanwhile: "Пока мы ищем страницу",
@@ -75,6 +77,17 @@ export default async function NotFound() {
               </Link>
               <Link className="error-hero__home-link" href={homePath}>{labels.home}</Link>
             </div>
+            {catalog && catalog.navigationCategories.length > 0 && (
+              <nav aria-label={labels.categories}>
+                <ul>
+                  {catalog.navigationCategories.map((category) => (
+                    <li key={category.value}>
+                      <Link className="text-link" href={category.url}>{category.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
           </div>
           <div className="error-hero__art" aria-hidden="true">
             <span className="error-hero__orbit error-hero__orbit--one" />
