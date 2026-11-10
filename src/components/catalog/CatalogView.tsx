@@ -32,6 +32,10 @@ import ProductCard from "@/components/ProductCard";
 import { useStorefrontI18n } from "@/i18n/StorefrontI18nProvider";
 import { localizePathname } from "@/i18n/pathname";
 import EditorialProductFan from "@/components/catalog/EditorialProductFan";
+import CleansingCategoryGuide, {
+  CLEANSING_CATEGORY_INTRO,
+  CLEANSING_CATEGORY_SLUG,
+} from "@/components/catalog/CleansingCategoryGuide";
 
 interface CatalogViewProps {
   catalog: Catalog;
@@ -65,8 +69,11 @@ export default function CatalogView({ catalog, initialCategory, searchParams }: 
     : undefined;
 
   const title = activeCategoryOption?.label ?? labels.title;
+  const showCleansingGuide = locale === "uk" && activeCategorySlug === CLEANSING_CATEGORY_SLUG;
   const description =
-    (activeCategoryOption?.description || "").trim() !== ""
+    showCleansingGuide
+      ? CLEANSING_CATEGORY_INTRO
+      : (activeCategoryOption?.description || "").trim() !== ""
       ? activeCategoryOption!.description
       : labels.description;
 
@@ -263,6 +270,8 @@ export default function CatalogView({ catalog, initialCategory, searchParams }: 
           </div>
         </div>
       </section>
+
+      {showCleansingGuide && <CleansingCategoryGuide catalog={catalog} />}
 
       <EditorialProductFan
         products={products}
