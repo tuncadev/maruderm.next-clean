@@ -52,8 +52,9 @@ loop before the completed implementation.
 ## Review and publication limits
 
 The Ukrainian-only feature flag is unchanged. Russian route behavior is covered
-by fixtures, not an enabled Russian storefront. Visual acceptance remains with
-the owner. No production requests or search-index checks were performed.
+by fixtures, not an enabled Russian storefront. The owner approved the delivered
+work and then explicitly requested completion. No production requests or
+search-index checks were performed.
 
 Proxy adds an identity lookup before rendering entity pages; no performance
 benchmark is claimed. Existing GraphQL caching remains unchanged.
@@ -65,13 +66,23 @@ page, so their eventual integration requires review; no conflict resolution or
 publication was performed here. T01's WordPress-before-Next publication order
 still applies when that separate change is published.
 
-Discovery lesson: inventory registry and source paths before reads, and retain
-explicit Git source refs for branch-only workflow helpers. The reviewed helper
-at `d2050a0` was used to attempt this card's evidence update, not to claim another
-card or advertise an installed command on this branch.
+## ClickUp completion and mismatch investigation
 
-The helper stopped during destination verification, before any card write:
-list `1500520000133187` is now named `SEO Tasks`, whereas the reviewed workflow
-requires `Maruderm`. The list ID and space ID still match. Card evidence/stage
-updates remain blocked until that workflow destination change is reconciled.
-The implementation and evidence remain reviewable in this repository.
+The initial evidence update stopped before any write because the old helper
+snapshot at `d2050a0` expected list name `Maruderm`. The list is now named
+`SEO Tasks`, and space `1500520000105934` is named `Maruderm`. List ID
+`1500520000133187`, space/workspace membership, token identity and the T02
+card's identity all still match. The old display-name check caused the failure;
+the inspected API metadata does not identify who renamed it or when.
+
+Another session had already corrected the actual ignored installation under
+`.agents/card-workflows/`. This chat initially missed that change and continued
+using the old Git snapshot. The installed helper passed live verification, and
+T02 was marked Done on the owner's explicit instruction. Status and the appended
+approval, implementation evidence and limitations were read back successfully.
+No remote list rename/replacement, additional card claim, push or deployment
+was performed.
+
+Discovery lesson: inspect current routing, skill symlinks and the ignored local
+installation before loading historical workflow code. Preserve recorded local
+workflow decisions across task branches and concurrent sessions.
