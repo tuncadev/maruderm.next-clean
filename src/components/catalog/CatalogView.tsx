@@ -224,6 +224,11 @@ export default function CatalogView({ catalog, initialCategory, searchParams }: 
             <div>
               <span className="kicker">{labels.collectionEyebrow}</span>
               <h1>{title}</h1>
+              {showCleansingGuide && (
+                <a className="catalog-hero__guide-link" href="#yak-obraty-ochyshchennia">
+                  Допомога з вибором <span aria-hidden="true">↓</span>
+                </a>
+              )}
             </div>
             <p>{description}</p>
           </div>

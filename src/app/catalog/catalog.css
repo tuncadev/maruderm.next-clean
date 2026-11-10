@@ -73,6 +73,7 @@
 /* ---------------- Category selection guide ---------------- */
 .category-guide {
   padding: 16px 0 48px;
+  scroll-margin-top: 140px;
 }
 .category-guide__panel {
   padding: clamp(22px, 4vw, 48px);
@@ -185,6 +186,30 @@
   color: var(--muted);
   margin: 0;
   font-size: 15px;
+}
+.catalog-hero__guide-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 48px;
+  margin-top: 24px;
+  padding: 12px 22px;
+  border: 2px solid #31553b;
+  border-radius: 999px;
+  background: #31553b;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.catalog-hero__guide-link:hover {
+  background: #233f2b;
+  border-color: #233f2b;
+}
+.catalog-hero__guide-link:focus-visible {
+  outline: 3px solid #31553b;
+  outline-offset: 4px;
 }
 .catalog-content {
   padding: 54px 0 100px;
