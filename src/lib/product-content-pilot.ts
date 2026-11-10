@@ -1,12 +1,6 @@
 import type { ProductDetail } from "@/lib/product";
 import type { Locale } from "@/i18n/config";
-
-export function isProductContentPilot(product: ProductDetail, locale: Locale): boolean {
-  return locale === "uk"
-    && product.databaseId === 5959
-    && product.slug === "syrovatka-z-niatsynamidom-10-30-ml"
-    && product.sku === "8682397030772";
-}
+import { getProductDecisionGuide } from "@/lib/product-decision-content";
 
 // Owner requested one real-page Ukrainian draft, 10 November 2026. Copy only:
 // preserve catalog identity, INCI, media, price, availability, reviews and links.
@@ -37,7 +31,23 @@ const serumCopy: Pick<ProductDetail,
 };
 
 export function applyProductContentPilot(product: ProductDetail | null, locale: Locale): ProductDetail | null {
-  return product && isProductContentPilot(product, locale)
-    ? { ...product, ...serumCopy }
-    : product;
+  if (!product) return null;
+  const guide = getProductDecisionGuide(product, locale);
+  if (!guide) return product;
+  // Retain the accepted example's copy while extending the same copy-only boundary.
+  if (guide.sku === "8682397030772") return { ...product, ...serumCopy };
+  return {
+    ...product,
+    lead: guide.intro,
+    descriptionHtml: `<p>${guide.intro}</p><p>${guide.suitability}</p><p>${guide.limitations}</p>`,
+    highlights: guide.highlights,
+    benefits: [
+      { title: "Орієнтир вибору", text: guide.suitability },
+      { title: "Особливість формули", text: guide.ingredients.map((item) => `${item.title}. ${item.text}`).join(" ") },
+      { title: "Місце в догляді", text: guide.usage.map((item) => item.text).join(" ") },
+    ],
+    ingredients: guide.ingredients,
+    formula: guide.formula,
+    routine: guide.usage,
+  };
 }
