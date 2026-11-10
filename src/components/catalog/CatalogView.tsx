@@ -32,10 +32,8 @@ import ProductCard from "@/components/ProductCard";
 import { useStorefrontI18n } from "@/i18n/StorefrontI18nProvider";
 import { localizePathname } from "@/i18n/pathname";
 import EditorialProductFan from "@/components/catalog/EditorialProductFan";
-import CleansingCategoryGuide, {
-  CLEANSING_CATEGORY_INTRO,
-  CLEANSING_CATEGORY_SLUG,
-} from "@/components/catalog/CleansingCategoryGuide";
+import CategorySelectionGuide from "@/components/catalog/CategorySelectionGuide";
+import { categoryGuideAnchor, getCategoryGuide } from "@/lib/category-guides";
 
 interface CatalogViewProps {
   catalog: Catalog;
@@ -69,10 +67,10 @@ export default function CatalogView({ catalog, initialCategory, searchParams }: 
     : undefined;
 
   const title = activeCategoryOption?.label ?? labels.title;
-  const showCleansingGuide = locale === "uk" && activeCategorySlug === CLEANSING_CATEGORY_SLUG;
+  const categoryGuide = locale === "uk" ? getCategoryGuide(activeCategorySlug) : undefined;
   const description =
-    showCleansingGuide
-      ? CLEANSING_CATEGORY_INTRO
+    categoryGuide
+      ? categoryGuide.intro
       : (activeCategoryOption?.description || "").trim() !== ""
       ? activeCategoryOption!.description
       : labels.description;
@@ -224,8 +222,8 @@ export default function CatalogView({ catalog, initialCategory, searchParams }: 
             <div>
               <span className="kicker">{labels.collectionEyebrow}</span>
               <h1>{title}</h1>
-              {showCleansingGuide && (
-                <a className="catalog-hero__guide-link" href="#yak-obraty-ochyshchennia">
+              {categoryGuide && activeCategorySlug && (
+                <a className="catalog-hero__guide-link" href={`#${categoryGuideAnchor(activeCategorySlug)}`}>
                   Допомога з вибором <span aria-hidden="true">↓</span>
                 </a>
               )}
@@ -276,7 +274,9 @@ export default function CatalogView({ catalog, initialCategory, searchParams }: 
         </div>
       </section>
 
-      {showCleansingGuide && <CleansingCategoryGuide catalog={catalog} />}
+      {categoryGuide && activeCategorySlug && (
+        <CategorySelectionGuide catalog={catalog} categorySlug={activeCategorySlug} guide={categoryGuide} />
+      )}
 
       <EditorialProductFan
         products={products}

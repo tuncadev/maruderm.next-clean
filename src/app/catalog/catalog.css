@@ -96,6 +96,22 @@
 .category-guide__intro {
   max-width: 760px;
 }
+.category-guide__criteria {
+  padding-left: 20px;
+}
+.category-guide__criteria li + li {
+  margin-top: 10px;
+}
+.category-guide .category-guide__catalog-note {
+  font-size: 14px;
+}
+.category-guide__related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 0;
+  list-style: none;
+}
 .category-guide a {
   color: #31553b;
   text-decoration: underline;
@@ -195,20 +211,21 @@
   min-height: 48px;
   margin-top: 24px;
   padding: 12px 22px;
-  border: 2px solid #31553b;
+  border: 2px solid #c49ce5;
   border-radius: 999px;
-  background: #31553b;
-  color: #fff;
+  background: linear-gradient(110deg, #e4c5ff, #ffd2e7 60%, #d3e3ff);
+  box-shadow: 0 4px 16px #9c62d326;
+  color: #3b205b;
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
 }
 .catalog-hero__guide-link:hover {
-  background: #233f2b;
-  border-color: #233f2b;
+  background: linear-gradient(110deg, #d9b3ff, #ffc0df 60%, #bfd5ff);
+  border-color: #9f66cb;
 }
 .catalog-hero__guide-link:focus-visible {
-  outline: 3px solid #31553b;
+  outline: 3px solid #7842a3;
   outline-offset: 4px;
 }
 .catalog-content {

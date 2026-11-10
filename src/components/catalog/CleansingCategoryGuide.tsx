@@ -2,9 +2,7 @@ import Link from "next/link";
 import type { Catalog } from "@/lib/catalog";
 import { toInternalPath } from "@/lib/url";
 
-export const CLEANSING_CATEGORY_SLUG = "zasoby-dlya-ochyshhennya-oblychchya";
-export const CLEANSING_CATEGORY_INTRO =
-  "Обирайте очищення за завданням: зняти макіяж і сонцезахист або змити щоденні забруднення та надлишки себуму. Порівняйте формати нижче, щоб знайти свій варіант.";
+import { CLEANSING_CATEGORY_SLUG } from "@/lib/category-guides";
 
 // T11 Ukrainian-only pilot requested by the owner. Product URLs come from the
 // catalog; no stock, sales-rank or completed editorial-review claim is authored.
