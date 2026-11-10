@@ -6,7 +6,7 @@ export default function ProductDecisionGuide({ guide }: { guide: ProductDecision
       <div className="shell">
         <div className="product-decision-guide__panel">
           <span className="kicker">Допомога з вибором</span>
-          <h2 id="product-decision-title">Чи підійде вам ця сироватка?</h2>
+          <h2 id="product-decision-title">{guide.title ?? "Чи підійде вам ця сироватка?"}</h2>
           <p className="product-decision-guide__intro">{guide.intro}</p>
           <div className="product-decision-guide__grid">
             <article>
@@ -18,7 +18,11 @@ export default function ProductDecisionGuide({ guide }: { guide: ProductDecision
               {guide.ingredients.map((ingredient) => (
                 <p key={ingredient.title}><strong>{ingredient.title}.</strong> {ingredient.text}</p>
               ))}
-              <p><a href="#product-specifications">Перегляньте повний склад</a>, особливо якщо знаєте про власну реакцію на певний компонент.</p>
+              {guide.ingredientsNote ? (
+                <p>{guide.ingredientsNote}</p>
+              ) : (
+                <p><a href="#product-specifications">Перегляньте повний склад</a>, особливо якщо знаєте про власну реакцію на певний компонент.</p>
+              )}
             </article>
             <article>
               <h3>Як включити в догляд</h3>

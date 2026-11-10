@@ -1,7 +1,10 @@
 import type { ProductDetail, TextPair } from "@/lib/product";
 import type { Locale } from "@/i18n/config";
+import { tonerGuides } from "@/lib/product-toner-content";
 
 export interface ProductDecisionContent {
+  title?: string;
+  ingredientsNote?: string;
   sku: string;
   productId: number;
   slug: string;
@@ -588,6 +591,7 @@ const serumGuides: ProductDecisionContent[] = [
 
 export function getProductDecisionGuide(product: ProductDetail, locale: Locale): ProductDecisionContent | null {
   if (locale !== "uk") return null;
-  return serumGuides.find((guide) => guide.sku === product.sku
-    && guide.productId === product.databaseId && guide.slug === product.slug) ?? null;
+  const matches = (guide: ProductDecisionContent) => guide.sku === product.sku
+    && guide.productId === product.databaseId && guide.slug === product.slug;
+  return serumGuides.find(matches) ?? tonerGuides.find(matches) ?? null;
 }
