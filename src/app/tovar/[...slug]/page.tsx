@@ -9,7 +9,6 @@ import {
   absoluteUrl,
   breadcrumbSchema,
   createMetadata,
-  priceFromHtml,
   stripHtml,
 } from "@/lib/seo";
 import { getRequestLocale } from "@/i18n/request";
@@ -70,7 +69,7 @@ export default async function ProductPage(props: PageProps<"/tovar/[...slug]">) 
   const [productCard] = await getProductsByIds([product.databaseId], locale);
 
   const path = localizePathname(`/tovar/${slug.join("/")}`, locale);
-  const price = priceFromHtml(product.priceHtml);
+  const price = product.price;
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -83,13 +82,13 @@ export default async function ProductPage(props: PageProps<"/tovar/[...slug]">) 
     category: product.categoryName,
     inLanguage: locale === "ru" ? "ru-UA" : "uk-UA",
     brand: { "@type": "Brand", name: BRAND_NAME },
-    ...(price !== null
+    ...(typeof price === "number" && Number.isFinite(price) && price >= 0 && product.currency
       ? {
           offers: {
             "@type": "Offer",
             url: absoluteUrl(path),
             price: price.toFixed(2),
-            priceCurrency: "UAH",
+            priceCurrency: product.currency,
             availability: product.inStock
               ? "https://schema.org/InStock"
               : "https://schema.org/OutOfStock",

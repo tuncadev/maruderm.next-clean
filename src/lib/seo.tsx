@@ -123,12 +123,6 @@ export function stripHtml(value: string): string {
     .trim();
 }
 
-export function priceFromHtml(value: string): number | null {
-  const normalized = stripHtml(value).replace(/[^\d,.]/g, "").replace(",", ".");
-  const price = Number.parseFloat(normalized);
-  return Number.isFinite(price) ? price : null;
-}
-
 export function breadcrumbSchema(items: { name: string; path: string }[]): JsonLdObject {
   return {
     "@context": "https://schema.org",

@@ -13,6 +13,8 @@ export interface CatalogProduct {
   imageAlt: string;
   priceHtml: string;
   price: number | null;
+  regularPrice: number | null;
+  currency: string;
   categoryLabel: string;
   categorySlugs: string[];
   skinTypeSlugs: string[];
@@ -73,6 +75,8 @@ const CATALOG_QUERY = /* GraphQL */ `
         imageAlt
         priceHtml
         price
+        regularPrice
+        currency
         categoryLabel
         categorySlugs
         skinTypeSlugs
@@ -150,6 +154,8 @@ const PRODUCTS_BY_IDS_QUERY = /* GraphQL */ `
       imageAlt
       priceHtml
       price
+      regularPrice
+      currency
       categoryLabel
       categorySlugs
       skinTypeSlugs

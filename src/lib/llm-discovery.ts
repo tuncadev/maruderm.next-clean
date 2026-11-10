@@ -23,7 +23,7 @@ function categoryLines(categories: FilterOption[]): string[] {
 function productLines(products: CatalogProduct[]): string[] {
   return products.map((product) => {
     const availability = product.inStock ? "in stock" : "currently out of stock";
-    const price = product.price === null ? "price available on product page" : `${product.price.toFixed(2)} UAH`;
+    const price = product.price === null ? "price available on product page" : `${product.price.toFixed(2)} ${product.currency}`;
     return markdownLink(product.name, product.url, `${product.categoryLabel}; ${price}; ${availability}`);
   });
 }
