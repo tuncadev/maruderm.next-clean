@@ -35,6 +35,10 @@ const SOURCE_SLUGS: Partial<Record<ContentPageSlug, string>> = {
   [TERMS_AND_PRIVACY_SLUG]: "terms-and-privacy",
 };
 
+export function contentSourceSlug(slug: ContentPageSlug): string {
+  return SOURCE_SLUGS[slug] ?? slug;
+}
+
 const MAIN_PATTERN = /<main(?:\s[^>]*)?>[\s\S]*?<\/main>/i;
 const TITLE_PATTERN = /<title>([\s\S]*?)<\/title>/i;
 const DESCRIPTION_PATTERN = /<meta\s+name=["']description["']\s+content=["']([^"']*)["']\s*\/?\s*>/i;
@@ -119,7 +123,7 @@ export class WordPressContentPageRepository {
       return { ...page, title: contentTitle(page.title), html: localizeRussianHtmlLinks(page.html) };
     }
 
-    const sourceSlug = SOURCE_SLUGS[slug] ?? slug;
+    const sourceSlug = contentSourceSlug(slug);
     const sourceUrl = new URL(`/${sourceSlug}/`, WORDPRESS_URL);
     sourceUrl.searchParams.set("maruderm_headless_source", "1");
     const response = await this.fetchSource(sourceUrl);
