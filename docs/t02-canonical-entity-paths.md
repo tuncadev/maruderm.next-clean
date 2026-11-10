@@ -67,5 +67,11 @@ still applies when that separate change is published.
 
 Discovery lesson: inventory registry and source paths before reads, and retain
 explicit Git source refs for branch-only workflow helpers. The reviewed helper
-at `d2050a0` is used only to update/read back this card's evidence, not to claim
-another card or advertise an installed command on this branch.
+at `d2050a0` was used to attempt this card's evidence update, not to claim another
+card or advertise an installed command on this branch.
+
+The helper stopped during destination verification, before any card write:
+list `1500520000133187` is now named `SEO Tasks`, whereas the reviewed workflow
+requires `Maruderm`. The list ID and space ID still match. Card evidence/stage
+updates remain blocked until that workflow destination change is reconciled.
+The implementation and evidence remain reviewable in this repository.
