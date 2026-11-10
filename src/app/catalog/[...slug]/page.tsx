@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { getCatalog } from "@/lib/catalog";
+import { resolveCategoryRoute } from "@/lib/entity-routing";
+import { entityPath } from "@/lib/entity-paths";
 import CatalogView from "@/components/catalog/CatalogView";
 import { createMetadata, JsonLd, absoluteUrl, breadcrumbSchema } from "@/lib/seo";
 import type { RawSearchParams } from "@/lib/catalogFilters";
@@ -17,13 +19,12 @@ export async function generateMetadata(
     props.searchParams as Promise<RawSearchParams>,
     getRequestLocale(),
   ]);
-  const [catalog, counterpartCatalog, dictionary] = await Promise.all([getCatalog(locale), getCatalog(locale === "ru" ? "uk" : "ru"), getDictionary(locale)]);
-  const leafSlug = slug[slug.length - 1] ?? "";
-  const category = catalog.categoryOptions.find((option) => option.value === leafSlug);
-  const counterpartCategory = category && counterpartCatalog.categoryOptions.find(
-    (option) => option.canonicalValue === (category.canonicalValue ?? category.value),
+  const [{ catalog, category, path }, counterpartCatalog, dictionary] = await Promise.all([
+    resolveCategoryRoute(slug, locale, searchParams), getCatalog(locale === "ru" ? "uk" : "ru"), getDictionary(locale),
+  ]);
+  const counterpartCategory = counterpartCatalog.categoryOptions.find(
+    (option) => (option.canonicalValue ?? option.value) === (category.canonicalValue ?? category.value),
   );
-  const path = localizePathname(`/catalog/${slug.join("/")}`, locale);
   const hasFilters = Object.values(searchParams).some((value) => value !== undefined);
   const title = category?.label ?? dictionary.ui.catalogFallback;
   const description = category?.description?.trim() ||
@@ -33,12 +34,12 @@ export async function generateMetadata(
     title: `${title} Maruderm — ${dictionary.ui.buyInUkraine}`,
     description,
     path,
-    image: catalog.navigationCategories.find((item) => item.value === leafSlug)?.imageUrl,
-    index: !hasFilters && Boolean(category),
-    languagePaths: category ? {
-      [locale]: category.url,
-      [locale === "ru" ? "uk" : "ru"]: counterpartCategory?.url ?? path,
-    } : undefined,
+    image: catalog.navigationCategories.find((item) => item.value === category.value)?.imageUrl,
+    index: !hasFilters,
+    languagePaths: {
+      [locale]: path,
+      [locale === "ru" ? "uk" : "ru"]: counterpartCategory ? entityPath(counterpartCategory.url, locale === "ru" ? "uk" : "ru") : path,
+    },
   });
 }
 
@@ -49,21 +50,18 @@ export default async function CatalogCategoryPage(props: PageProps<"/catalog/[..
     getRequestLocale(),
   ]);
   const hasFilters = Object.values(searchParams).some((value) => value !== undefined);
-  const leafSlug = slug[slug.length - 1] ?? null;
-  const [catalog, dictionary] = await Promise.all([getCatalog(locale), getDictionary(locale)]);
-  const category = catalog.categoryOptions.find(
-    (option) => option.value === leafSlug || option.canonicalValue === leafSlug,
-  );
-  const resolvedCategorySlug = category?.value ?? leafSlug;
+  const [{ catalog, category, path }, dictionary] = await Promise.all([
+    resolveCategoryRoute(slug, locale, searchParams), getDictionary(locale),
+  ]);
+  const resolvedCategorySlug = category.value;
 
   const categoryProducts = catalog.products.filter((product) =>
     product.categorySlugs.includes(resolvedCategorySlug ?? ""),
   );
-  const path = localizePathname(`/catalog/${slug.join("/")}`, locale);
-  const categoryBreadcrumbs = slug.map((segment, index) => ({
-    name: catalog.categoryOptions.find((option) => option.value === segment)?.label ?? segment,
-    path: localizePathname(`/catalog/${slug.slice(0, index + 1).join("/")}`, locale),
-  }));
+  const categoryBreadcrumbs = catalog.categoryOptions
+    .map((option) => ({ name: option.label, path: entityPath(option.url, locale) }))
+    .filter((item) => item.path === path || path.startsWith(`${item.path}/`))
+    .sort((a, b) => a.path.length - b.path.length);
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",

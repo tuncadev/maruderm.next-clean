@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { normalizeEntityUrl } from "@/lib/entity-paths";
 import { getPathnameLocale, localizePathname, stripLocalePrefix } from "@/i18n/pathname";
 import { LOCALE_DEFINITIONS, isMultilingualEnabled, type Locale } from "@/i18n/config";
 
@@ -29,7 +30,7 @@ interface MetadataInput {
 }
 
 export function absoluteUrl(path: string): string {
-  const url = new URL(path, SITE_URL);
+  const url = new URL(normalizeEntityUrl(path), SITE_URL);
 
   if (url.hostname.endsWith("maruderm.dev") || url.hostname.endsWith("maruderm.com.ua")) {
     return new URL(`${url.pathname}${url.search}`, SITE_URL).toString();

@@ -1,6 +1,7 @@
-import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getProduct } from "@/lib/product";
+import { resolveProductRoute } from "@/lib/entity-routing";
+import { entityPath } from "@/lib/entity-paths";
 import { getProductsByIds } from "@/lib/catalog";
 import ProductDetailView from "@/components/product/ProductDetailView";
 import {
@@ -20,23 +21,13 @@ export const revalidate = 300;
 export async function generateMetadata(
   props: PageProps<"/tovar/[...slug]">,
 ): Promise<Metadata> {
-  const [{ slug }, locale] = await Promise.all([props.params, getRequestLocale()]);
-  const [product, counterpart, dictionary] = await Promise.all([
-    getProduct(slug[slug.length - 1] ?? "", locale),
+  const [{ slug }, locale, searchParams] = await Promise.all([props.params, getRequestLocale(), props.searchParams]);
+  const [{ product, path }, counterpart, dictionary] = await Promise.all([
+    resolveProductRoute(slug, locale, searchParams),
     getProduct(slug[slug.length - 1] ?? "", locale === "ru" ? "uk" : "ru"),
     getDictionary(locale),
   ]);
   const labels = dictionary.productDetail;
-  const path = localizePathname(`/tovar/${slug.join("/")}`, locale);
-
-  if (!product) {
-    return createMetadata({
-      title: labels.notFoundTitle,
-      description: labels.notFoundDescription,
-      path,
-      index: false,
-    });
-  }
 
   const description = stripHtml(product.lead || product.descriptionHtml);
 
@@ -47,8 +38,8 @@ export async function generateMetadata(
       path,
       image: product.images[0]?.url,
       languagePaths: {
-        [locale]: product.url,
-        [locale === "ru" ? "uk" : "ru"]: counterpart?.url ?? path,
+        [locale]: path,
+        [locale === "ru" ? "uk" : "ru"]: counterpart ? entityPath(counterpart.url, locale === "ru" ? "uk" : "ru") : path,
       },
     }),
     keywords: [product.name, product.categoryName, BRAND_NAME, labels.cosmeticsKeyword, labels.buyKeyword],
@@ -56,19 +47,14 @@ export async function generateMetadata(
 }
 
 export default async function ProductPage(props: PageProps<"/tovar/[...slug]">) {
-  const [{ slug }, locale] = await Promise.all([props.params, getRequestLocale()]);
-  const [product, dictionary] = await Promise.all([
-    getProduct(slug[slug.length - 1] ?? "", locale),
+  const [{ slug }, locale, searchParams] = await Promise.all([props.params, getRequestLocale(), props.searchParams]);
+  const [{ product, path }, dictionary] = await Promise.all([
+    resolveProductRoute(slug, locale, searchParams),
     getDictionary(locale),
   ]);
 
-  if (!product) {
-    notFound();
-  }
-
   const [productCard] = await getProductsByIds([product.databaseId], locale);
 
-  const path = localizePathname(`/tovar/${slug.join("/")}`, locale);
   const price = product.price;
   const productSchema = {
     "@context": "https://schema.org",

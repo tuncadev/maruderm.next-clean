@@ -8,7 +8,9 @@ import {
   isLocale,
   isMultilingualEnabled,
 } from "@/i18n/config";
-import { getPathnameLocale, localizePathname } from "@/i18n/pathname";
+import { getPathnameLocale, localizePathname, stripLocalePrefix } from "@/i18n/pathname";
+import { resolveProductEntity, resolveCategoryEntity } from "@/lib/entity-resolution";
+import { matchesEntityPath } from "@/lib/entity-paths";
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
@@ -34,30 +36,70 @@ function explicitLocale(request: NextRequest): Locale | null {
   return isLocale(requestedLocale) ? requestedLocale : null;
 }
 
-export function proxy(request: NextRequest) {
+function entityNotFound(request: NextRequest, locale: Locale): NextResponse {
+  return NextResponse.rewrite(new URL("/_not-found", request.url), {
+    status: 404,
+    request: { headers: withLocaleHeader(request, locale) },
+    headers: { "X-Robots-Tag": "noindex" },
+  });
+}
+
+async function continueRequest(request: NextRequest, locale: Locale): Promise<NextResponse> {
+  const path = stripLocalePrefix(request.nextUrl.pathname);
+  const match = /^\/(tovar|catalog)\/(.+)$/.exec(path);
+  if (match) {
+    let slug: string[];
+    try {
+      slug = match[2].split("/").map(decodeURIComponent);
+    } catch {
+      return entityNotFound(request, locale);
+    }
+    const entity = match[1] === "tovar"
+      ? await resolveProductEntity(slug, locale)
+      : await resolveCategoryEntity(slug, locale);
+    const requested = localizePathname(path, locale);
+    if (!entity || (!matchesEntityPath(requested, entity.path) &&
+      !entity.aliases.some((alias) => matchesEntityPath(requested, alias)))) {
+      // Page-level notFound can become a streamed 200 behind loading.tsx.
+      // Validate before rendering and reuse the storefront's localized 404 UI.
+      return entityNotFound(request, locale);
+    }
+    if (!matchesEntityPath(requested, entity.path) || request.nextUrl.pathname.endsWith("/")) {
+      const url = new URL(request.url);
+      url.pathname = entity.path;
+      return NextResponse.redirect(url, 308);
+    }
+  }
+  return NextResponse.next({ request: { headers: withLocaleHeader(request, locale) } });
+}
+
+export async function proxy(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+  if (pathname !== "/" && pathname.endsWith("/") && !/^\/(?:ru\/)?(?:tovar|catalog)\/.+/.test(pathname)) {
+    const url = new URL(request.url);
+    url.pathname = pathname.replace(/\/+$/, "");
+    return NextResponse.redirect(url, 308);
+  }
+
   if (!isMultilingualEnabled()) {
     if (getPathnameLocale(request.nextUrl.pathname) !== DEFAULT_LOCALE || request.nextUrl.searchParams.has("lang")) {
-      const url = request.nextUrl.clone();
+      const url = new URL(request.url);
       url.pathname = localizePathname(url.pathname, DEFAULT_LOCALE);
       url.searchParams.delete("lang");
       return NextResponse.redirect(url, 308);
     }
 
-    return NextResponse.next({
-      request: { headers: withLocaleHeader(request, DEFAULT_LOCALE) },
-    });
+    return continueRequest(request, DEFAULT_LOCALE);
   }
 
   const forwardedLocale = request.headers.get(LOCALE_REQUEST_HEADER);
   if (forwardedLocale && isLocale(forwardedLocale)) {
-    return NextResponse.next({
-      request: { headers: withLocaleHeader(request, forwardedLocale) },
-    });
+    return continueRequest(request, forwardedLocale);
   }
 
   const selectedLocale = explicitLocale(request);
   if (selectedLocale) {
-    const url = request.nextUrl.clone();
+    const url = new URL(request.url);
     url.searchParams.delete("lang");
     url.pathname = localizePathname(url.pathname, selectedLocale);
     return rememberLocale(NextResponse.redirect(url), selectedLocale);
@@ -65,9 +107,7 @@ export function proxy(request: NextRequest) {
 
   const pathnameLocale = getPathnameLocale(request.nextUrl.pathname);
   if (pathnameLocale !== DEFAULT_LOCALE) {
-    const response = NextResponse.next({
-      request: { headers: withLocaleHeader(request, pathnameLocale) },
-    });
+    const response = await continueRequest(request, pathnameLocale);
     return rememberLocale(response, pathnameLocale);
   }
 
@@ -77,14 +117,12 @@ export function proxy(request: NextRequest) {
     : detectBrowserLocale(request.headers.get("accept-language"));
 
   if (locale !== DEFAULT_LOCALE) {
-    const url = request.nextUrl.clone();
+    const url = new URL(request.url);
     url.pathname = localizePathname(url.pathname, locale);
     return rememberLocale(NextResponse.redirect(url), locale);
   }
 
-  const response = NextResponse.next({
-    request: { headers: withLocaleHeader(request, DEFAULT_LOCALE) },
-  });
+  const response = await continueRequest(request, DEFAULT_LOCALE);
 
   return cookieLocale ? response : rememberLocale(response, DEFAULT_LOCALE);
 }
@@ -92,5 +130,7 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     "/((?!api|_next/static|_next/image|media|favicon.ico|robots.txt|sitemap.xml|sitemap.xsl|llms.txt|llms-full.txt|opengraph-image).*)",
+    // Preserve slash normalization even on paths excluded from locale handling.
+    "/(.*\\/)",
   ],
 };
