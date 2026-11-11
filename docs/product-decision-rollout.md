@@ -312,3 +312,14 @@ Category `balzamy-dlya-gub`: 3 products; 3 newly drafted SKU(s). Other SKU guide
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Блиски для губ
+
+Category `blysky-dlya-gub`: 4 products; 4 newly drafted SKU(s). Other SKU guides are reused.
+
+- Живильний і зволожувальний блиск для губ – Lip Gloss Apricot Sense · 8682397032325: [local review](https://maruderm.next/tovar/makiyazh/blysky-dlya-gub/zhyvylnyi-i-zvolozhuvalnyi-blysk-dlia-hub-lip-gloss-apricot-sense#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/lip-gloss-apricot-sense-3-5-ml). Формат і нанесення — за карткою варіанта; точну відповідність відтінку та стійкість не гарантуємо.
+- Живильний і зволожувальний блиск для губ – Lip Gloss Bubble Gum · 8682397032332: [local review](https://maruderm.next/tovar/makiyazh/blysky-dlya-gub/zhyvylnyi-i-zvolozhuvalnyi-blysk-dlia-hub-lip-gloss-bubble-gum#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/maruderm-lip-gloss-bubble-gum-3-5-ml). Формат і нанесення — за карткою варіанта; точну відповідність відтінку та стійкість не гарантуємо.
+- Живильний і зволожувальний блиск для губ – Lip Gloss Mellow Rose · 8682397032349: [local review](https://maruderm.next/tovar/makiyazh/blysky-dlya-gub/zhyvylnyi-i-zvolozhuvalnyi-blysk-dlia-hub-lip-gloss-mellow-rose#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/maruderm-lip-gloss-mellow-rose-3-5-ml). Формат і нанесення — за карткою варіанта; точну відповідність відтінку та стійкість не гарантуємо.
+- Живильний і зволожувальний блиск для губ – Lip Gloss Sandalwood · 8682397032356: [local review](https://maruderm.next/tovar/makiyazh/blysky-dlya-gub/zhyvylnyi-i-zvolozhuvalnyi-blysk-dlia-hub-lip-gloss-sandalwood#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/maruderm-lip-gloss-sandalwood-3-5-ml). Формат і нанесення — за карткою варіанта; точну відповідність відтінку та стійкість не гарантуємо.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+

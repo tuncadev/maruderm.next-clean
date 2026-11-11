@@ -17,6 +17,7 @@ import { guides as foundation } from "./foundation";
 import { guides as hair_masks } from "./hair_masks";
 import { guides as highlighters } from "./highlighters";
 import { guides as lip_balms } from "./lip_balms";
+import { guides as lip_gloss } from "./lip_gloss";
 import { guides as mascaras } from "./mascaras";
 import { guides as peelings } from "./peelings";
 import { guides as primers } from "./primers";
@@ -47,6 +48,7 @@ export const additionalProductGuides: ProductDecisionContent[] = [
   ...hair_masks,
   ...highlighters,
   ...lip_balms,
+  ...lip_gloss,
   ...mascaras,
   ...peelings,
   ...primers,
