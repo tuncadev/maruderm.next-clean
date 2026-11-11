@@ -63,3 +63,12 @@ Category `pilingy`: 3 products; 3 newly drafted SKU(s). Other SKU guides are reu
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Кондиціонери для волосся
+
+Category `kondyczionery-dlya-volossya`: 2 products; 2 newly drafted SKU(s). Other SKU guides are reused.
+
+- Зміцнювальний кондиціонер BioBond Repair 300 мл · 8682397033421: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-volossyam/kondyczionery-dlya-volossya/zmitsniuvalnyi-kondytsioner-biobond-repair-300-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/biobond-repairtm-strengthening-conditioner-300-ml). Склад, зона нанесення та 2–3 хвилини витримки — за карткою бренду.
+- Незмивний розгладжувальний крем із термозахистом Maruderm BioBond Repair™, 200 мл · 8682397033445: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-volossyam/kondyczionery-dlya-volossya/nesmyvnyi-termozakhysnyi-kondytsioner-dlia-volossia-maruderm-biobond-repair-leave-in-kondytsioner-dlia-dohliadu-za-volossiam-z-keratynom-i-tekhnolohiieiu-vidnovlennia-zviazkiv#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/biobond-repairtm-leave-in-smoothing-heat-defense-cream-200-ml). Склад і незмивне нанесення — за брендом. Максимальна температура та числовий UV-захист не наведені.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
