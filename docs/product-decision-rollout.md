@@ -207,3 +207,11 @@ Category `zasoby-dlya-zasmagy`: 2 products; 2 newly drafted SKU(s). Other SKU gu
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Догляд після засмаги
+
+Category `doglyad-pislya-zasmagy`: 5 products; 1 newly drafted SKU(s). Other SKU guides are reused.
+
+- Спрей після засмаги Hydro Boost 200 мл · 8682397031663: [local review](https://maruderm.next/tovar/sonczezahysnyj-doglyad/doglyad-pislya-zasmagy/sprei-pislia-zasmahy-hydro-boost-200-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/hydro-boost-after-sun-spray-200-ml). Склад і нанесення — за карткою бренду; лікувальні властивості чи SPF не додаємо.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
