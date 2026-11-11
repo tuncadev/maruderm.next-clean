@@ -198,3 +198,12 @@ Category `sonczezahysni-kremy-dlya-tila`: 4 products; 4 newly drafted SKU(s). Ot
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Засоби для засмаги
+
+Category `zasoby-dlya-zasmagy`: 2 products; 2 newly drafted SKU(s). Other SKU guides are reused.
+
+- Олія для засмаги Sun Kiss SPF 15 100 мл · 8682397031779: [local review](https://maruderm.next/tovar/sonczezahysnyj-doglyad/zasoby-dlya-zasmagy/oliia-dlia-zasmahy-sun-kiss-spf-15-100-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/spf-15-sun-kiss-tanning-oil-100-ml). SPF 15 та повторне нанесення — за брендом. Не додаємо плюс до SPF, PA чи водостійкість без підтвердження.
+- Олія для засмаги Sun Glow 100 мл · 8682397031786: [local review](https://maruderm.next/tovar/sonczezahysnyj-doglyad/zasoby-dlya-zasmagy/oliia-dlia-zasmahy-sun-glow-100-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/sun-glow-tanning-oil-100-ml). Склад і нанесення — за брендом. SPF та безпечну тривалість перебування на сонці не заявляємо.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+

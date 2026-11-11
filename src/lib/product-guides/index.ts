@@ -15,6 +15,7 @@ import { guides as scalp_toners } from "./scalp_toners";
 import { guides as shampoos } from "./shampoos";
 import { guides as shower_gels } from "./shower_gels";
 import { guides as styling } from "./styling";
+import { guides as tanning } from "./tanning";
 import { guides as travel } from "./travel";
 
 export const additionalProductGuides: ProductDecisionContent[] = [
@@ -34,5 +35,6 @@ export const additionalProductGuides: ProductDecisionContent[] = [
   ...shampoos,
   ...shower_gels,
   ...styling,
+  ...tanning,
   ...travel,
 ];
