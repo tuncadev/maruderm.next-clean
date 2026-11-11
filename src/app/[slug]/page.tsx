@@ -21,15 +21,9 @@ export async function generateMetadata(
   const { slug } = await props.params;
   const locale = await getRequestLocale();
   const page = await contentPageRepository.find(slug, locale);
-  const path = localizePathname(`/${slug}`, locale);
 
   if (!page) {
-    return createMetadata({
-      title: locale === "ru" ? "Страница не найдена — Maruderm" : "Сторінку не знайдено — Maruderm",
-      description: locale === "ru" ? "Запрошенная страница не найдена." : "Запитану сторінку не знайдено.",
-      path,
-      index: false,
-    });
+    notFound();
   }
 
   return createMetadata({

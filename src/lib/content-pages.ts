@@ -1,4 +1,4 @@
-import { TERMS_AND_PRIVACY_SLUG } from "@/lib/routes";
+import { CONTENT_PAGE_SLUGS, TERMS_AND_PRIVACY_SLUG } from "@/lib/routes";
 import type { Locale } from "@/i18n/config";
 import deliveryRu from "@/content/ru/dostavka-i-oplata.json";
 import returnsRu from "@/content/ru/povernennya.json";
@@ -13,14 +13,7 @@ if (!WORDPRESS_URL) {
   throw new Error("WORDPRESS_URL is not set. Add it to .env.local.");
 }
 
-export const CONTENT_PAGE_SLUGS = [
-  "dostavka-i-oplata",
-  "povernennya",
-  "kontakty",
-  "faq",
-  TERMS_AND_PRIVACY_SLUG,
-  "public-offer",
-] as const;
+export { CONTENT_PAGE_SLUGS } from "@/lib/routes";
 
 export type ContentPageSlug = (typeof CONTENT_PAGE_SLUGS)[number];
 
