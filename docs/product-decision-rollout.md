@@ -44,3 +44,12 @@ Category `kremy-dlya-doglyadu-za-shkiroyu`: 12 products; 12 newly drafted SKU(s)
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Маски для догляду за шкірою
+
+Category `masky-dlya-doglyadu-za-shkiroyu`: 2 products; 2 newly drafted SKU(s). Other SKU guides are reused.
+
+- Глиняна маска з гліколевою кислотою 5% · 8682397032868: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-shkiroyu/masky-dlya-doglyadu-za-shkiroyu/hlyniana-maska-z-hlikolevoiu-kyslotoiu-5#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/glycolic-acid-5-clay-mask-100-ml). Склад, час витримки та частота — за карткою бренду. Порядок деяких INCI відрізняється; повний вихідний склад збережено.
+- Очищувальна глиняна маска з саліциловою кислотою та олією чайного дерева 100 мл · 8682397031120: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-shkiroyu/masky-dlya-doglyadu-za-shkiroyu/ochyshchuvalna-hlyniana-maska-z-salitsylovoiu-kyslotoiu-ta-oliieiu-chainoho-dereva-100-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/salicylic-acid-tea-tree-oil-clarifying-clay-mask-100-ml). Склад, час витримки та частота — за карткою бренду. Порядок деяких INCI відрізняється; повний вихідний склад збережено.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
