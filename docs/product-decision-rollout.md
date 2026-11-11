@@ -288,3 +288,17 @@ Category `lip-cheek-tint-dudak-yanak-renklendirici`: 1 products; 1 newly drafted
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Туш для вій
+
+Category `mascara-maskara`: 7 products; 7 newly drafted SKU(s). Other SKU guides are reused.
+
+- Кольорова туш (коричнева) – Colored Mascara Brown Espresso Shot · 8682397033339: [local review](https://maruderm.next/tovar/makiyazh/mascara-maskara/kolorova-tush-korychneva-colored-mascara-brown-espresso-shot#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/expresso-shot-mascara-brown-8-ml). Призначення та нанесення — за карткою цієї версії; незалежні випробування стійкості не проводились.
+- Ультра чорна стійка водостійка туш – Extra Black Waterproof Mascara · 8682397033353: [local review](https://maruderm.next/tovar/makiyazh/mascara-maskara/ultra-chorna-stiika-vodostiika-tush-extra-black-waterproof-mascara#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/extra-black-waterproof-mascara-8-ml). Призначення та нанесення — за карткою цієї версії; незалежні випробування стійкості не проводились.
+- Туш для вій з ефектом інтенсивної довжини та чіткого розділення – Length & Define · 8682397032486: [local review](https://maruderm.next/tovar/makiyazh/mascara-maskara/tush-dlia-vii-z-efektom-intensyvnoi-dovzhyny-ta-chitkoho-rozdilennia-length-define#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/mascara-lenght-define-8-ml). Призначення та нанесення — за карткою цієї версії; незалежні випробування стійкості не проводились.
+- Туш із ефектом об’єму та підкручування – Volume & Curl Mascara · 8682397032462: [local review](https://maruderm.next/tovar/makiyazh/mascara-maskara/tush-iz-efektom-obiemu-ta-pidkruchuvannia-volume-curl-mascara#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/mascara-volume-curl-8-ml). Призначення та нанесення — за карткою цієї версії; незалежні випробування стійкості не проводились.
+- Туш для вій з ефектом інтенсивного об’єму та подовження – Volume & Length Mascara · 8682397032479: [local review](https://maruderm.next/tovar/makiyazh/mascara-maskara/tush-dlia-vii-z-efektom-intensyvnoho-obiemu-ta-podovzhennia-volume-length-mascara#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/mascara-volume-lenght-8-ml). Призначення та нанесення — за карткою цієї версії; незалежні випробування стійкості не проводились.
+- Кольорова туш для вій (нічний синій) – Colored Mascara Midnight Blue · 8682397033346: [local review](https://maruderm.next/tovar/makiyazh/mascara-maskara/kolorova-tush-dlia-vii-nichnyi-synii-colored-mascara-midnight-blue#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/midnight-blue-mascara-8-ml). Призначення та нанесення — за карткою цієї версії; незалежні випробування стійкості не проводились.
+- Кольорова туш для вій (сливова) – Colored Mascara Burgundy · 8682397033605: [local review](https://maruderm.next/tovar/makiyazh/mascara-maskara/kolorova-tush-dlia-vii-slyvova-colored-mascara-burgundy#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/plum-obsession-mascara-murdum-8-ml). Призначення й нанесення — за карткою цієї туші. Для сливової версії бренд використовує назву Plum Obsession; ідентичність каталогу збережено.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
