@@ -334,3 +334,14 @@ Category `blysky-dlya-gub-z-efektom-obyemu`: 4 products; 4 newly drafted SKU(s).
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Рідкі матові помади
+
+Category `liquid-matte-rouge-likit-mat-ruj`: 4 products; 4 newly drafted SKU(s). Other SKU guides are reused.
+
+- Довговічна оксамитова матова рідка помада – Liquid Matte Rouge Bricks · 8682397032516: [local review](https://maruderm.next/tovar/makiyazh/liquid-matte-rouge-likit-mat-ruj/dovhovichna-oksamytova-matova-ridka-pomada-liquid-matte-rouge-bricks#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/liquid-matte-rouge-bricks-3-5-ml). Фініш і нанесення — за карткою цього відтінку; точний колір, тривалість і переносимість індивідуальні.
+- Довго тримається, оксамитова матова рідка помада – Liquid Matte Rouge Dusky Pink · 8682397032509: [local review](https://maruderm.next/tovar/makiyazh/liquid-matte-rouge-likit-mat-ruj/dovho-trymaietsia-oksamytova-matova-ridka-pomada-liquid-matte-rouge-dusky-pink#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/liquid-matte-rouge-dusky-pink-3-5-ml). Фініш і нанесення — за карткою цього відтінку; точний колір, тривалість і переносимість індивідуальні.
+- Довго тримається, оксамитова матова рідка губна помада – Liquid Matte Rouge Mauve Nude · 8682397032493: [local review](https://maruderm.next/tovar/makiyazh/liquid-matte-rouge-likit-mat-ruj/dovho-trymaietsia-oksamytova-matova-ridka-hubna-pomada-liquid-matte-rouge-mauve-nude#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/liquid-matte-rouge-mauve-nude-3-5-ml). Фініш і нанесення — за карткою цього відтінку; точний колір, тривалість і переносимість індивідуальні.
+- Довго стійка оксамитова матова рідка помада – Liquid Matte Rouge Royal Red · 8682397032523: [local review](https://maruderm.next/tovar/makiyazh/liquid-matte-rouge-likit-mat-ruj/dovho-stiika-oksamytova-matova-ridka-pomada-liquid-matte-rouge-royal-red#chy-pidiide-meni); [source](https://www.maruderm.com/urunler/liquid-matte-rouge-royal-red). Фініш і нанесення — за карткою цього відтінку; точний колір, тривалість і переносимість індивідуальні.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
