@@ -107,3 +107,14 @@ Category `toniky-dlya-shkiry-golovy`: 2 products; 2 newly drafted SKU(s). Other 
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Шампуні
+
+Category `shampuni`: 4 products; 4 newly drafted SKU(s). Other SKU guides are reused.
+
+- Відновлювальний шампунь BioBond Repair 300 мл · 8682397033414: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-volossyam/shampuni/vidnovliuvalnyi-shampun-biobond-repair-300-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/biobond-repairtm-reconstructing-shampoo-300-ml). Склад і час витримки перевірені для цього шампуню. Тонувальний результат і переносимість індивідуальні.
+- Зміцнювальний шампунь PeptiDensity 300 мл · 8682397033469: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-volossyam/shampuni/zmitsniuvalnyi-shampun-peptidensity-300-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/peptidensitytm-strengthening-shampoo-300-ml). Склад і час витримки перевірені для цього шампуню. Тонувальний результат і переносимість індивідуальні.
+- Очищувальний шампунь проти лупи ScalpBalance 300 мл · 8682397033490: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-volossyam/shampuni/ochyshchuvalnyi-shampun-proty-lupy-scalpbalance-300-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/scalpbalancetm-purifying-anti-dandruff-shampoo-300-ml). Склад і час витримки перевірені для цього шампуню. Тонувальний результат і переносимість індивідуальні.
+- Фіолетовий шампунь проти жовтизни ColorShield 300 мл · 8682397033513: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-volossyam/shampuni/fioletovyi-shampun-proty-zhovtyzny-colorshield-300-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/colorshieldtm-violet-anti-brass-shampoo-300-ml). Склад і час витримки перевірені для цього шампуню. Тонувальний результат і переносимість індивідуальні.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
