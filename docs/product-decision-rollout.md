@@ -154,3 +154,14 @@ Category `skraby-dlya-tila`: 3 products; 3 newly drafted SKU(s). Other SKU guide
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Креми для тіла
+
+Category `kremy-dlya-tila`: 4 products; 4 newly drafted SKU(s). Other SKU guides are reused.
+
+- Відновлювальний крем для тіла з центелою 5% 400 мл · 8682397031366: [local review](https://maruderm.next/tovar/sonczezahysnyj-doglyad/doglyad-pislya-zasmagy/vidnovliuvalnyi-krem-dlia-tila-z-tsenteloiu-5-400-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/5-centella-repair-body-cream-400-ml). Склад і незмивне застосування — за карткою бренду; незазначені концентрації та SPF не додаємо.
+- Зволожувальний крем для тіла з гіалуроновою кислотою 400 мл · 8682397031373: [local review](https://maruderm.next/tovar/sonczezahysnyj-doglyad/doglyad-pislya-zasmagy/zvolozhuvalnyi-krem-dlia-tila-z-hialuronovoiu-kyslotoiu-400-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/hyaluronic-acid-moisturizing-body-cream-400-ml). Склад і незмивне застосування — за карткою бренду; незазначені концентрації та SPF не додаємо.
+- Інтенсивно зволожувальний крем для тіла з сечовиною 10% 400 мл · 8682397031359: [local review](https://maruderm.next/tovar/sonczezahysnyj-doglyad/doglyad-pislya-zasmagy/intensyvno-zvolozhuvalnyi-krem-dlia-tila-z-sechovynoiu-10-400-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/10-urea-intense-moisturizing-body-cream-400-ml). Склад і незмивне застосування — за карткою бренду; незазначені концентрації та SPF не додаємо.
+- Освітлювальний крем для тіла з вітаміном C 400 мл · 8682397031380: [local review](https://maruderm.next/tovar/sonczezahysnyj-doglyad/doglyad-pislya-zasmagy/osvitliuvalnyi-krem-dlia-tila-z-vitaminom-c-400-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/vitamin-c-brightening-body-cream-400-ml). Склад і незмивне застосування — за карткою бренду; незазначені концентрації та SPF не додаємо.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
