@@ -322,7 +322,7 @@ export const guides: ProductDecisionContent[] = [
       {
         "url": "https://www.marudermcosmetics.com/en/rice-radiant-purifying-cleanser-200-ml",
         "label": "Інформація про цей засіб",
-        "note": "Нерелевантний текст про волосся відкинуто. Camellia Sinensis не трактуємо як олію чайного дерева; повний вихідний INCI збережено."
+        "note": "Camellia Sinensis — компонент зеленого чаю, а не олія чайного дерева. Склад та застосування звірте з пакованням."
       }
     ],
     "formula": "Рисова вода та екстракт рису",

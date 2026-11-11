@@ -322,7 +322,7 @@ export const guides: ProductDecisionContent[] = [
       {
         "url": "https://www.marudermcosmetics.com/en/plum-obsession-mascara-murdum-8-ml",
         "label": "Інформація про цей засіб",
-        "note": "Призначення й нанесення — за карткою цієї туші. Для сливової версії бренд використовує назву Plum Obsession; ідентичність каталогу збережено."
+        "note": "Призначення й нанесення — за карткою цієї туші. Для сливової версії бренд використовує назву Plum Obsession; точний колір оцініть на віях."
       }
     ],
     "formula": "Воски та рицинова олія",

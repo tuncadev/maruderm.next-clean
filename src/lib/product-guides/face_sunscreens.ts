@@ -15,7 +15,7 @@ export const guides: ProductDecisionContent[] = [
         "text": "У складі Sodium Ascorbyl Phosphate."
       },
       {
-        "title": "UV-фільтри",
+        "title": "УФ-фільтри",
         "text": "Є Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Ethylhexyl Triazone та Zinc Oxide."
       }
     ],
@@ -62,7 +62,7 @@ export const guides: ProductDecisionContent[] = [
         "text": "Наведені у складі."
       },
       {
-        "title": "UV-фільтри",
+        "title": "УФ-фільтри",
         "text": "Є Zinc Oxide та органічні фільтри; це не суто мінеральна формула."
       }
     ],
@@ -109,7 +109,7 @@ export const guides: ProductDecisionContent[] = [
         "text": "Є у складі разом із пігментами."
       },
       {
-        "title": "UV-фільтри",
+        "title": "УФ-фільтри",
         "text": "Є Zinc Oxide, Titanium Dioxide та інші фільтри."
       }
     ],
@@ -156,7 +156,7 @@ export const guides: ProductDecisionContent[] = [
         "text": "Наведені у складі; концентрації не зазначені."
       },
       {
-        "title": "UV-фільтри",
+        "title": "УФ-фільтри",
         "text": "Є Zinc Oxide, Ethylhexyl Triazone та інші фільтри."
       }
     ],
@@ -250,7 +250,7 @@ export const guides: ProductDecisionContent[] = [
         "text": "Наведені у складі."
       },
       {
-        "title": "UV-фільтри",
+        "title": "УФ-фільтри",
         "text": "Є Zinc Oxide та органічні фільтри."
       }
     ],
@@ -293,7 +293,7 @@ export const guides: ProductDecisionContent[] = [
     "suitability": "Розгляньте, якщо шукаєте сонцезахисний формат для шкіри з жирним блиском; оцінюйте власний комфорт.",
     "ingredients": [
       {
-        "title": "UV-фільтри",
+        "title": "УФ-фільтри",
         "text": "У складі є Diethylamino Hydroxybenzoyl Hexyl Benzoate та Ethylhexyl Triazone."
       },
       {
@@ -325,9 +325,9 @@ export const guides: ProductDecisionContent[] = [
         "note": "SPF 50+ PA++++ та режим підтверджує офіційне турецьке джерело; незалежне випробування захисту не виконувалось."
       }
     ],
-    "formula": "UV-фільтри",
+    "formula": "УФ-фільтри",
     "highlights": [
-      "UV-фільтри",
+      "УФ-фільтри",
       "Догляд за інструкцією"
     ]
   }

@@ -40,7 +40,7 @@ export const guides: ProductDecisionContent[] = [
       {
         "url": "https://www.marudermcosmetics.com/en/spf-50-mineral-sunscreen-body-spray-for-sensitive-skin-200-ml",
         "label": "Інформація про цей засіб",
-        "note": "SPF і нанесення — за брендом; у назві мінерального спрею є спрощення, тому тип формули оцінюємо за INCI."
+        "note": "SPF і нанесення — за брендом; водостійкість не підтверджено. Тип фільтрів оцінюйте за повним INCI."
       }
     ],
     "formula": "Оксид цинку та органічні фільтри",
@@ -87,7 +87,7 @@ export const guides: ProductDecisionContent[] = [
       {
         "url": "https://www.marudermcosmetics.com/en/spf-30-moisture-defense-sunscreen-spray-200-ml",
         "label": "Інформація про цей засіб",
-        "note": "SPF і нанесення — за брендом; у назві мінерального спрею є спрощення, тому тип формули оцінюємо за INCI."
+        "note": "SPF і нанесення — за брендом; водостійкість не підтверджено. Тип фільтрів оцінюйте за повним INCI."
       }
     ],
     "formula": "УФ-фільтри",
@@ -181,7 +181,7 @@ export const guides: ProductDecisionContent[] = [
       {
         "url": "https://www.marudermcosmetics.com/en/spf-50-sunscreen-anti-blemish-body-spray-200-ml",
         "label": "Інформація про цей засіб",
-        "note": "SPF і нанесення — за брендом; у назві мінерального спрею є спрощення, тому тип формули оцінюємо за INCI."
+        "note": "SPF і нанесення — за брендом; водостійкість не підтверджено. Тип фільтрів оцінюйте за повним INCI."
       }
     ],
     "formula": "Ніацинамід та альфа-арбутин",
