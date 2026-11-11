@@ -35,7 +35,8 @@ jobs:
 
       - name: Verify production WordPress contract
         run: |
-          payload='{"query":"query ProductionContract { marudermProductsByIds(ids: []) { purchasable badge { tone label } } }"}'
+          # Validate both typed-price schemas without resolving a real product.
+          payload='{"query":"query ProductionContract { marudermProductsByIds(ids: []) { price regularPrice currency purchasable badge { tone label } } marudermProduct(slug: \"\") @skip(if: true) { price regularPrice currency } }"}'
           response="$(curl --fail-with-body --silent --show-error \
             --max-time 20 \
             --header 'Content-Type: application/json' \
@@ -47,6 +48,7 @@ jobs:
             if (response.errors?.length || !Array.isArray(products)) {
               console.error("Production WordPress does not satisfy the required GraphQL contract.");
               for (const error of response.errors ?? []) console.error(`- ${error.message}`);
+              console.error("Publish the WordPress typed-price contract first (see docs/t01-typed-product-prices.md), then retry this deployment.");
               process.exit(1);
             }
           ' "$response"
