@@ -271,3 +271,12 @@ Category `liquid-blusher-likit-allik`: 3 products; 3 newly drafted SKU(s). Other
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Хайлайтери
+
+Category `highlighter-aydinlatici`: 2 products; 2 newly drafted SKU(s). Other SKU guides are reused.
+
+- Рідкий хайлайтер із вологим фінішем – Liquid Highlighter Pale Gold · 8682397032455: [local review](https://maruderm.next/tovar/makiyazh/highlighter-aydinlatici/ridkyi-khailaiter-iz-volohym-finishem-liquid-highlighter-pale-gold#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/liquid-highlighter-pale-gold-6-ml). Фініш та нанесення — за карткою відтінку; дозволені зони й змішування звірте з пакованням.
+- Рідкий хайлайтер із вологим фінішем – Liquid Highlighter Rose Gold · 8682397032448: [local review](https://maruderm.next/tovar/makiyazh/highlighter-aydinlatici/ridkyi-khailaiter-iz-volohym-finishem-liquid-highlighter-rose-gold#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/liquid-highlighter-rose-gold-6-ml). Фініш та нанесення — за карткою відтінку; дозволені зони й змішування звірте з пакованням.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
