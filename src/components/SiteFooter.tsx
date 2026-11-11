@@ -7,6 +7,8 @@ import PaymentBrands from "@/components/PaymentBrands";
 import { getRequestLocale } from "@/i18n/request";
 import { localizePathname } from "@/i18n/pathname";
 import { SOCIAL_PROFILES } from "@/lib/seo";
+import { BANK_RECIPIENT } from "@/lib/bank-details";
+import { SELLER_PAGE_PATH } from "@/lib/seller";
 
 function SocialIcon({ network }: { network: (typeof SOCIAL_PROFILES)[number]["label"] }) {
   if (network === "Instagram") {
@@ -54,6 +56,14 @@ export default async function SiteFooter() {
             </span>
           </Link>
           <p>{footer.description}</p>
+          <p>
+            {locale === "ru" ? "Продавец: " : "Продавець: "}
+            <Link href={localizePathname(SELLER_PAGE_PATH, locale)} prefetch={false}>
+              {BANK_RECIPIENT.name}
+            </Link>
+            <br />
+            {locale === "ru" ? "ЕГРПОУ: " : "ЄДРПОУ: "}{BANK_RECIPIENT.edrpou}
+          </p>
           <nav className="footer-socials" aria-label={locale === "ru" ? "Мы в социальных сетях" : "Ми в соціальних мережах"}>
             {SOCIAL_PROFILES.map((profile) => (
               <a
@@ -84,6 +94,9 @@ export default async function SiteFooter() {
         </div>
         <div>
           <h3>{footer.helpHeading}</h3>
+          <Link href={localizePathname(SELLER_PAGE_PATH, locale)} prefetch={false}>
+            {locale === "ru" ? "О продавце" : "Про продавця"}
+          </Link>
           <Link href={localizePathname("/hair-analysis", locale)} prefetch={false}>
             {locale === "ru" ? "Диагностика волос" : "Діагностика волосся"}
           </Link>

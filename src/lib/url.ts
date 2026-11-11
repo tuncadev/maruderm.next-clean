@@ -1,9 +1,11 @@
+import { normalizeEntityUrl } from "@/lib/entity-paths";
+
 /** Strips a maruderm.dev absolute URL down to its path, for internal Next.js navigation. */
 export function toInternalPath(externalUrl: string): string {
   try {
-    return new URL(externalUrl).pathname;
+    return normalizeEntityUrl(new URL(externalUrl).pathname);
   } catch {
-    return externalUrl;
+    return normalizeEntityUrl(externalUrl);
   }
 }
 
@@ -36,7 +38,7 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
  */
 export function proxyMediaUrls<T>(value: T): T {
   if (typeof value === "string") {
-    return value.replace(WP_CONTENT_ORIGIN, "/media/") as unknown as T;
+    return normalizeEntityUrl(value.replace(WP_CONTENT_ORIGIN, "/media/")) as unknown as T;
   }
 
   if (Array.isArray(value)) {

@@ -27,6 +27,9 @@ export interface ProductDetail {
   url: string;
   sku: string;
   priceHtml: string;
+  price: number | null;
+  regularPrice: number | null;
+  currency: string;
   lead: string;
   descriptionHtml: string;
   inStock: boolean;
@@ -59,6 +62,9 @@ const PRODUCT_QUERY = /* GraphQL */ `
       url
       sku
       priceHtml
+      price
+      regularPrice
+      currency
       lead
       descriptionHtml
       inStock

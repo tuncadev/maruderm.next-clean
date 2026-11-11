@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { normalizeEntityUrl } from "@/lib/entity-paths";
 import { getPathnameLocale, localizePathname, stripLocalePrefix } from "@/i18n/pathname";
 import { LOCALE_DEFINITIONS, isMultilingualEnabled, type Locale } from "@/i18n/config";
+import { BANK_RECIPIENT } from "@/lib/bank-details";
+import { SELLER_CONTACT, sellerOperatingAddress } from "@/lib/seller";
 
 export const SITE_URL = "https://www.maruderm.com.ua";
 export const SITE_NAME = "Maruderm Україна";
@@ -29,7 +32,7 @@ interface MetadataInput {
 }
 
 export function absoluteUrl(path: string): string {
-  const url = new URL(path, SITE_URL);
+  const url = new URL(normalizeEntityUrl(path), SITE_URL);
 
   if (url.hostname.endsWith("maruderm.dev") || url.hostname.endsWith("maruderm.com.ua")) {
     return new URL(`${url.pathname}${url.search}`, SITE_URL).toString();
@@ -123,12 +126,6 @@ export function stripHtml(value: string): string {
     .trim();
 }
 
-export function priceFromHtml(value: string): number | null {
-  const normalized = stripHtml(value).replace(/[^\d,.]/g, "").replace(",", ".");
-  const price = Number.parseFloat(normalized);
-  return Number.isFinite(price) ? price : null;
-}
-
 export function breadcrumbSchema(items: { name: string; path: string }[]): JsonLdObject {
   return {
     "@context": "https://schema.org",
@@ -159,26 +156,32 @@ export const shopSchema: JsonLdObject = {
   "@id": `${SITE_URL}/#store`,
   name: SITE_NAME,
   alternateName: BRAND_NAME,
+  // Reuse the client-approved seller identity displayed in the footer and checkout.
+  legalName: BANK_RECIPIENT.name,
+  identifier: {
+    "@type": "PropertyValue",
+    propertyID: "EDRPOU",
+    value: BANK_RECIPIENT.edrpou,
+  },
   url: `${SITE_URL}/`,
   logo: absoluteUrl(LOGO_PATH),
   image: absoluteUrl(LOGO_PATH),
   sameAs: SOCIAL_PROFILES.map((profile) => profile.url),
   description: DEFAULT_DESCRIPTION,
-  email: "info@hzlglobal.com",
-  telephone: "+380639584050",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "проспект Полковника Гуляєва, 107/1",
-    addressLocality: "Лиманка",
-    addressRegion: "Одеська область",
-    postalCode: "67809",
-    addressCountry: "UA",
+  email: SELLER_CONTACT.email,
+  telephone: SELLER_CONTACT.telephone,
+  // Google's organization-level Option B supports the policy URL alone.
+  // The policy is conditional; do not infer a fixed window or a blanket ban.
+  hasMerchantReturnPolicy: {
+    "@type": "MerchantReturnPolicy",
+    merchantReturnLink: absoluteUrl("/povernennya"),
   },
+  address: sellerOperatingAddress("uk"),
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer service",
-    telephone: "+380639584050",
-    email: "info@hzlglobal.com",
+    telephone: SELLER_CONTACT.telephone,
+    email: SELLER_CONTACT.email,
     areaServed: "UA",
     availableLanguage: ["uk"],
   },
@@ -205,19 +208,16 @@ export function shopSchemaForLocale(locale: Locale): JsonLdObject {
     ...shopSchema,
     name: "Maruderm Украина",
     description: "Официальный интернет-магазин Maruderm в Украине: действенные формулы для ухода за кожей, волосами и телом.",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "проспект Полковника Гуляева, 107/1",
-      addressLocality: "Лиманка",
-      addressRegion: "Одесская область",
-      postalCode: "67809",
-      addressCountry: "UA",
+    hasMerchantReturnPolicy: {
+      "@type": "MerchantReturnPolicy",
+      merchantReturnLink: absoluteUrl(localizePathname("/povernennya", locale)),
     },
+    address: sellerOperatingAddress("ru"),
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
-      telephone: "+380639584050",
-      email: "info@hzlglobal.com",
+      telephone: SELLER_CONTACT.telephone,
+      email: SELLER_CONTACT.email,
       areaServed: "UA",
       availableLanguage: ["uk", "ru"],
     },

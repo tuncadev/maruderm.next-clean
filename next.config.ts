@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   htmlLimitedBots: /.*/,
+  // Entity aliases and trailing slashes must reach their preferred URL in one
+  // hop. Proxy performs the equivalent slash removal for other routes too.
+  skipTrailingSlashRedirect: true,
   allowedDevOrigins: ["maruderm.next"],
   images: {
     minimumCacheTTL: 604800,

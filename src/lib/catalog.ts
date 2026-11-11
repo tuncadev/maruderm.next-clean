@@ -13,6 +13,8 @@ export interface CatalogProduct {
   imageAlt: string;
   priceHtml: string;
   price: number | null;
+  regularPrice: number | null;
+  currency: string;
   categoryLabel: string;
   categorySlugs: string[];
   skinTypeSlugs: string[];
@@ -60,6 +62,13 @@ export interface Catalog {
   navigationCategories: NavCategory[];
 }
 
+// Existence is independent of product count: a known empty category stays valid.
+export function findCatalogCategory(catalog: Catalog, slug: string) {
+  return catalog.categoryOptions.find(
+    (option) => option.value === slug || option.canonicalValue === slug,
+  );
+}
+
 const CATALOG_QUERY = /* GraphQL */ `
   query MarudermCatalog($language: String!) {
     marudermCatalog(language: $language) {
@@ -73,6 +82,8 @@ const CATALOG_QUERY = /* GraphQL */ `
         imageAlt
         priceHtml
         price
+        regularPrice
+        currency
         categoryLabel
         categorySlugs
         skinTypeSlugs
@@ -150,6 +161,8 @@ const PRODUCTS_BY_IDS_QUERY = /* GraphQL */ `
       imageAlt
       priceHtml
       price
+      regularPrice
+      currency
       categoryLabel
       categorySlugs
       skinTypeSlugs

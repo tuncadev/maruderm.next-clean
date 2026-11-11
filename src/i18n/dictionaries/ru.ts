@@ -259,6 +259,8 @@ const dictionary = {
     keyIngredients: "Ключевые компоненты",
     deliveryAndReturns: "Доставка и возврат",
     deliveryAndReturnsText: "Отправка Новой почтой в течение 1–2 рабочих дней. Возврат согласно действующим правилам для косметической продукции.",
+    deliveryPolicyLink: "Условия доставки и оплаты",
+    returnsPolicyLink: "Условия возврата и обмена",
     detailsKicker: "Детали продукта",
     detailsTitleBeforeBreak: "Все важное —",
     detailsTitleAfterBreak: "на этикетке.",

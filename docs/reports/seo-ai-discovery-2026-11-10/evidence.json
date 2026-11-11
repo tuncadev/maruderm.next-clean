@@ -1,0 +1,274 @@
+{
+  "date": "2026-11-10",
+  "scope": "Targeted public HTTP samples; no browser, field-performance, or account analytics audit",
+  "responses": [
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "characters": 64770,
+      "location": null,
+      "robots": [],
+      "canonical": [],
+      "title": []
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "characters": 335264,
+      "location": null,
+      "robots": [
+        "<meta name=\"robots\" content=\"index, follow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://www.maruderm.com.ua\"/>"
+      ],
+      "title": [
+        "Maruderm Україна — офіційний магазин косметики"
+      ]
+    },
+    {
+      "path": "/catalog",
+      "status": 200,
+      "characters": 926941,
+      "location": null,
+      "robots": [
+        "<meta name=\"robots\" content=\"index, follow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://www.maruderm.com.ua/catalog\"/>"
+      ],
+      "title": [
+        "Каталог косметики Maruderm — догляд і макіяж"
+      ]
+    },
+    {
+      "path": "/catalog?utm_source=seo-report",
+      "status": 200,
+      "characters": 843609,
+      "location": null,
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, follow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://www.maruderm.com.ua/catalog\"/>"
+      ],
+      "title": [
+        "Каталог косметики Maruderm — догляд і макіяж"
+      ]
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "characters": 384,
+      "location": null,
+      "robots": [],
+      "canonical": [],
+      "title": [],
+      "body": "User-Agent: *\nAllow: /\nDisallow: /account\nDisallow: /api/\nDisallow: /cart\nDisallow: /checkout\nDisallow: /login\nDisallow: /register\nDisallow: /wishlist\nDisallow: /ru/account\nDisallow: /ru/api/\nDisallow: /ru/cart\nDisallow: /ru/checkout\nDisallow: /ru/login\nDisallow: /ru/register\nDisallow: /ru/wishlist\n\nHost: https://www.maruderm.com.ua\nSitemap: https://www.maruderm.com.ua/sitemap.xml\n"
+    },
+    {
+      "path": "/llms.txt",
+      "status": 200,
+      "characters": 1736,
+      "location": null,
+      "robots": [],
+      "canonical": [],
+      "title": [],
+      "russian_path_mentions": 3,
+      "russian_product_heading": false
+    },
+    {
+      "path": "/llms-full.txt",
+      "status": 200,
+      "characters": 84971,
+      "location": null,
+      "robots": [],
+      "canonical": [],
+      "title": [],
+      "russian_path_mentions": 189,
+      "russian_product_heading": true
+    },
+    {
+      "path": "/ru/catalog",
+      "status": 308,
+      "characters": 8,
+      "location": "/catalog",
+      "robots": [],
+      "canonical": [],
+      "title": []
+    },
+    {
+      "path": "/tovar/zasoby-dlya-doglyadu-za-shkiroyu/pilingy/delikatnyi-enzymnyi-fruktovyi-pilinh-pudra-60-h/",
+      "status": 308,
+      "characters": 95,
+      "location": "/tovar/zasoby-dlya-doglyadu-za-shkiroyu/pilingy/delikatnyi-enzymnyi-fruktovyi-pilinh-pudra-60-h",
+      "robots": [],
+      "canonical": [],
+      "title": []
+    },
+    {
+      "path": "/tovar/zasoby-dlya-doglyadu-za-shkiroyu/pilingy/delikatnyi-enzymnyi-fruktovyi-pilinh-pudra-60-h",
+      "status": 200,
+      "characters": 155505,
+      "location": null,
+      "robots": [
+        "<meta name=\"robots\" content=\"index, follow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://www.maruderm.com.ua/tovar/zasoby-dlya-doglyadu-za-shkiroyu/pilingy/delikatnyi-enzymnyi-fruktovyi-pilinh-pudra-60-h\"/>"
+      ],
+      "title": [
+        "Делікатний ензимний фруктовий пілінг-пудра 60 г — купити Maruderm в Україні"
+      ],
+      "product_schema": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": "https://www.maruderm.com.ua/tovar/zasoby-dlya-doglyadu-za-shkiroyu/pilingy/delikatnyi-enzymnyi-fruktovyi-pilinh-pudra-60-h#product",
+        "name": "Делікатний ензимний фруктовий пілінг-пудра 60 г",
+        "description": "Цей делікатний ензимний пілінг-пудра з AHA-кислотами та фруктовими ферментами допомагає м’яко очищати поверхню шкіри. Завдяки формулі, що містить 1% Lactic Acid, 0,8% Azelaic Acid та 0,5% Malic Acid, він робить шкіру більш гладкою та сяючою.",
+        "url": "https://www.maruderm.com.ua/tovar/zasoby-dlya-doglyadu-za-shkiroyu/pilingy/delikatnyi-enzymnyi-fruktovyi-pilinh-pudra-60-h",
+        "image": [
+          "https://www.maruderm.com.ua/media/themes/maruderm/assets/products/8682397031410/product/8682397031410_1.webp",
+          "https://www.maruderm.com.ua/media/themes/maruderm/assets/products/8682397031410/promotion/8682397031410_2.webp",
+          "https://www.maruderm.com.ua/media/themes/maruderm/assets/products/8682397031410/promotion/8682397031410_3.webp"
+        ],
+        "sku": "8682397031410",
+        "category": "Засоби для догляду за шкірою",
+        "inLanguage": "uk-UA",
+        "brand": {
+          "@type": "Brand",
+          "name": "Maruderm"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.maruderm.com.ua/tovar/zasoby-dlya-doglyadu-za-shkiroyu/pilingy/delikatnyi-enzymnyi-fruktovyi-pilinh-pudra-60-h",
+          "price": "630.01",
+          "priceCurrency": "UAH",
+          "availability": "https://schema.org/InStock",
+          "itemCondition": "https://schema.org/NewCondition",
+          "seller": {
+            "@id": "https://www.maruderm.com.ua/#store"
+          }
+        }
+      },
+      "visible_price_fragments": [
+        "<ins><span class=\"woocommerce-Price-amount amount\"><bdi>630,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#8372;</span></bdi></span></ins>",
+        "<del><span class=\"woocommerce-Price-amount amount\"><bdi>685,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#8372;</span></bdi></span></del>",
+        "<ins><span class=\"woocommerce-Price-amount amount\"><bdi>630,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#8372;</span></bdi></span></ins>",
+        "<del><span class=\"woocommerce-Price-amount amount\"><bdi>685,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#8372;</span></bdi></span></del>"
+      ]
+    },
+    {
+      "path": "/catalog/zasoby-dlya-doglyadu-za-volossyam/",
+      "status": 308,
+      "characters": 42,
+      "location": "/catalog/zasoby-dlya-doglyadu-za-volossyam",
+      "robots": [],
+      "canonical": [],
+      "title": []
+    },
+    {
+      "path": "/catalog/zasoby-dlya-doglyadu-za-volossyam",
+      "status": 200,
+      "characters": 572835,
+      "location": null,
+      "robots": [
+        "<meta name=\"robots\" content=\"index, follow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://www.maruderm.com.ua/catalog/zasoby-dlya-doglyadu-za-volossyam\"/>"
+      ],
+      "title": [
+        "Засоби для догляду за волоссям Maruderm — купити в Україні"
+      ]
+    },
+    {
+      "path": "/tovar/report-check/delikatnyi-enzymnyi-fruktovyi-pilinh-pudra-60-h",
+      "status": 200,
+      "characters": 155109,
+      "location": null,
+      "robots": [
+        "<meta name=\"robots\" content=\"index, follow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://www.maruderm.com.ua/tovar/report-check/delikatnyi-enzymnyi-fruktovyi-pilinh-pudra-60-h\"/>"
+      ],
+      "title": [
+        "Делікатний ензимний фруктовий пілінг-пудра 60 г — купити Maruderm в Україні"
+      ],
+      "product_schema": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": "https://www.maruderm.com.ua/tovar/report-check/delikatnyi-enzymnyi-fruktovyi-pilinh-pudra-60-h#product",
+        "name": "Делікатний ензимний фруктовий пілінг-пудра 60 г",
+        "description": "Цей делікатний ензимний пілінг-пудра з AHA-кислотами та фруктовими ферментами допомагає м’яко очищати поверхню шкіри. Завдяки формулі, що містить 1% Lactic Acid, 0,8% Azelaic Acid та 0,5% Malic Acid, він робить шкіру більш гладкою та сяючою.",
+        "url": "https://www.maruderm.com.ua/tovar/report-check/delikatnyi-enzymnyi-fruktovyi-pilinh-pudra-60-h",
+        "image": [
+          "https://www.maruderm.com.ua/media/themes/maruderm/assets/products/8682397031410/product/8682397031410_1.webp",
+          "https://www.maruderm.com.ua/media/themes/maruderm/assets/products/8682397031410/promotion/8682397031410_2.webp",
+          "https://www.maruderm.com.ua/media/themes/maruderm/assets/products/8682397031410/promotion/8682397031410_3.webp"
+        ],
+        "sku": "8682397031410",
+        "category": "Засоби для догляду за шкірою",
+        "inLanguage": "uk-UA",
+        "brand": {
+          "@type": "Brand",
+          "name": "Maruderm"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.maruderm.com.ua/tovar/report-check/delikatnyi-enzymnyi-fruktovyi-pilinh-pudra-60-h",
+          "price": "630.01",
+          "priceCurrency": "UAH",
+          "availability": "https://schema.org/InStock",
+          "itemCondition": "https://schema.org/NewCondition",
+          "seller": {
+            "@id": "https://www.maruderm.com.ua/#store"
+          }
+        }
+      },
+      "visible_price_fragments": [
+        "<ins><span class=\"woocommerce-Price-amount amount\"><bdi>630,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#8372;</span></bdi></span></ins>",
+        "<del><span class=\"woocommerce-Price-amount amount\"><bdi>685,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#8372;</span></bdi></span></del>",
+        "<ins><span class=\"woocommerce-Price-amount amount\"><bdi>630,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#8372;</span></bdi></span></ins>",
+        "<del><span class=\"woocommerce-Price-amount amount\"><bdi>685,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#8372;</span></bdi></span></del>"
+      ]
+    },
+    {
+      "path": "/catalog/report-check/zasoby-dlya-doglyadu-za-volossyam",
+      "status": 200,
+      "characters": 573237,
+      "location": null,
+      "robots": [
+        "<meta name=\"robots\" content=\"index, follow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://www.maruderm.com.ua/catalog/report-check/zasoby-dlya-doglyadu-za-volossyam\"/>"
+      ],
+      "title": [
+        "Засоби для догляду за волоссям Maruderm — купити в Україні"
+      ]
+    },
+    {
+      "path": "/catalog/report-nonexistent-category",
+      "status": 200,
+      "characters": 393497,
+      "location": null,
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, follow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://www.maruderm.com.ua/catalog/report-nonexistent-category\"/>"
+      ],
+      "title": [
+        "Каталог Maruderm Maruderm — купити в Україні"
+      ]
+    }
+  ],
+  "sitemap": {
+    "urls": 199,
+    "russian_urls": 0,
+    "lastmod_count": 0,
+    "trailing_slash_urls": 190
+  }
+}

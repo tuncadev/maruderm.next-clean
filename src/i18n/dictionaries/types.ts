@@ -135,6 +135,8 @@ export type StorefrontDictionary = {
     keyIngredients: string;
     deliveryAndReturns: string;
     deliveryAndReturnsText: string;
+    deliveryPolicyLink: string;
+    returnsPolicyLink: string;
     detailsKicker: string;
     detailsTitleBeforeBreak: string;
     detailsTitleAfterBreak: string;

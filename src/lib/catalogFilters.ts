@@ -217,6 +217,21 @@ export function buildCatalogLocation(
 
 export type RawSearchParams = Record<string, string | string[] | undefined>;
 
+const TRACKING_CLICK_IDS = new Set([
+  "gclid", "dclid", "gbraid", "wbraid", "srsltid",
+  "fbclid", "msclkid", "ttclid", "twclid", "li_fat_id", "yclid",
+]);
+
+/** Query policy only; callers must still validate the category itself. */
+export function isCatalogIndexable(searchParams: RawSearchParams): boolean {
+  return Object.entries(searchParams).every(([name, value]) => {
+    if (value === undefined) return true;
+    // Tracking never changes the catalog selection. Keep unknown parameters
+    // noindex, like PARAM_NAMES filters, search/s and sort, until reviewed.
+    return name.startsWith("utm_") || TRACKING_CLICK_IDS.has(name);
+  });
+}
+
 function readParam(searchParams: RawSearchParams, key: string): string {
   const value = searchParams[key];
   if (Array.isArray(value)) return value[0] ?? "";

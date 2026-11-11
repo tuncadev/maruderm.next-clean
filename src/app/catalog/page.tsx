@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getCatalog } from "@/lib/catalog";
 import CatalogView from "@/components/catalog/CatalogView";
 import { createMetadata, JsonLd, absoluteUrl, breadcrumbSchema } from "@/lib/seo";
-import type { RawSearchParams } from "@/lib/catalogFilters";
+import { isCatalogIndexable, type RawSearchParams } from "@/lib/catalogFilters";
 import { getRequestLocale } from "@/i18n/request";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localizePathname } from "@/i18n/pathname";
@@ -15,13 +15,13 @@ export async function generateMetadata(
   const searchParams = (await props.searchParams) as RawSearchParams;
   const locale = await getRequestLocale();
   const dictionary = await getDictionary(locale);
-  const hasFilters = Object.values(searchParams).some((value) => value !== undefined);
+  const indexable = isCatalogIndexable(searchParams);
 
   return createMetadata({
     title: dictionary.ui.catalogMetaTitle,
     description: dictionary.ui.catalogMetaDescription,
     path: localizePathname("/catalog", locale),
-    index: !hasFilters,
+    index: indexable,
   });
 }
 
@@ -32,7 +32,7 @@ export default async function CatalogPage(props: PageProps<"/catalog">) {
   ]);
   const [catalog, dictionary] = await Promise.all([getCatalog(locale), getDictionary(locale)]);
   const path = localizePathname("/catalog", locale);
-  const hasFilters = Object.values(searchParams).some((value) => value !== undefined);
+  const indexable = isCatalogIndexable(searchParams);
 
   const schema = {
     "@context": "https://schema.org",
@@ -56,7 +56,7 @@ export default async function CatalogPage(props: PageProps<"/catalog">) {
 
   return (
     <>
-      {!hasFilters && (
+      {indexable && (
         <JsonLd data={[schema, breadcrumbSchema([{ name: dictionary.navigation.home, path: localizePathname("/", locale) }, { name: dictionary.common.catalog, path }])]} />
       )}
       <CatalogView catalog={catalog} initialCategory={null} searchParams={searchParams} />
