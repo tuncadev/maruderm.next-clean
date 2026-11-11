@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useState } from "react";
 import type { ProductCard as ProductCardData } from "@/lib/homepage";
 import { toInternalPath, imageDimensions } from "@/lib/url";
 import WishlistButton from "@/components/wishlist/WishlistButton";
@@ -11,6 +12,7 @@ import { useStorefrontI18n } from "@/i18n/StorefrontI18nProvider";
 import { localizePathname } from "@/i18n/pathname";
 
 export default function ProductCard({ product }: { product: ProductCardData }) {
+  const [promotionImageRequested, setPromotionImageRequested] = useState(false);
   const { locale, dictionary } = useStorefrontI18n();
   const href = localizePathname(toInternalPath(product.url), locale);
   const isAvailable = product.inStock && product.purchasable && product.priceHtml.trim() !== "";
@@ -18,12 +20,18 @@ export default function ProductCard({ product }: { product: ProductCardData }) {
   return (
     <article
       className={`product-card${isAvailable ? "" : " is-out-of-stock"}`}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse" && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          setPromotionImageRequested(true);
+        }
+      }}
     >
       <Link
         className="product-card__image"
         href={href}
         prefetch={false}
         aria-label={`${dictionary.product.view} ${product.name}`}
+        onFocus={() => setPromotionImageRequested(true)}
       >
         {product.badge && (
           <span
@@ -54,14 +62,18 @@ export default function ProductCard({ product }: { product: ProductCardData }) {
                 {product.promotion.items.map((item) => <li key={item}>{item}</li>)}
               </ul>
             </div>
-            <Image
-              className="product-card__promo-image"
-              src={product.promotion.imageUrl}
-              alt=""
-              loading="lazy"
-              sizes="(max-width: 560px) 45vw, (max-width: 900px) 28vw, 15vw"
-              {...(imageDimensions(product.promotion.imageUrl) ?? { width: 600, height: 600 })}
-            />
+            {/* Opacity-hidden lazy images still download near the viewport.
+                Keep the promo copy in SSR; request its art on hover/focus only. */}
+            {promotionImageRequested && (
+              <Image
+                className="product-card__promo-image"
+                src={product.promotion.imageUrl}
+                alt=""
+                loading="eager"
+                sizes="(max-width: 560px) 45vw, (max-width: 900px) 28vw, 15vw"
+                {...(imageDimensions(product.promotion.imageUrl) ?? { width: 600, height: 600 })}
+              />
+            )}
           </div>
         )}
       </Link>
