@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
   // Entity aliases and trailing slashes must reach their preferred URL in one
   // hop. Proxy performs the equivalent slash removal for other routes too.
   skipTrailingSlashRedirect: true,
+  // Keep same-origin Proxy rewrites internal on the hosting loopback address
+  // (127.1.x.x). NextURL normalizes it to localhost, which otherwise makes
+  // /_not-found an external proxy request to a different, unbound address.
+  skipProxyUrlNormalize: true,
   allowedDevOrigins: ["maruderm.next"],
   images: {
     minimumCacheTTL: 604800,
