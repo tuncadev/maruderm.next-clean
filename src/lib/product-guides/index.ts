@@ -2,6 +2,7 @@ import type { ProductDecisionContent } from "@/lib/product-decision-content";
 import { guides as body_creams } from "./body_creams";
 import { guides as body_gel } from "./body_gel";
 import { guides as body_scrubs } from "./body_scrubs";
+import { guides as body_sunscreens } from "./body_sunscreens";
 import { guides as cleansers } from "./cleansers";
 import { guides as conditioners } from "./conditioners";
 import { guides as creams } from "./creams";
@@ -20,6 +21,7 @@ export const additionalProductGuides: ProductDecisionContent[] = [
   ...body_creams,
   ...body_gel,
   ...body_scrubs,
+  ...body_sunscreens,
   ...cleansers,
   ...conditioners,
   ...creams,

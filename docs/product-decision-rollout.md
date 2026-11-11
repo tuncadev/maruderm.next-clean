@@ -187,3 +187,14 @@ Category `sonczezahysni-kremy-dlya-oblychchya`: 7 products; 7 newly drafted SKU(
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Сонцезахисні креми для тіла
+
+Category `sonczezahysni-kremy-dlya-tila`: 4 products; 4 newly drafted SKU(s). Other SKU guides are reused.
+
+- Сонцезахисний спрей для тіла SPF 50 з мінеральними фільтрами для чутливої шкіри 200 мл · 8682397031649: [local review](https://maruderm.next/tovar/sonczezahysnyj-doglyad/sonczezahysni-kremy-dlya-tila/sontsezakhysnyi-sprei-dlia-tila-spf-50-z-mineralnymy-filtramy-dlia-chutlyvoi-shkiry-200-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/spf-50-mineral-sunscreen-body-spray-for-sensitive-skin-200-ml). SPF і нанесення — за брендом; у назві мінерального спрею є спрощення, тому тип формули оцінюємо за INCI.
+- Сонцезахисний спрей SPF 30 Зволоження та Захист 200 мл · 8682397031670: [local review](https://maruderm.next/tovar/sonczezahysnyj-doglyad/sonczezahysni-kremy-dlya-tila/sontsezakhysnyi-sprei-spf-30-zvolozhennia-ta-zakhyst-200-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/spf-30-moisture-defense-sunscreen-spray-200-ml). SPF і нанесення — за брендом; у назві мінерального спрею є спрощення, тому тип формули оцінюємо за INCI.
+- Сонцезахисний спрей SPF 50 з мінеральними фільтрами для дітей 200 мл · 8682397031687: [local review](https://maruderm.next/tovar/sonczezahysnyj-doglyad/dytyachi-sonczezahysni-kremy/sontsezakhysnyi-sprei-spf-50-z-mineralnymy-filtramy-dlia-ditei-200-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/spf-50-sensitive-protection-mineral-sunscreen-spray-for-kids-200-ml). Мінімальний дитячий вік не встановлено; змішаний склад фільтрів не прирівнюємо до 100% мінерального. Звірте паковання.
+- Сонцезахисний спрей для тіла SPF 50 проти недоліків 200 мл · 8682397031656: [local review](https://maruderm.next/tovar/sonczezahysnyj-doglyad/sonczezahysni-kremy-dlya-tila/sontsezakhysnyi-sprei-dlia-tila-spf-50-proty-nedolikiv-200-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/spf-50-sunscreen-anti-blemish-body-spray-200-ml). SPF і нанесення — за брендом; у назві мінерального спрею є спрощення, тому тип формули оцінюємо за INCI.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
