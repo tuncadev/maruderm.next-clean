@@ -261,3 +261,13 @@ Category `bronzer`: 2 products; 2 newly drafted SKU(s). Other SKU guides are reu
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Рідкі рум’яна
+
+Category `liquid-blusher-likit-allik`: 3 products; 3 newly drafted SKU(s). Other SKU guides are reused.
+
+- Рідкі рум'яна з інтенсивним пігментом – Liquid Blush Coral · 8682397032363: [local review](https://maruderm.next/tovar/makiyazh/liquid-blusher-likit-allik/ridki-rumiana-z-intensyvnym-pihmentom-liquid-blush-coral#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/liquid-blusher-coral-6-ml). Призначення й нанесення — за карткою відтінку. Дозволену зону не розширюємо на губи чи повіки.
+- Рідкі рум’яна з інтенсивним пігментом – Liquid Blush Hibiscus · 8682397032370: [local review](https://maruderm.next/tovar/makiyazh/liquid-blusher-likit-allik/ridki-rumiana-z-intensyvnym-pihmentom-liquid-blush-hibiscus#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/liquid-blusher-hibiscus-6ml). Призначення й нанесення — за карткою відтінку. Дозволену зону не розширюємо на губи чи повіки.
+- Рідкі рум'яна з інтенсивною пігментацією – Liquid Blush Rose Petal · 8682397032387: [local review](https://maruderm.next/tovar/makiyazh/liquid-blusher-likit-allik/ridki-rumiana-z-intensyvnoiu-pihmentatsiieiu-liquid-blush-rose-petal#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/liquid-blusher-rose-petal-6ml). Призначення й нанесення — за карткою відтінку. Дозволену зону не розширюємо на губи чи повіки.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
