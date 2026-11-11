@@ -6,6 +6,7 @@ import { guides as eyes } from "./eyes";
 import { guides as face_masks } from "./face_masks";
 import { guides as hair_masks } from "./hair_masks";
 import { guides as peelings } from "./peelings";
+import { guides as scalp_toners } from "./scalp_toners";
 import { guides as styling } from "./styling";
 
 export const additionalProductGuides: ProductDecisionContent[] = [
@@ -16,5 +17,6 @@ export const additionalProductGuides: ProductDecisionContent[] = [
   ...face_masks,
   ...hair_masks,
   ...peelings,
+  ...scalp_toners,
   ...styling,
 ];

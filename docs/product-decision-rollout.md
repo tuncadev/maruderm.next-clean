@@ -98,3 +98,12 @@ Category `stajling-termozahyst-i-oliyi-dlya-volossya`: 7 products; 6 newly draft
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Тоніки для шкіри голови
+
+Category `toniky-dlya-shkiry-golovy`: 2 products; 2 newly drafted SKU(s). Other SKU guides are reused.
+
+- Тонік для шкіри голови проти випадіння волосся Maruderm PeptiDensity™, 200 мл · 8682397033476: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-volossyam/toniky-dlya-shkiry-golovy/maruderm-peptidensity-tonik-dlia-shkiry-holovy-proty-vypadinnia-volossia-tonik-z-efektom-ushchilnennia-volossia-200-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/peptidensitytm-scalp-activating-toner-200-ml). Склад, зона нанесення та незмивний режим — за брендом; концентрації активних компонентів не встановлені.
+- Себорегулювальний тонік проти лупи для шкіри голови Maruderm ScalpBalance™, 200 мл · 8682397033506: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-volossyam/toniky-dlya-shkiry-golovy/maruderm-scalpbalance-tonik-dlia-shkiry-holovy-shcho-balansuie-sebum-proty-lupy-ochyshchuvalnyi-tonik-dlia-zhyrnoi-shkiry-holovy-200-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/scalpbalancetm-sebum-regulating-scalp-toner-200-ml). Склад, зона нанесення та незмивний режим — за брендом; концентрації активних компонентів не встановлені.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
