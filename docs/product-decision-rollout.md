@@ -323,3 +323,14 @@ Category `blysky-dlya-gub`: 4 products; 4 newly drafted SKU(s). Other SKU guides
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Блиски для губ з ефектом об’єму
+
+Category `blysky-dlya-gub-z-efektom-obyemu`: 4 products; 4 newly drafted SKU(s). Other SKU guides are reused.
+
+- Збільшуючий об’єм ефектом блиск для губ – Plumping Lip Gloss Flamingo · 8682397032547: [local review](https://maruderm.next/tovar/makiyazh/blysky-dlya-gub-z-efektom-obyemu/zbilshuiuchyi-obiem-efektom-blysk-dlia-hub-plumping-lip-gloss-flamingo#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/plumping-lip-gloss-flamingo-3-5-ml). Склад і нанесення — за власною карткою відтінку; точний строк ефекту та ступінь збільшення не встановлені.
+- Збільшувальний об’єм ефект блиск для губ – Plumping Lip Gloss Redberry · 8682397032561: [local review](https://maruderm.next/tovar/makiyazh/blysky-dlya-gub-z-efektom-obyemu/zbilshuvalnyi-obiem-efekt-blysk-dlia-hub-plumping-lip-gloss-redberry#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/plumping-lip-gloss-redberry-3-5-ml). Склад і нанесення — за власною карткою відтінку; точний строк ефекту та ступінь збільшення не встановлені.
+- Збільшуючий ефект блиск для губ – Plumping Lip Gloss Ruby Fire · 8682397032554: [local review](https://maruderm.next/tovar/makiyazh/blysky-dlya-gub-z-efektom-obyemu/zbilshuiuchyi-efekt-blysk-dlia-hub-plumping-lip-gloss-ruby-fire#chy-pidiide-meni); [source](https://www.maruderm.com/urunler/plumping-lip-gloss-ruby-fire). Склад і нанесення — за офіційною турецькою карткою. Бренд описує можливе відчуття тепла; переносимість індивідуальна.
+- Збільшуючий об’єм блиск для губ – Plumping Lip Gloss Warm Brownie · 8682397032530: [local review](https://maruderm.next/tovar/makiyazh/blysky-dlya-gub-z-efektom-obyemu/zbilshuiuchyi-obiem-blysk-dlia-hub-plumping-lip-gloss-warm-brownie#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/maruderm-plumping-lip-gloss-warm-brownie-3-5-ml). Склад і нанесення — за власною карткою відтінку; точний строк ефекту та ступінь збільшення не встановлені.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
