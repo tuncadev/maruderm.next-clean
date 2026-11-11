@@ -53,3 +53,13 @@ Category `masky-dlya-doglyadu-za-shkiroyu`: 2 products; 2 newly drafted SKU(s). 
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Пілінги
+
+Category `pilingy`: 3 products; 3 newly drafted SKU(s). Other SKU guides are reused.
+
+- Очищувальний ензимний фруктовий пілінг-пудра 60 г · 8682397031427: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-shkiroyu/pilingy/ochyshchuvalnyi-enzymnyi-fruktovyi-pilinh-pudra-60-h#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/purifying-fruit-enzyme-powder-peeling-60-gr). Відсотки наведені як заяви бренду; частоту й спосіб використання звірте з актуальним пакованням.
+- Освітлювальний ензимний фруктовий пілінг-пудра 60 г · 8682397031434: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-shkiroyu/pilingy/osvitliuvalnyi-enzymnyi-fruktovyi-pilinh-pudra-60-h#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/brightening-fruit-enzyme-powder-peeling-60-gr). Відсотки наведені як заяви бренду; частоту й спосіб використання звірте з актуальним пакованням.
+- Делікатний ензимний фруктовий пілінг-пудра 60 г · 8682397031410: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-shkiroyu/pilingy/delikatnyi-enzymnyi-fruktovyi-pilinh-pudra-60-h#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/gentle-exfoliating-fruit-enzyme-powder-peeling-60-gr). Відсотки наведені як заяви бренду; частоту й спосіб використання звірте з актуальним пакованням.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
