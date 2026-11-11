@@ -2,6 +2,7 @@ import type { ProductDetail, TextPair } from "@/lib/product";
 import type { Locale } from "@/i18n/config";
 import { tonerGuides } from "@/lib/product-toner-content";
 import { browLashGuides } from "@/lib/product-brow-lash-content";
+import { additionalProductGuides } from "@/lib/product-guides";
 
 export interface ProductDecisionContent {
   title?: string;
@@ -594,5 +595,6 @@ export function getProductDecisionGuide(product: ProductDetail, locale: Locale):
   if (locale !== "uk") return null;
   const matches = (guide: ProductDecisionContent) => guide.sku === product.sku
     && guide.productId === product.databaseId && guide.slug === product.slug;
-  return serumGuides.find(matches) ?? tonerGuides.find(matches) ?? browLashGuides.find(matches) ?? null;
+  return serumGuides.find(matches) ?? tonerGuides.find(matches) ?? browLashGuides.find(matches)
+    ?? additionalProductGuides.find(matches) ?? null;
 }
