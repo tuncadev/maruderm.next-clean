@@ -161,6 +161,12 @@ export const shopSchema: JsonLdObject = {
   description: DEFAULT_DESCRIPTION,
   email: "info@hzlglobal.com",
   telephone: "+380639584050",
+  // Google's organization-level Option B supports the policy URL alone.
+  // The policy is conditional; do not infer a fixed window or a blanket ban.
+  hasMerchantReturnPolicy: {
+    "@type": "MerchantReturnPolicy",
+    merchantReturnLink: absoluteUrl("/povernennya"),
+  },
   address: {
     "@type": "PostalAddress",
     streetAddress: "проспект Полковника Гуляєва, 107/1",
@@ -200,6 +206,10 @@ export function shopSchemaForLocale(locale: Locale): JsonLdObject {
     ...shopSchema,
     name: "Maruderm Украина",
     description: "Официальный интернет-магазин Maruderm в Украине: действенные формулы для ухода за кожей, волосами и телом.",
+    hasMerchantReturnPolicy: {
+      "@type": "MerchantReturnPolicy",
+      merchantReturnLink: absoluteUrl(localizePathname("/povernennya", locale)),
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "проспект Полковника Гуляева, 107/1",

@@ -40,7 +40,7 @@ export default function ProductDetailView({
     { title: labels.keyIngredients, html: `<p>${ingredientsSummary}.</p>` },
     {
       title: labels.deliveryAndReturns,
-      html: `<p>${labels.deliveryAndReturnsText}</p>`,
+      html: `<p>${labels.deliveryAndReturnsText}</p><p><a href="${localizePathname("/dostavka-i-oplata", locale)}">${labels.deliveryPolicyLink}</a></p><p><a href="${localizePathname("/povernennya", locale)}">${labels.returnsPolicyLink}</a></p>`,
     },
   ];
 
