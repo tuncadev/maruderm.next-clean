@@ -243,3 +243,12 @@ Category `concealer-kapatici`: 4 products; 4 newly drafted SKU(s). Other SKU gui
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Праймери
+
+Category `primer-makyaj-bazi-sabitleyici`: 2 products; 2 newly drafted SKU(s). Other SKU guides are reused.
+
+- Матувальний праймер для маскування пор Maruderm Blur & Mattify, 30 мл · 8682397032158: [local review](https://maruderm.next/tovar/makiyazh/primer-makyaj-bazi-sabitleyici/praimer-dlia-makiiazhu-shcho-prykhovuie-pory-zabezpechuie-hladkyi-i-matovyi-vyhliad-blur-mattify-primer#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/blur-mattify-primer-30-ml). Фініш і нанесення — за карткою бренду; числову стійкість і SPF не додаємо.
+- Екстра освітлююча та зволожуюча база під макіяж – Glow Primer 30 ML · 8682397032165: [local review](https://maruderm.next/tovar/makiyazh/primer-makyaj-bazi-sabitleyici/ekstra-osvitliuiucha-ta-zvolozhuiucha-baza-pid-makiiazh-glow-primer-30-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/glow-primer-30-ml). Фініш і нанесення — за карткою бренду; числову стійкість і SPF не додаємо.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
