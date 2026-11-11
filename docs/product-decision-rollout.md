@@ -252,3 +252,12 @@ Category `primer-makyaj-bazi-sabitleyici`: 2 products; 2 newly drafted SKU(s). O
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Бронзери
+
+Category `bronzer`: 2 products; 2 newly drafted SKU(s). Other SKU guides are reused.
+
+- Рідкий бронзер з інтенсивним пігментом – Liquid Bronzer Coco Brown · 8682397032394: [local review](https://maruderm.next/tovar/makiyazh/bronzer/ridkyi-bronzer-z-intensyvnym-pihmentom-liquid-bronzer-coco-brown#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/liquid-bronzer-coco-brown-6-ml). Призначення та нанесення — за карткою відтінку; SPF, точну стійкість і збіг кольору не додаємо.
+- Рідкий бронзер з інтенсивним пігментом – Liquid Bronzer Mocha Brown · 8682397032400: [local review](https://maruderm.next/tovar/makiyazh/bronzer/ridkyi-bronzer-z-intensyvnym-pihmentom-liquid-bronzer-mocha-brown#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/liquid-bronzer-mocha-brown-6-ml). Призначення та нанесення — за карткою відтінку; SPF, точну стійкість і збіг кольору не додаємо.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
