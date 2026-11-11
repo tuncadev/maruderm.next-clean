@@ -11,6 +11,7 @@ import {
 import { getPathnameLocale, localizePathname, stripLocalePrefix } from "@/i18n/pathname";
 import { resolveProductEntity, resolveCategoryEntity } from "@/lib/entity-resolution";
 import { matchesEntityPath } from "@/lib/entity-paths";
+import { CONTENT_PAGE_SLUGS, NON_CONTENT_SLUGS } from "@/lib/routes";
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
@@ -36,7 +37,7 @@ function explicitLocale(request: NextRequest): Locale | null {
   return isLocale(requestedLocale) ? requestedLocale : null;
 }
 
-function entityNotFound(request: NextRequest, locale: Locale): NextResponse {
+function storefrontNotFound(request: NextRequest, locale: Locale): NextResponse {
   return NextResponse.rewrite(new URL("/_not-found", request.url), {
     status: 404,
     request: { headers: withLocaleHeader(request, locale) },
@@ -46,13 +47,28 @@ function entityNotFound(request: NextRequest, locale: Locale): NextResponse {
 
 async function continueRequest(request: NextRequest, locale: Locale): Promise<NextResponse> {
   const path = stripLocalePrefix(request.nextUrl.pathname);
+  const generalSlug = /^\/([^/]+)$/.exec(path)?.[1];
+  if (generalSlug) {
+    let slug: string;
+    try {
+      slug = decodeURIComponent(generalSlug);
+    } catch {
+      return storefrontNotFound(request, locale);
+    }
+    if (!NON_CONTENT_SLUGS.has(slug) &&
+      !CONTENT_PAGE_SLUGS.some((candidate) => candidate === slug)) {
+      // The catch-all content page sits behind the root loading boundary.
+      // Reject unknown slugs before streaming, using the entity recovery path.
+      return storefrontNotFound(request, locale);
+    }
+  }
   const match = /^\/(tovar|catalog)\/(.+)$/.exec(path);
   if (match) {
     let slug: string[];
     try {
       slug = match[2].split("/").map(decodeURIComponent);
     } catch {
-      return entityNotFound(request, locale);
+      return storefrontNotFound(request, locale);
     }
     const entity = match[1] === "tovar"
       ? await resolveProductEntity(slug, locale)
@@ -62,7 +78,7 @@ async function continueRequest(request: NextRequest, locale: Locale): Promise<Ne
       !entity.aliases.some((alias) => matchesEntityPath(requested, alias)))) {
       // Page-level notFound can become a streamed 200 behind loading.tsx.
       // Validate before rendering and reuse the storefront's localized 404 UI.
-      return entityNotFound(request, locale);
+      return storefrontNotFound(request, locale);
     }
     if (!matchesEntityPath(requested, entity.path) || request.nextUrl.pathname.endsWith("/")) {
       const url = new URL(request.url);
