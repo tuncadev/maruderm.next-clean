@@ -1,0 +1,53 @@
+{
+  "captured_date": "2026-11-10",
+  "source": "Local Ukrainian WordPress GraphQL catalog; provisional selection, not verified production sales or inventory.",
+  "categories": [
+    {
+      "value": "zasoby-dlya-ochyshhennya-oblychchya",
+      "label": "Засоби для очищення обличчя",
+      "url": "https://maruderm.dev/catalog/zasoby-dlya-doglyadu-za-shkiroyu/zasoby-dlya-ochyshhennya-oblychchya/"
+    },
+    {
+      "value": "kremy-dlya-doglyadu-za-shkiroyu",
+      "label": "Креми для догляду за шкірою",
+      "url": "https://maruderm.dev/catalog/zasoby-dlya-doglyadu-za-shkiroyu/kremy-dlya-doglyadu-za-shkiroyu/"
+    },
+    {
+      "value": "syrovatky-dlya-doglyadu-za-shkiroyu",
+      "label": "Сироватки для догляду за шкірою",
+      "url": "https://maruderm.dev/catalog/zasoby-dlya-doglyadu-za-shkiroyu/syrovatky-dlya-doglyadu-za-shkiroyu/"
+    }
+  ],
+  "products": [
+    {
+      "databaseId": 5971,
+      "name": "Очищувальний засіб з рисом для сяйва та чистоти 200 мл",
+      "url": "https://maruderm.dev/tovar/zasoby-dlya-doglyadu-za-shkiroyu/zasoby-dlya-ochyshhennya-oblychchya/ochyshchuvalnyi-zasib-z-rysom-dlia-siaiva-ta-chystoty-200-ml/",
+      "sku": "8682397031960"
+    },
+    {
+      "databaseId": 5967,
+      "name": "Крем для сяйва та зволоження з рисом 50 мл",
+      "url": "https://maruderm.dev/tovar/zasoby-dlya-doglyadu-za-shkiroyu/kremy-dlya-doglyadu-za-shkiroyu/krem-dlia-siaiva-ta-zvolozhennia-z-rysom-50-ml/",
+      "sku": "8682397031977"
+    },
+    {
+      "databaseId": 5959,
+      "name": "Сироватка з ніацинамідом 10% 30 мл",
+      "url": "https://maruderm.dev/tovar/zasoby-dlya-doglyadu-za-shkiroyu/syrovatky-dlya-doglyadu-za-shkiroyu/syrovatka-z-niatsynamidom-10-30-ml/",
+      "sku": "8682397030772"
+    },
+    {
+      "databaseId": 5952,
+      "name": "Делікатна зволожувальна очищувальна олія 400 мл",
+      "url": "https://maruderm.dev/tovar/zasoby-dlya-doglyadu-za-shkiroyu/zasoby-dlya-ochyshhennya-oblychchya/delikatna-zvolozhuvalna-ochyshchuvalna-oliia-400-ml/",
+      "sku": "8682397030925"
+    },
+    {
+      "databaseId": 5904,
+      "name": "Очищувальний гель для обличчя для нормальної та жирної шкіри 200 мл",
+      "url": "https://maruderm.dev/tovar/zasoby-dlya-doglyadu-za-shkiroyu/zasoby-dlya-ochyshhennya-oblychchya/ochyshchuvalnyi-hel-dlia-oblychchia-dlia-normalnoi-ta-zhyrnoi-shkiry-200-ml/",
+      "sku": "8682397030932"
+    }
+  ]
+}

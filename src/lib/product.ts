@@ -2,6 +2,7 @@ import { fetchCachedGraphQL } from "@/lib/graphql";
 import { proxyMediaUrls } from "@/lib/url";
 import type { ProductCard } from "@/lib/homepage";
 import { DEFAULT_LOCALE, type Locale } from "@/i18n/config";
+import { applyProductContentPilot } from "@/lib/product-content-pilot";
 
 export interface ProductImage {
   key: string;
@@ -130,5 +131,5 @@ export async function getProduct(
     language,
   });
 
-  return proxyMediaUrls(data.marudermProduct);
+  return applyProductContentPilot(proxyMediaUrls(data.marudermProduct), language);
 }

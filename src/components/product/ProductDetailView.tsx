@@ -8,6 +8,8 @@ import ProductAccordions from "@/components/product/ProductAccordions";
 import ProductDuelSection from "@/components/product/ProductDuelSection";
 import RecentlyViewedTracker from "@/components/product/RecentlyViewedTracker";
 import ProductViewCount from "@/components/product/ProductViewCount";
+import ProductDecisionGuide from "@/components/product/ProductDecisionGuide";
+import { getProductDecisionGuide } from "@/lib/product-decision-content";
 import type { Locale } from "@/i18n/config";
 import { localizePathname } from "@/i18n/pathname";
 import type { StorefrontDictionary } from "@/i18n/dictionaries/types";
@@ -30,6 +32,7 @@ export default function ProductDetailView({
   dictionary: StorefrontDictionary;
 }) {
   const labels = dictionary.productDetail;
+  const decisionGuide = getProductDecisionGuide(product, locale);
   const ingredientsSummary = product.ingredients.map((item) => item.title).join(", ");
 
   const accordionItems = [
@@ -88,6 +91,11 @@ export default function ProductDetailView({
                 categoryName={product.categoryName}
               />
               <p className="product-summary__lead">{product.lead}</p>
+              {decisionGuide && (
+                <a className="product-summary__guide-link" href="#chy-pidiide-meni">
+                  Чи підійде мені? <span aria-hidden="true">↓</span>
+                </a>
+              )}
               <div
                 className="product-summary__price"
                 dangerouslySetInnerHTML={{ __html: product.priceHtml }}
@@ -127,6 +135,8 @@ export default function ProductDetailView({
           </div>
         </div>
       </section>
+
+      {decisionGuide && <ProductDecisionGuide guide={decisionGuide} />}
 
       <section className="section product-specifications" id="product-specifications">
         <div className="shell">

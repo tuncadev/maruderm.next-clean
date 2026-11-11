@@ -32,6 +32,8 @@ import ProductCard from "@/components/ProductCard";
 import { useStorefrontI18n } from "@/i18n/StorefrontI18nProvider";
 import { localizePathname } from "@/i18n/pathname";
 import EditorialProductFan from "@/components/catalog/EditorialProductFan";
+import CategorySelectionGuide from "@/components/catalog/CategorySelectionGuide";
+import { categoryGuideAnchor, getCategoryGuide } from "@/lib/category-guides";
 
 interface CatalogViewProps {
   catalog: Catalog;
@@ -65,8 +67,11 @@ export default function CatalogView({ catalog, initialCategory, searchParams }: 
     : undefined;
 
   const title = activeCategoryOption?.label ?? labels.title;
+  const categoryGuide = locale === "uk" ? getCategoryGuide(activeCategorySlug) : undefined;
   const description =
-    (activeCategoryOption?.description || "").trim() !== ""
+    categoryGuide
+      ? categoryGuide.intro
+      : (activeCategoryOption?.description || "").trim() !== ""
       ? activeCategoryOption!.description
       : labels.description;
 
@@ -217,6 +222,11 @@ export default function CatalogView({ catalog, initialCategory, searchParams }: 
             <div>
               <span className="kicker">{labels.collectionEyebrow}</span>
               <h1>{title}</h1>
+              {categoryGuide && activeCategorySlug && (
+                <a className="catalog-hero__guide-link" href={`#${categoryGuideAnchor(activeCategorySlug)}`}>
+                  Допомога з вибором <span aria-hidden="true">↓</span>
+                </a>
+              )}
             </div>
             <p>{description}</p>
           </div>
@@ -263,6 +273,10 @@ export default function CatalogView({ catalog, initialCategory, searchParams }: 
           </div>
         </div>
       </section>
+
+      {categoryGuide && activeCategorySlug && (
+        <CategorySelectionGuide catalog={catalog} categorySlug={activeCategorySlug} guide={categoryGuide} />
+      )}
 
       <EditorialProductFan
         products={products}
