@@ -7,6 +7,9 @@ const root = path.resolve(__dirname, "..");
 const cache = new Map();
 const mocks = {
   "server-only": {},
+  "@/lib/graphql": {
+    fetchCachedGraphQL() { throw new Error("Unexpected backend access in routing fixtures"); },
+  },
   "next/navigation": {
     notFound() { throw new Error("404"); },
     permanentRedirect(url) { throw new Error(`308 ${url}`); },
@@ -18,6 +21,9 @@ const mocks = {
     },
   },
   "@/lib/catalog": {
+    findCatalogCategory(catalog, slug) {
+      return load("@/lib/catalog", root, true).findCatalogCategory(catalog, slug);
+    },
     async getCatalog(locale) {
       return { categoryOptions: [{
         value: locale === "ru" ? "krem" : "kremy",
@@ -27,8 +33,8 @@ const mocks = {
     },
   },
 };
-function load(id, from = root) {
-  if (Object.hasOwn(mocks, id)) return mocks[id];
+function load(id, from = root, realModule = false) {
+  if (!realModule && Object.hasOwn(mocks, id)) return mocks[id];
   const file = id.startsWith("@/") ? path.join(root, "src", id.slice(2)) + ".ts" : path.resolve(from, id) + ".ts";
   if (cache.has(file)) return cache.get(file);
   const module = { exports: {} };
