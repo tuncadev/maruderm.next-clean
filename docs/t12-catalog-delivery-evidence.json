@@ -1,0 +1,92 @@
+{
+  "captured": "2026-11-11",
+  "production_http": {
+    "url": "https://www.maruderm.com.ua/catalog",
+    "gzip_body_bytes": 95459,
+    "decoded_body_bytes": 1019734,
+    "decoded_characters": 935511,
+    "product_href_occurrences": 162,
+    "img_elements": 170
+  },
+  "local_http": {
+    "before_gzip_body_bytes": 102824,
+    "after_gzip_body_bytes": 95690,
+    "before_decoded_body_bytes": 1015361,
+    "after_decoded_body_bytes": 848250,
+    "identical_product_href_occurrences": 162,
+    "identical_unique_product_hrefs": 76
+  },
+  "lab": {
+    "mobile": {
+      "before": {
+        "cards": 81,
+        "loaded_promotion_images": 6,
+        "unique_promotion_transfer_bytes": 49438,
+        "image_transfer_bytes": 139145,
+        "script_transfer_bytes": 181595,
+        "lcp_ms": 608,
+        "lcp_element": "P"
+      },
+      "after": {
+        "cards": 81,
+        "loaded_promotion_images": 0,
+        "unique_promotion_transfer_bytes": 0,
+        "image_transfer_bytes": 89707,
+        "script_transfer_bytes": 181772,
+        "lcp_ms": 564,
+        "lcp_element": "P"
+      }
+    },
+    "desktop": {
+      "before": {
+        "cards": 81,
+        "loaded_promotion_images": 12,
+        "unique_promotion_transfer_bytes": 247488,
+        "image_transfer_bytes": 381183,
+        "script_transfer_bytes": 181595,
+        "lcp_ms": 404,
+        "lcp_element": "H1"
+      },
+      "after": {
+        "cards": 81,
+        "loaded_promotion_images": 0,
+        "unique_promotion_transfer_bytes": 0,
+        "image_transfer_bytes": 133695,
+        "script_transfer_bytes": 181772,
+        "lcp_ms": 388,
+        "lcp_element": "H1"
+      }
+    }
+  },
+  "reachability": {
+    "catalog_products": 149,
+    "reachable_products": 149,
+    "category_checks": [
+      {
+        "path": "/catalog/makiyazh",
+        "linked_products": 51,
+        "new_products": 46
+      },
+      {
+        "path": "/catalog/zasoby-dlya-doglyadu-za-volossyam",
+        "linked_products": 28,
+        "new_products": 21
+      },
+      {
+        "path": "/catalog/zasoby-dlya-doglyadu-za-shkiroyu",
+        "linked_products": 49,
+        "new_products": 5
+      },
+      {
+        "path": "/catalog/zasoby-dlya-doglyadu-za-tilom",
+        "linked_products": 12,
+        "new_products": 1
+      }
+    ]
+  },
+  "field_metrics": {
+    "status": "unavailable",
+    "psi_http_status": 429,
+    "post_deploy_measurement": "pending; no deployment authorized"
+  }
+}
