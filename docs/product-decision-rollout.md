@@ -280,3 +280,11 @@ Category `highlighter-aydinlatici`: 2 products; 2 newly drafted SKU(s). Other SK
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Тінти для губ і щік
+
+Category `lip-cheek-tint-dudak-yanak-renklendirici`: 1 products; 1 newly drafted SKU(s). Other SKU guides are reused.
+
+- Стійкі рум’яна з сяючим фінішем – Lip & Cheek Tint · 8682397032578: [local review](https://maruderm.next/tovar/makiyazh/lip-cheek-tint-dudak-yanak-renklendirici/stiiki-rumiana-z-siaiuchym-finishem-lip-cheek-tint#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/lip-cheek-tint-6-ml). Зони та нанесення — за карткою бренду; точний час фіксації й годинну стійкість не додаємо.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
