@@ -1,4 +1,5 @@
 import type { ProductDecisionContent } from "@/lib/product-decision-content";
+import { guides as body_scrubs } from "./body_scrubs";
 import { guides as cleansers } from "./cleansers";
 import { guides as conditioners } from "./conditioners";
 import { guides as creams } from "./creams";
@@ -13,6 +14,7 @@ import { guides as styling } from "./styling";
 import { guides as travel } from "./travel";
 
 export const additionalProductGuides: ProductDecisionContent[] = [
+  ...body_scrubs,
   ...cleansers,
   ...conditioners,
   ...creams,

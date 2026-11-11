@@ -144,3 +144,13 @@ Category `geli-dlya-dushu`: 4 products; 4 newly drafted SKU(s). Other SKU guides
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Скраби для тіла
+
+Category `skraby-dlya-tila`: 3 products; 3 newly drafted SKU(s). Other SKU guides are reused.
+
+- Скраб для тіла з екстрактом кави та зеленого чаю 250 мл · 8682397031168: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-tilom/skraby-dlya-tila/skrab-dlia-tila-z-ekstraktom-kavy-ta-zelenoho-chaiu-250-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/coffee-extract-green-tea-body-scrub-250-ml). Склад і змивання підтверджує картка бренду; частота — 1–2 рази на тиждень.
+- Скраб для тіла з рисовою водою та висівками 250 мл · 8682397031151: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-tilom/skraby-dlya-tila/skrab-dlia-tila-z-rysovoiu-vodoiu-ta-vysivkamy-250-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/rice-bran-water-body-scrub-250-ml). Склад і змивання підтверджує картка бренду; частота — 1–2 рази на тиждень.
+- Скраб для тіла з гімалайською сіллю 250 мл · 8682397031175: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-tilom/skraby-dlya-tila/skrab-dlia-tila-z-himalaiskoiu-silliu-250-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/himalayan-salt-body-scrub-250-ml). Склад і змивання підтверджує картка бренду; частота у ній не конкретизована.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
