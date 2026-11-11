@@ -9,6 +9,7 @@ import { guides as peelings } from "./peelings";
 import { guides as scalp_toners } from "./scalp_toners";
 import { guides as shampoos } from "./shampoos";
 import { guides as styling } from "./styling";
+import { guides as travel } from "./travel";
 
 export const additionalProductGuides: ProductDecisionContent[] = [
   ...cleansers,
@@ -21,4 +22,5 @@ export const additionalProductGuides: ProductDecisionContent[] = [
   ...scalp_toners,
   ...shampoos,
   ...styling,
+  ...travel,
 ];
