@@ -133,3 +133,14 @@ Category `dorozhnij-format`: 12 products; 8 newly drafted SKU(s). Other SKU guid
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Гелі для душу
+
+Category `geli-dlya-dushu`: 4 products; 4 newly drafted SKU(s). Other SKU guides are reused.
+
+- Гель для душу з рисом 400 мл · 8682397032080: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-tilom/geli-dlya-dushu/hel-dlia-dushu-z-rysom-400-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/rice-shower-gel-400-ml). Склад і змивний режим — за карткою бренду. Не додаємо концентрації чи гарантію переносимості.
+- Гель для душу з гіалуроновою кислотою 400 мл · 8682397032097: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-tilom/geli-dlya-dushu/hel-dlia-dushu-z-hialuronovoiu-kyslotoiu-400-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/hyaluronic-acid-shower-gel-400-ml). Склад і змивний режим — за карткою бренду. Не додаємо концентрації чи гарантію переносимості.
+- Гель для душу з AHA-кислотами 400 мл · 8682397032073: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-tilom/geli-dlya-dushu/hel-dlia-dushu-z-aha-kyslotamy-400-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/aha-shower-gel-400-ml). Склад і змивний режим — за карткою бренду. Не додаємо концентрації чи гарантію переносимості.
+- Гель для душу з ніацинамідом 400 мл · 8682397032066: [local review](https://maruderm.next/tovar/zasoby-dlya-doglyadu-za-tilom/geli-dlya-dushu/hel-dlia-dushu-z-niatsynamidom-400-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/niacinamide-shower-gel-400-ml). Склад і змивний режим — за карткою бренду. Не додаємо концентрації чи гарантію переносимості.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
