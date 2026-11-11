@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { normalizeEntityUrl } from "@/lib/entity-paths";
 import { getPathnameLocale, localizePathname, stripLocalePrefix } from "@/i18n/pathname";
 import { LOCALE_DEFINITIONS, isMultilingualEnabled, type Locale } from "@/i18n/config";
+import { BANK_RECIPIENT } from "@/lib/bank-details";
+import { SELLER_CONTACT, sellerOperatingAddress } from "@/lib/seller";
 
 export const SITE_URL = "https://www.maruderm.com.ua";
 export const SITE_NAME = "Maruderm Україна";
@@ -154,32 +156,32 @@ export const shopSchema: JsonLdObject = {
   "@id": `${SITE_URL}/#store`,
   name: SITE_NAME,
   alternateName: BRAND_NAME,
+  // Reuse the client-approved seller identity displayed in the footer and checkout.
+  legalName: BANK_RECIPIENT.name,
+  identifier: {
+    "@type": "PropertyValue",
+    propertyID: "EDRPOU",
+    value: BANK_RECIPIENT.edrpou,
+  },
   url: `${SITE_URL}/`,
   logo: absoluteUrl(LOGO_PATH),
   image: absoluteUrl(LOGO_PATH),
   sameAs: SOCIAL_PROFILES.map((profile) => profile.url),
   description: DEFAULT_DESCRIPTION,
-  email: "info@hzlglobal.com",
-  telephone: "+380639584050",
+  email: SELLER_CONTACT.email,
+  telephone: SELLER_CONTACT.telephone,
   // Google's organization-level Option B supports the policy URL alone.
   // The policy is conditional; do not infer a fixed window or a blanket ban.
   hasMerchantReturnPolicy: {
     "@type": "MerchantReturnPolicy",
     merchantReturnLink: absoluteUrl("/povernennya"),
   },
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "проспект Полковника Гуляєва, 107/1",
-    addressLocality: "Лиманка",
-    addressRegion: "Одеська область",
-    postalCode: "67809",
-    addressCountry: "UA",
-  },
+  address: sellerOperatingAddress("uk"),
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer service",
-    telephone: "+380639584050",
-    email: "info@hzlglobal.com",
+    telephone: SELLER_CONTACT.telephone,
+    email: SELLER_CONTACT.email,
     areaServed: "UA",
     availableLanguage: ["uk"],
   },
@@ -210,19 +212,12 @@ export function shopSchemaForLocale(locale: Locale): JsonLdObject {
       "@type": "MerchantReturnPolicy",
       merchantReturnLink: absoluteUrl(localizePathname("/povernennya", locale)),
     },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "проспект Полковника Гуляева, 107/1",
-      addressLocality: "Лиманка",
-      addressRegion: "Одесская область",
-      postalCode: "67809",
-      addressCountry: "UA",
-    },
+    address: sellerOperatingAddress("ru"),
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
-      telephone: "+380639584050",
-      email: "info@hzlglobal.com",
+      telephone: SELLER_CONTACT.telephone,
+      email: SELLER_CONTACT.email,
       areaServed: "UA",
       availableLanguage: ["uk", "ru"],
     },
