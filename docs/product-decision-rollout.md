@@ -232,3 +232,14 @@ Category `fondoten`: 10 products; 10 newly drafted SKU(s). Other SKU guides are 
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Консилери
+
+Category `concealer-kapatici`: 4 products; 4 newly drafted SKU(s). Other SKU guides are reused.
+
+- Рідкий консилер Flawless Touch No 01 – рідкий консилер із натуральним фінішем · 8682397032417: [local review](https://maruderm.next/tovar/makiyazh/concealer-kapatici/ridkyi-konsyler-flawless-touch-no-01-ridkyi-konsyler-iz-naturalnym-finishem#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/concealer-no-01-10-ml). Призначення і нанесення — за карткою цього номера. Точну глибину кольору й підтон без перевірки не визначаємо.
+- Рідкий консилер Flawless Touch No 02 – рідкий консилер з натуральним фінішем · 8682397032424: [local review](https://maruderm.next/tovar/makiyazh/concealer-kapatici/ridkyi-konsyler-flawless-touch-no-02-ridkyi-konsyler-z-naturalnym-finishem#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/concealer-no-02-10-ml). Призначення і нанесення — за карткою цього номера. Точну глибину кольору й підтон без перевірки не визначаємо.
+- Рідкий консилер Flawless Touch No 03 – рідкий консилер з природним фінішем · 8682397032431: [local review](https://maruderm.next/tovar/makiyazh/concealer-kapatici/ridkyi-konsyler-flawless-touch-no-03-ridkyi-konsyler-z-pryrodnym-finishem#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/concealer-no-03-10-ml). Призначення і нанесення — за карткою цього номера. Точну глибину кольору й підтон без перевірки не визначаємо.
+- Flawless Touch Liquid Concealer No 04 – Рідкий консилер з природним фінішем · 8682397032592: [local review](https://maruderm.next/tovar/makiyazh/concealer-kapatici/flawless-touch-liquid-concealer-no-04-ridkyi-konsyler-z-pryrodnym-finishem#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/concealer-no-04-10-ml). Призначення і нанесення — за карткою цього номера. Точну глибину кольору й підтон без перевірки не визначаємо.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
