@@ -302,3 +302,13 @@ Category `mascara-maskara`: 7 products; 7 newly drafted SKU(s). Other SKU guides
 
 Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
 
+## Бальзами для губ
+
+Category `balzamy-dlya-gub`: 3 products; 3 newly drafted SKU(s). Other SKU guides are reused.
+
+- Зволожувальний блиск тривалої дії – Lip Balm Peach Pie 15 ML · 8682397032318: [local review](https://maruderm.next/tovar/makiyazh/balzamy-dlya-gub/zvolozhuvalnyi-blysk-tryvaloi-dii-lip-balm-peach-pie-15-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/lip-balm-peach-pie-15-ml). Склад, відтінковий характер та повторне нанесення — за карткою бренду; точний колір потребує оцінки.
+- Бальзам для губ із тривалим збереженням – зволожувальний блиск Strawberry Line 15 ML · 8682397032301: [local review](https://maruderm.next/tovar/makiyazh/balzamy-dlya-gub/balzam-dlia-hub-iz-tryvalym-zberezhenniam-zvolozhuvalnyi-blysk-strawberry-line-15-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/lip-balm-starwberry-line-15-ml). Склад, відтінковий характер та повторне нанесення — за карткою бренду; точний колір потребує оцінки.
+- Довговічний бальзам для губ – зволожуючий блиск Watermelon Juice 15 ML · 8682397032295: [local review](https://maruderm.next/tovar/makiyazh/balzamy-dlya-gub/dovhovichnyi-balzam-dlia-hub-zvolozhuiuchyi-blysk-watermelon-juice-15-ml#chy-pidiide-meni); [source](https://www.marudermcosmetics.com/en/lip-balm-watermelon-juice-15-ml). У вихідному описі Watermelon Juice помилково згадано полуничний тон; у пораднику орієнтуємося на власну картку бренду.
+
+Validation: `NODE_USE_SYSTEM_CA=1 npm run build` passed, including TypeScript/static generation. Owner visual acceptance pending; no browser checks or publication.
+
