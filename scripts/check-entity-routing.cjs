@@ -37,13 +37,13 @@ function load(id, from = root, realModule = false) {
   if (!realModule && Object.hasOwn(mocks, id)) return mocks[id];
   const file = id.startsWith("@/") ? path.join(root, "src", id.slice(2)) + ".ts" : path.resolve(from, id) + ".ts";
   if (cache.has(file)) return cache.get(file);
-  const module = { exports: {} };
-  cache.set(file, module.exports);
+  const fixtureModule = { exports: {} };
+  cache.set(file, fixtureModule.exports);
   const js = ts.transpileModule(fs.readFileSync(file, "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText;
-  new Function("require", "module", "exports", js)((name) => load(name, path.dirname(file)), module, module.exports);
-  return module.exports;
+  new Function("require", "module", "exports", js)((name) => load(name, path.dirname(file)), fixtureModule, fixtureModule.exports);
+  return fixtureModule.exports;
 }
 async function main() {
   const { normalizeEntityUrl, matchesEntityPath } = load("@/lib/entity-paths");
