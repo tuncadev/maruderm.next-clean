@@ -36,6 +36,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/wholesale/:path*",
+        destination: "https://wholesale.maruderm.com.ua/:path*",
+        permanent: true,
+      },
+      {
         source: "/:path*",
         has: [{ type: "host", value: "maruderm.com.ua" }],
         destination: "https://www.maruderm.com.ua/:path*",
