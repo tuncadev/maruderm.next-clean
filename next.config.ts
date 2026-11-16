@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
+        source: "/wholesale/:path*",
+        destination: "http://127.1.11.130:3000/wholesale/:path*",
+      },
+      {
         source: "/ru",
         destination: "/",
       },
@@ -37,11 +41,12 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/wholesale/:path*",
-        destination: "https://wholesale.maruderm.com.ua/:path*",
+        has: [{ type: "host", value: "www.maruderm.com.ua" }],
+        destination: "https://maruderm.com.ua/wholesale/:path*",
         permanent: true,
       },
       {
-        source: "/:path*",
+        source: "/:path((?!wholesale(?:/|$)).*)",
         has: [{ type: "host", value: "maruderm.com.ua" }],
         destination: "https://www.maruderm.com.ua/:path*",
         permanent: true,

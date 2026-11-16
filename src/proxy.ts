@@ -91,6 +91,8 @@ async function continueRequest(request: NextRequest, locale: Locale): Promise<Ne
 
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+  // Wholesale is a separate Next zone, including its assets and Server Actions.
+  if (pathname === "/wholesale" || pathname.startsWith("/wholesale/")) return NextResponse.next();
   if (pathname !== "/" && pathname.endsWith("/") && !/^\/(?:ru\/)?(?:tovar|catalog)\/.+/.test(pathname)) {
     const url = new URL(request.url);
     url.pathname = pathname.replace(/\/+$/, "");

@@ -134,6 +134,15 @@ jobs:
               fi
             done
             if [[ "$all_healthy" == true ]]; then
+              # The wholesale zone is served on the bare host. Check its HTML,
+              # not the www redirect, before accepting this coordinated release.
+              if ! curl --fail --silent --show-error --max-time 15 \
+                --output "$response_body" "https://maruderm.com.ua/wholesale/" \
+                || ! grep --quiet 'w-hero--science' "$response_body"; then
+                all_healthy=false
+              fi
+            fi
+            if [[ "$all_healthy" == true ]]; then
               exit 0
             fi
             sleep 10
