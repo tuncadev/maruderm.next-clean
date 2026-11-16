@@ -7,6 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
       disallow: [
+        ...["", "/ru", "/tr"].flatMap(locale => ["/account", "/apply", "/enquiry", "/login", "/register"].map(path => `/wholesale${locale}${path}`)),
         "/account",
         "/api/",
         "/cart",
@@ -23,7 +24,7 @@ export default function robots(): MetadataRoute.Robots {
         "/ru/wishlist",
       ],
     },
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: [`${SITE_URL}/sitemap.xml`, "https://maruderm.com.ua/wholesale/sitemap.xml"],
     host: SITE_URL,
   };
 }
