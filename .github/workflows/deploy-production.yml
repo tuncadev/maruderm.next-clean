@@ -113,41 +113,7 @@ jobs:
       - name: Verify production
         id: healthcheck
         continue-on-error: true
-        run: |
-          health_paths=("/" "/catalog" "/ru" "/ru/catalog" "/robots.txt" "/media/uploads/2026/04/logo-5.png")
-          response_body="$(mktemp)"
-          trap 'rm -f "$response_body"' EXIT
-          for attempt in $(seq 1 36); do
-            all_healthy=true
-            for path in "${health_paths[@]}"; do
-              if ! curl --fail --silent --show-error --max-time 15 \
-                --output "$response_body" \
-                "https://www.maruderm.com.ua${path}"; then
-                all_healthy=false
-                break
-              fi
-              if grep --quiet --ignore-case --extended-regexp \
-                'This page couldn.t load|Application error: a server-side exception|Internal Server Error' \
-                "$response_body"; then
-                all_healthy=false
-                break
-              fi
-            done
-            if [[ "$all_healthy" == true ]]; then
-              # The wholesale zone is served on the bare host. Check its HTML,
-              # not the www redirect, before accepting this coordinated release.
-              if ! curl --fail --silent --show-error --max-time 15 \
-                --output "$response_body" "https://maruderm.com.ua/wholesale/" \
-                || ! grep --quiet 'w-hero--science' "$response_body"; then
-                all_healthy=false
-              fi
-            fi
-            if [[ "$all_healthy" == true ]]; then
-              exit 0
-            fi
-            sleep 10
-          done
-          exit 1
+        run: bash scripts/production-healthcheck.sh
 
       - name: Roll back failed release
         if: steps.healthcheck.outcome == 'failure'
