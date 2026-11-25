@@ -40,6 +40,15 @@ function sessionId(): string {
   return created;
 }
 
+/** Read, but never create, an analytics identifier during checkout. */
+export function existingAnalyticsSession(): string | undefined {
+  try {
+    return sessionStorage.getItem(SESSION_KEY) ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function clearAnalyticsSession(): void {
   sessionStorage.removeItem(SESSION_KEY);
   sessionStorage.removeItem(SEQUENCE_KEY);

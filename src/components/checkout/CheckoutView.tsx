@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useCart } from "@/components/cart/CartProvider";
+import { useConsent } from "@/components/consent/ConsentProvider";
+import { existingAnalyticsSession } from "@/lib/analytics";
 import CartTotals from "@/components/cart/CartTotals";
 import PaymentBrands, { PaymentProviderLogo, type PaymentProvider } from "@/components/PaymentBrands";
 import { updateCheckoutAddressAction, selectShippingRateAction, submitCheckoutAction } from "@/app/actions/checkout";
@@ -64,6 +66,7 @@ export default function CheckoutView({
 }) {
   const { cart, ready, refresh, removeItem, pending: cartPending, error: cartError } = useCart();
   const { locale, dictionary } = useStorefrontI18n();
+  const { choices } = useConsent();
   const labels = dictionary.ui;
   // Display order is fixed by the owner (2026-10-30); Woo decides availability only.
   const supportedPaymentMethods: { id: PaymentMethod; title: string; description: string }[] = [
@@ -157,6 +160,7 @@ export default function CheckoutView({
         shipping: address,
         paymentMethod,
         language,
+        analyticsSession: choices.analytics ? existingAnalyticsSession() : undefined,
         novaPoshta: shippingMethod === "nova_poshta" && npCity && npWarehouse
           ? { cityRef: npCity.ref, warehouseRef: npWarehouse.ref }
           : undefined,
