@@ -46,7 +46,7 @@ export default function AnalyticsTracker() {
     if (routePathname === "/checkout") {
       void sendAnalyticsEvent({ eventType: "checkout_started", path: pathname });
     }
-    if (routePathname === "/checkout/success") {
+    if (routePathname === "/checkout/success" || routePathname === "/checkout/payment/success") {
       void sendAnalyticsEvent({ eventType: "checkout_completed", path: pathname });
     }
 
