@@ -2,6 +2,7 @@ import { basicAuthHeader, getSession } from "@/lib/session";
 import { cookies } from "next/headers";
 import { isIP } from "node:net";
 import { CONSENT_COOKIE, parseConsent } from "@/lib/consent";
+import { cleanUtm } from "@/lib/utmAttribution";
 import type { AnalyticsEvent, AnalyticsEventType } from "@/lib/analytics";
 
 const WORDPRESS_URL = process.env.WORDPRESS_URL;
@@ -48,6 +49,7 @@ export async function POST(request: Request) {
     sequenceNo: input.sequenceNo,
     referrerPath: input.referrerPath,
     referrerHost: input.referrerHost,
+    utm: input.eventType === "page_view" ? cleanUtm(input.utm) : undefined,
     loggedIn: Boolean(session),
   };
   const visitorAddress = visitorIp(request);

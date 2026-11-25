@@ -1,3 +1,5 @@
+import type { UtmAttribution } from "./utmAttribution";
+
 export type AnalyticsEventType =
   | "page_view"
   | "engagement"
@@ -21,6 +23,7 @@ export interface AnalyticsEvent {
   durationMs?: number;
   referrerPath?: string;
   referrerHost?: string;
+  utm?: UtmAttribution;
 }
 
 const SESSION_KEY = "maruderm_analytics_session";
