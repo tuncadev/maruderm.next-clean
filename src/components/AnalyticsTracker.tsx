@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { useConsent } from "@/components/consent/ConsentProvider";
 import { clearAnalyticsSession, navigationContext, sendAnalyticsEvent } from "@/lib/analytics";
+import { readUtm } from "@/lib/utmAttribution";
 import { stripLocalePrefix } from "@/i18n/pathname";
 
 function categoryName(pathname: string): string {
@@ -31,6 +32,7 @@ export default function AnalyticsTracker() {
       path: pathname,
       objectType: "page",
       ...navigationContext(pathname),
+      utm: readUtm(window.location.search),
     });
 
     if (routePathname === "/catalog" || routePathname.startsWith("/catalog/")) {
