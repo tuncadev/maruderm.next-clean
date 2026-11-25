@@ -24,10 +24,15 @@ export async function submitCheckout(input: {
   paymentMethod: string;
   novaPoshta?: { cityRef: string; warehouseRef: string };
   language: "uk" | "ru";
+  analyticsSession?: string;
 }): Promise<CheckoutResult> {
   const data = await storeApiRawRequest<StoreApiCheckoutResponse>("/checkout", {
     method: "POST",
     needsNonce: true,
+    headers: {
+      "X-Maruderm-Retail-Checkout": "1",
+      ...(input.analyticsSession ? { "X-Maruderm-Analytics-Session": input.analyticsSession } : {}),
+    },
     body: JSON.stringify({
       billing_address: {
         first_name: input.billing.firstName,
