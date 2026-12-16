@@ -213,73 +213,9 @@ a {
 }
 
 /* ---------------- Site header ---------------- */
-.opening-announcement {
-  --strip-height: 64px;
-  --logo-inset: max(24px, (100% - var(--shell)) / 2);
-  --logo-width: 236px;
-  position: relative;
-  height: var(--strip-height);
-  width: 100%;
-  color: #fff8f6;
-  background: linear-gradient(180deg, #921635, #be2541 52%, #ee7d73);
-  display: block;
-  overflow: hidden;
-  font-size: 12px;
-  line-height: 1.35;
-  letter-spacing: 0.02em;
-}
-/* Center the sleigh over the wordmark, with the forest extending to both edges. */
-.opening-announcement::before {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  left: calc(var(--logo-inset) + var(--logo-width) / 2);
-  width: 200%;
-  transform: translateX(-50%);
-  background: url("/winter-forest.svg") center bottom / auto 100% no-repeat;
-  pointer-events: none;
-}
-.opening-announcement__viewport {
-  position: relative;
-  display: block;
-  margin-left: calc(var(--logo-inset) + var(--logo-width) + 6px);
-  margin-right: var(--logo-inset);
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, black 12px, black calc(100% - 12px), transparent);
-}
-.opening-announcement__track {
-  width: max-content;
-  min-width: 200%;
-  height: calc(var(--strip-height) * 0.52);
-  display: flex;
-  white-space: nowrap;
-  font-weight: 400;
-  will-change: transform;
-  animation: opening-announcement-marquee 24s linear infinite;
-}
-.opening-announcement__group {
-  flex: 1 0 auto;
-  padding-inline: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  gap: 36px;
-}
-.opening-announcement__message {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-.opening-announcement__message > span {
-  color: #ffe3a2;
-  font-size: 10px;
-}
-.opening-announcement:hover .opening-announcement__track {
-  animation-play-state: paused;
-}
-@keyframes opening-announcement-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+.winter-strip {
+  height: 40px;
+  background: url("../components/holiday/assets/winter-strip.svg") center / cover no-repeat;
 }
 .site-header {
   border-bottom: 1px solid var(--line);
@@ -503,48 +439,6 @@ a {
   }
 }
 
-@media (width <= 767px) {
-  .opening-announcement {
-    --strip-height: 52px;
-    --logo-inset: 10px;
-    --logo-width: min(190px, 62vw);
-    font-size: 11px;
-  }
-  .opening-announcement__track {
-    animation-duration: 22s;
-  }
-  .opening-announcement__group {
-    padding-inline: 12px;
-    gap: 24px;
-  }
-  .opening-announcement__message {
-    gap: 5px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .opening-announcement__track {
-    width: 100%;
-    min-width: 0;
-    animation: none;
-    white-space: normal;
-    text-align: center;
-  }
-  .opening-announcement__group {
-    gap: 16px;
-    flex-basis: 100%;
-    padding-inline: 8px;
-  }
-  .opening-announcement__group[aria-hidden="true"] {
-    display: none;
-  }
-  @media (width < 1160px) {
-    .opening-announcement__message:nth-child(even) { display: none; }
-  }
-  @media (width < 640px) {
-    .opening-announcement__message:not(:first-child),
-    .opening-announcement__message > span { display: none; }
-  }
-}
 
 /* ---------------- Opening sale ---------------- */
 .opening-sale {
