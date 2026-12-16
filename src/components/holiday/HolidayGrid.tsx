@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import styles from "./holiday.module.css";
 
-export default function HolidayGrid({ children }: { children: ReactNode }) {
+export default function HolidayGrid({ children, targetSlug }: { children: ReactNode; targetSlug?: string }) {
   const grid = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -19,13 +19,17 @@ export default function HolidayGrid({ children }: { children: ReactNode }) {
     const observer = new ResizeObserver(syncOffset);
     observer.observe(header);
 
-    // The browser may have followed the fragment before hydration measured the header.
-    const target = document.getElementById(window.location.hash.slice(1));
-    if (target && container.contains(target)) {
-      target.scrollIntoView({ block: "start", behavior: "instant" });
-    }
-    return () => observer.disconnect();
-  }, []);
+    // Run after route scroll handling, also correcting older fragment links after hydration.
+    const slug = targetSlug ?? window.location.hash.slice(1);
+    const target = slug && document.getElementById(slug);
+    const frame = target && container.contains(target)
+      ? requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "instant" }))
+      : undefined;
+    return () => {
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [targetSlug]);
 
   return (
     <div className={`shell ${styles.collectionGrid}`} ref={grid}>

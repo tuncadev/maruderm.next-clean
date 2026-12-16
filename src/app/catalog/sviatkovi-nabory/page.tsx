@@ -45,8 +45,9 @@ export default async function HolidayCatalog({ searchParams }: Props) {
   ];
 
   const placement = holidayOrigin(params);
-  // Some social redirects drop the fragment. Still put the advertised set first.
-  const featured = sets.find((set) => {
+  const selected = sets.find((set) => set.slug === params.set);
+  // Older campaign links may lose their fragment in a social redirect.
+  const featured = selected ?? sets.find((set) => {
     if (typeof placement === "object") return set.slug === placement.slug;
     return placement === "home_hero" && holidayTracking(placement, set.slug).utm_content === params.utm_content;
   });
@@ -78,11 +79,12 @@ export default async function HolidayCatalog({ searchParams }: Props) {
           <path id="set-spark" d="M0-17 Q1-1 12 0 Q1 1 0 17 Q-1 1-12 0 Q-1-1 0-17" />
         </defs>
       </svg>
-      <HolidayGrid>
+      <HolidayGrid targetSlug={selected?.slug}>
         {ordered.map((set) => (
           <article
             key={set.slug}
             id={set.slug}
+            data-selected={set === selected || undefined}
             className={`${styles.campaign} ${styles.setCard}`}
             style={palette(set)}
           >

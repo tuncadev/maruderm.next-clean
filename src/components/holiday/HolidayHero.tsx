@@ -174,6 +174,7 @@ export default function HolidayHero({ locale }: { locale: Locale }) {
             <Link
               className={styles.collectionLink}
               prefetch={false}
+              scroll={false}
               href={holidayLink(locale, HOLIDAY_CATALOG_PATH, "home_hero", set.slug)}
             >
               {collection} <span aria-hidden="true">→</span>
