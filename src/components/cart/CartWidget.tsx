@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/components/cart/CartProvider";
+import CartSetProducts from "@/components/cart/CartSetProducts";
 import { toInternalPath, imageDimensions } from "@/lib/url";
 import { CartIcon } from "@/components/icons";
 import { useStorefrontI18n } from "@/i18n/StorefrontI18nProvider";
@@ -53,7 +54,9 @@ export default function CartWidget() {
         ) : (
           <>
             <div className="header-cart__items">
-              {cart.items.map((item) => (
+              {cart.items.map((item) => "members" in item ? (
+                <CartSetProducts key={item.key} set={item} />
+              ) : (
                 <article className="header-cart__item" key={item.key}>
                   <Link className="header-cart__image" href={localizePathname(toInternalPath(item.permalink), locale)}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -77,6 +80,12 @@ export default function CartWidget() {
               ))}
             </div>
             <footer className="header-cart__footer">
+              {cart.setDiscountHtml && (
+                <div className="header-cart__total header-cart__discount">
+                  <span>{dictionary.ui.setDiscount}</span>
+                  <strong>−{cart.setDiscountHtml}</strong>
+                </div>
+              )}
               <div className="header-cart__total">
                 <span>{labels.total}</span>
                 <strong>{cart.totalHtml}</strong>

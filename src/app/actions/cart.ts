@@ -2,6 +2,7 @@
 
 import {
   addToCart,
+  changeHolidaySet,
   applyCoupon,
   getCart,
   removeCartItem,
@@ -21,6 +22,15 @@ export async function getCartAction(): Promise<Cart> {
 
 export async function addToCartAction(productId: number, quantity = 1): Promise<Cart> {
   return addToCart(productId, quantity);
+}
+
+export async function addHolidaySetAction(slug: string): Promise<Cart | null> {
+  try {
+    return await changeHolidaySet(slug);
+  } catch (error) {
+    if (isRejection(error)) return null;
+    throw error;
+  }
 }
 
 export async function updateCartItemAction(key: string, quantity: number): Promise<Cart> {

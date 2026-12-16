@@ -42,6 +42,7 @@ const dictionary = {
     promoRejected: "Промокод недійсний або не підходить для цього замовлення.",
     promoFailed: "Не вдалося перевірити промокод. Спробуйте ще раз.",
     discount: "Знижка",
+    setDiscount: "Знижка на набори",
     removePromo: "Видалити промокод",
     toPay: "До сплати",
     checkoutMetaTitle: "Оформлення замовлення — Maruderm",

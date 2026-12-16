@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import MobileBottomNav from "@/components/MobileBottomNav";
+import Snowfall from "@/components/Snowfall";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { WishlistProvider } from "@/components/wishlist/WishlistProvider";
 import { ConsentProvider } from "@/components/consent/ConsentProvider";
@@ -71,6 +72,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </CartProvider>
         </ConsentProvider>
         </StorefrontI18nProvider>
+        <Snowfall />
       </body>
     </html>
   );

@@ -209,6 +209,137 @@
 .cart-summary__continue:hover {
   color: var(--ink);
 }
+
+/* Only the basket sidebar gets the gift wrapping. Checkout shares the totals. */
+.cart-summary--gift {
+  --berry: #8c1736;
+  z-index: 11;
+  top: 266px;
+  margin-top: 22px;
+  padding: 56px 24px 24px;
+  border: 1px solid #ccae7e;
+  border-radius: 12px 12px 22px 22px;
+  background: linear-gradient(120deg, #fff8eb, #fffdf9 52%, #fff4e3);
+  box-shadow: inset 0 0 0 5px #fffaf1, inset 0 0 0 6px #dba96159, 0 14px 36px #59162812;
+  font-family: var(--text);
+  color: #35202a;
+}
+.cart-summary--gift::before,
+.cart-summary--gift::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.cart-summary--gift::before {
+  inset: -1px -6px auto;
+  height: 36px;
+  border-radius: 10px 10px 5px 5px;
+  background:
+    linear-gradient(90deg, #bf7d30, #fff0af 42%, #cb883d) center / 23px 100% no-repeat,
+    linear-gradient(90deg, #7d0c2d, #bf2548 24%, #961731 60%, #7c102c);
+  box-shadow: inset 0 1px 1px #ffffff57, inset 0 -3px 0 #57042145, 0 5px 8px #63202324;
+}
+.cart-summary--gift::after {
+  width: 120px;
+  height: 60px;
+  left: 50%;
+  top: -29px;
+  transform: translateX(-50%);
+  background: url("../../components/holiday/assets/gift-bow.svg") center / contain no-repeat;
+  filter: drop-shadow(0 3px 2px #4a0a2533);
+}
+.cart-summary--gift h2 {
+  color: var(--berry);
+  font: 600 23px/1.2 var(--text);
+}
+.cart-summary--gift h2::after {
+  content: "✦";
+  margin-inline-start: 10px;
+  vertical-align: middle;
+  color: #bd8534;
+  font-size: 14px;
+}
+.cart-gift-contents {
+  display: flex;
+  gap: 8px;
+  margin: -6px -3px 14px;
+  padding: 4px 3px 7px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ccae7e transparent;
+}
+.cart-gift-contents li {
+  flex: none;
+}
+.cart-gift-contents a {
+  display: block;
+  position: relative;
+  background: #fff;
+  border: 1px solid #ccae7e80;
+  border-radius: 10px;
+}
+.cart-gift-contents a:hover {
+  border-color: var(--berry);
+}
+.cart-gift-contents img {
+  width: 43px;
+  height: 46px;
+  padding: 3px;
+  object-fit: contain;
+}
+.cart-gift-contents span {
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  padding: 1px 4px;
+  border-radius: 8px;
+  background: var(--berry);
+  color: white;
+  font-size: 10px;
+}
+.cart-summary--gift .cart-summary__row {
+  font-size: 14px;
+  gap: 10px;
+}
+.cart-summary--gift .cart-summary__row strong {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cart-summary--gift .cart-summary__discount {
+  color: #176043;
+}
+.cart-summary--gift .cart-summary__total {
+  border-top: 1px dashed #ccae7e;
+  padding-top: 14px;
+  font-size: 16px;
+}
+.cart-summary--gift .cart-summary__total strong {
+  color: var(--berry);
+  font-size: 20px;
+}
+.cart-summary--gift .promo-form button {
+  color: var(--berry);
+}
+.cart-summary--gift .promo-form > div:focus-within {
+  border-color: var(--berry);
+}
+.cart-summary--gift .cart-summary__cta {
+  background: var(--berry);
+  color: #fff;
+  padding-inline: 10px;
+  box-shadow: 0 6px 14px #85142d24;
+}
+.cart-summary--gift .cart-summary__cta:hover {
+  background: #68102b;
+}
+@media (width <= 900px), (height < 860px) {
+  .cart-summary--gift {
+    position: relative;
+    top: auto;
+    min-width: 0;
+  }
+}
 @media (width <= 900px) {
   .cart-page__layout {
     grid-template-columns: 1fr;

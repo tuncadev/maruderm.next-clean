@@ -20,36 +20,10 @@ export default async function SiteHeader() {
     getCurrentUser(),
   ]);
   const dictionary = await getDictionary(locale);
-  const announcementMessages = locale === "ru"
-    ? [
-        "Maruderm уже в Украине",
-        "Все товары по минимальным ценам",
-        "Экономия до 80 грн",
-        "Скидка применяется автоматически",
-      ]
-    : [
-        "Maruderm уже в Україні",
-        "Усі товари за мінімальними цінами",
-        "Економія до 80 грн",
-        "Знижка застосовується автоматично",
-      ];
 
   return (
     <header className="site-header">
-      <Link className="opening-announcement" href={localizePathname("/catalog", locale)}>
-        <span className="opening-announcement__track">
-          {[false, true].map((duplicate) => (
-            <span className="opening-announcement__group" aria-hidden={duplicate || undefined} key={String(duplicate)}>
-              {announcementMessages.map((message) => (
-                <span className="opening-announcement__message" key={message}>
-                  <span aria-hidden="true">✦</span>
-                  {message}
-                </span>
-              ))}
-            </span>
-          ))}
-        </span>
-      </Link>
+      <div className="winter-strip" aria-hidden="true" />
       <div className="site-header__top">
         <div className="shell site-header__row">
           <Link href={localizePathname("/", locale)} className="brand-logo" aria-label={chrome.siteName}>

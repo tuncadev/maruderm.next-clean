@@ -27,7 +27,7 @@ export default function CategoryGrid({
   }
 
   return (
-    <section className="section category-section">
+    <section className="section category-section" id="home-categories">
       <div className="shell">
         <header className="section-heading">
           <div>

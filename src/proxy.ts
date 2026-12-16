@@ -11,6 +11,7 @@ import {
 import { getPathnameLocale, localizePathname, stripLocalePrefix } from "@/i18n/pathname";
 import { resolveProductEntity, resolveCategoryEntity } from "@/lib/entity-resolution";
 import { matchesEntityPath } from "@/lib/entity-paths";
+import { HOLIDAY_CATALOG_PATH } from "@/lib/holidayLinks";
 import { CONTENT_PAGE_SLUGS, NON_CONTENT_SLUGS } from "@/lib/routes";
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
@@ -63,7 +64,13 @@ async function continueRequest(request: NextRequest, locale: Locale): Promise<Ne
     }
   }
   const match = /^\/(tovar|catalog)\/(.+)$/.exec(path);
-  if (match) {
+  // This collection is a storefront route, independent of the WooCommerce taxonomy.
+  if (path === HOLIDAY_CATALOG_PATH && request.nextUrl.pathname.endsWith("/")) {
+    const url = new URL(request.url);
+    url.pathname = localizePathname(path, locale);
+    return NextResponse.redirect(url, 308);
+  }
+  if (match && path !== HOLIDAY_CATALOG_PATH) {
     let slug: string[];
     try {
       slug = match[2].split("/").map(decodeURIComponent);

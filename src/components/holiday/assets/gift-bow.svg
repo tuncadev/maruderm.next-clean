@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 144 72" fill="none">
+  <defs>
+    <linearGradient id="satin" x1="0" y1=".2" x2="1" y2=".8">
+      <stop stop-color="#b8752d"/>
+      <stop offset=".18" stop-color="#ffe2a0"/>
+      <stop offset=".36" stop-color="#fff2c3"/>
+      <stop offset=".64" stop-color="#ebba60"/>
+      <stop offset=".9" stop-color="#b06b26"/>
+      <stop offset="1" stop-color="#ffdf92"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".3" y1="0" x2=".75" y2="1">
+      <stop stop-color="#7c421c"/>
+      <stop offset=".65" stop-color="#cc8838"/>
+      <stop offset="1" stop-color="#ffe29a"/>
+    </linearGradient>
+    <linearGradient id="knot" x2="0" y2="1">
+      <stop stop-color="#f8c668"/>
+      <stop offset=".32" stop-color="#fff1b6"/>
+      <stop offset=".76" stop-color="#eab050"/>
+      <stop offset="1" stop-color="#ac5e1b"/>
+    </linearGradient>
+    <g id="loop">
+      <path d="M72 34C58 36 48 43 24 48L35 54 31 66C51 60 64 47 72 37Z" fill="url(#satin)"/>
+      <path d="M63 41Q48 55 34 59" stroke="#ffe4a5" stroke-width=".8"/>
+      <path d="M71 36C57 15 31-3 19 6 13 11 6 27 10 35 14 45 48 47 71 36Z" fill="url(#satin)" stroke="#e6ae59" stroke-width=".8"/>
+      <path d="M68 36C44 27 22 21 13 29 2 40 40 48 68 36Z" fill="url(#fold)"/>
+      <path d="M13 29C24 20 51 31 66 36M19 9C32-1 56 21 65 30" stroke="#fff0b0" stroke-linecap="round" stroke-width="1.2"/>
+      <path d="M44 21Q58 28 64 35L55 31Z" fill="#b96b22" opacity=".6"/>
+    </g>
+  </defs>
+  <use xlink:href="#loop"/>
+  <use xlink:href="#loop" transform="translate(144) scale(-1 1)"/>
+  <rect x="62" y="26" width="20" height="19" rx="6" fill="url(#knot)" stroke="#cf913e"/>
+  <path d="M66 30Q72 28 78 30" stroke="#fff6ca" stroke-linecap="round"/>
+</svg>

@@ -4,12 +4,13 @@ import Link from "next/link";
 import RecoveryMessage from "@/components/errors/RecoveryMessage";
 import { useCart } from "@/components/cart/CartProvider";
 import CartTotals from "@/components/cart/CartTotals";
+import CartSetProducts, { CartQuantity } from "@/components/cart/CartSetProducts";
 import { toInternalPath, imageDimensions } from "@/lib/url";
 import { useStorefrontI18n } from "@/i18n/StorefrontI18nProvider";
 import { localizePathname } from "@/i18n/pathname";
 
 export default function CartPageView() {
-  const { cart, pending, error, updateItem, removeItem } = useCart();
+  const { cart, pending, error, removeItem } = useCart();
   const { locale, dictionary } = useStorefrontI18n();
 
   if (cart.items.length === 0 && error) return <RecoveryMessage locale={locale} />;
@@ -29,7 +30,9 @@ export default function CartPageView() {
     <div className="cart-page__layout">
       <div className="cart-page__items">
         {error && <RecoveryMessage locale={locale} />}
-        {cart.items.map((item) => (
+        {cart.items.map((item) => "members" in item ? (
+          <CartSetProducts key={item.key} set={item} editable />
+        ) : (
           <article className="cart-line" key={item.key}>
             <Link className="cart-line__image" href={localizePathname(toInternalPath(item.permalink), locale)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -39,25 +42,7 @@ export default function CartPageView() {
               <Link href={localizePathname(toInternalPath(item.permalink), locale)}>{item.name}</Link>
               <span className="cart-line__price">{item.priceHtml}</span>
             </div>
-            <div className="quantity-control cart-line__quantity">
-              <button
-                type="button"
-                aria-label={dictionary.ui.decreaseQuantity}
-                disabled={pending || item.quantity <= item.minQuantity}
-                onClick={() => updateItem(item.key, item.quantity - 1)}
-              >
-                −
-              </button>
-              <input className="qty" type="text" readOnly value={item.quantity} aria-label={dictionary.ui.quantity} />
-              <button
-                type="button"
-                aria-label={dictionary.ui.increaseQuantity}
-                disabled={pending || item.quantity >= item.maxQuantity}
-                onClick={() => updateItem(item.key, item.quantity + 1)}
-              >
-                +
-              </button>
-            </div>
+            <CartQuantity item={item} />
             <strong className="cart-line__total">{item.lineTotalHtml}</strong>
             <button
               type="button"
@@ -72,8 +57,22 @@ export default function CartPageView() {
         ))}
       </div>
 
-      <aside className="cart-summary">
+      <aside className="cart-summary cart-summary--gift">
         <h2>{dictionary.cart.total}</h2>
+        <ul className="cart-gift-contents" aria-label={dictionary.ui.goods}>
+          {cart.items.flatMap((item) => "members" in item ? item.members : [item]).map((product) => (
+            <li key={product.key}>
+              <Link
+                href={localizePathname(toInternalPath(product.permalink), locale)}
+                title={product.name}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={product.image} alt={product.name} {...imageDimensions(product.image)} />
+                {product.quantity > 1 && <span>×{product.quantity}</span>}
+              </Link>
+            </li>
+          ))}
+        </ul>
         <CartTotals />
         <Link className="button button--dark cart-summary__cta" href={localizePathname("/checkout", locale)}>
           {dictionary.ui.placeOrder}

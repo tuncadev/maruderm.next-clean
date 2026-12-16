@@ -7,6 +7,7 @@ import { useCart } from "@/components/cart/CartProvider";
 import { useConsent } from "@/components/consent/ConsentProvider";
 import { existingAnalyticsSession } from "@/lib/analytics";
 import CartTotals from "@/components/cart/CartTotals";
+import CartSetProducts from "@/components/cart/CartSetProducts";
 import PaymentBrands, { PaymentProviderLogo, type PaymentProvider } from "@/components/PaymentBrands";
 import { updateCheckoutAddressAction, selectShippingRateAction, submitCheckoutAction } from "@/app/actions/checkout";
 import NovaPoshtaPicker from "@/components/checkout/NovaPoshtaPicker";
@@ -361,7 +362,9 @@ export default function CheckoutView({
           <Link href={localizePathname("/cart", locale)}>{labels.editCart}</Link>
         </div>
         <div className="checkout-summary__items">
-          {cart.items.map((item) => (
+          {cart.items.map((item) => "members" in item ? (
+            <CartSetProducts key={item.key} set={item} />
+          ) : (
             <div className="checkout-summary__item" key={item.key}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={item.image} alt={item.name} {...imageDimensions(item.image)} />

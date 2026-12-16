@@ -35,6 +35,10 @@ export default function CampaignPopup() {
     };
 
     const showPopup = () => {
+      if (document.querySelector("dialog[open], [data-holiday-dropin]")) {
+        restartTimer();
+        return;
+      }
       stopListening();
       localStorage.setItem(LAST_SHOWN_STORAGE_KEY, String(Date.now()));
       setOpen(true);

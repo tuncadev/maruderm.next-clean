@@ -5,6 +5,7 @@ import { localizePathname } from "@/i18n/pathname";
 import { isMultilingualEnabled } from "@/i18n/config";
 import { absoluteUrl } from "@/lib/seo";
 import { SELLER_PAGE_PATH } from "@/lib/seller";
+import { HOLIDAY_CATALOG_PATH } from "@/lib/holidayLinks";
 import { SitemapModificationRepository } from "@/lib/sitemap-modifications";
 
 /** Match Next's existing trailingSlash: false policy, preserving the root slash. */
@@ -17,6 +18,7 @@ function sitemapUrl(path: string): string {
 }
 
 const STATIC_PUBLIC_ROUTES = [
+  { path: HOLIDAY_CATALOG_PATH, changeFrequency: "weekly" as const, priority: 0.8 },
   { path: SELLER_PAGE_PATH, changeFrequency: "monthly" as const, priority: 0.5 },
   { path: "/hair-analysis", changeFrequency: "monthly" as const, priority: 0.6 },
   { path: "/polityka-cookie", changeFrequency: "yearly" as const, priority: 0.3 },

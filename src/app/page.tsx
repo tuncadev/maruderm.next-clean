@@ -1,6 +1,7 @@
 import { getHomepage } from "@/lib/homepage";
 import { createMetadata, DEFAULT_DESCRIPTION, JsonLd, shopSchemaForLocale, websiteSchemaForLocale } from "@/lib/seo";
-import HeroCarousel from "@/components/HeroCarousel";
+import HolidayHero from "@/components/holiday/HolidayHero";
+import HolidayDropIn from "@/components/holiday/dropin/HolidayDropIn";
 import CategoryGrid from "@/components/CategoryGrid";
 import ProductGrid from "@/components/ProductGrid";
 import Editorial from "@/components/Editorial";
@@ -38,11 +39,7 @@ export default async function Home() {
     <>
       <main id="main-content">
         <JsonLd data={[shopSchemaForLocale(locale), websiteSchemaForLocale(locale)]} />
-        <HeroCarousel
-          slides={homepage.hero}
-          productsCount={homepage.heroProductsCount}
-          categoriesCount={homepage.heroCategoriesCount}
-        />
+        <HolidayHero locale={locale} />
         <OpeningSaleSection locale={locale} />
         <CategoryGrid
           categories={homepage.categories}
@@ -51,6 +48,7 @@ export default async function Home() {
           locale={locale}
           dictionary={dictionary}
         />
+        <HolidayDropIn placement="home_dropin" locale={locale} />
         <ProductGrid
           products={homepage.newProducts}
           copy={homepage.newProductsSection}
