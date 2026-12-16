@@ -38,7 +38,7 @@ body {
 body {
   font-family: var(--text);
   color: var(--muted);
-  background: #fff;
+  background: #c5c8ce;
   font-weight: 400;
   line-height: 1.7143;
 }
@@ -50,11 +50,6 @@ body {
   height: 100%;
   z-index: 10;
   pointer-events: none;
-}
-
-/* Wait until the animation has sized the canvas before dimming the page. */
-.storefront-snow[width] {
-  background: rgb(12 25 49 / 24%);
 }
 
 @media print, (prefers-reduced-motion: reduce) {
