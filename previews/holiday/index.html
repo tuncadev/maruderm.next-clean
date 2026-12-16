@@ -38,8 +38,8 @@
         <h1 id="title"></h1>
         <p id="description"></p>
       </div>
-      <div class="scene" aria-hidden="true">
-        <svg id="globe" viewBox="0 0 600 560" fill="none">
+      <button class="scene" type="button" aria-label="Струсити снігову кулю">
+        <svg id="globe" viewBox="0 0 600 560" fill="none" aria-hidden="true">
           <defs>
             <clipPath id="dome"><circle cx="300" cy="272" r="260"/></clipPath>
             <radialGradient id="crystal" cx=".48" cy=".56" r=".57">
@@ -83,7 +83,7 @@
             </g>
             <path fill="#fff4df" opacity=".6" d="M28 334Q144 401 255 380T579 326V480H28Z"/>
             <path fill="#fff9ef" d="M28 345Q130 376 260 402T573 360V475H28Z"/>
-            <g id="dust"></g>
+            <g id="backSnow" fill="white"></g>
           </g>
           <circle cx="300" cy="272" r="260" stroke="url(#rim)" stroke-width="2"/>
           <path fill="url(#shine)" opacity=".83" d="M60 252C62 137 169 32 296 26C168 59 101 137 60 252Z"/>
@@ -96,6 +96,7 @@
           <ellipse cx="300" cy="440" rx="214" ry="36" fill="url(#ice)" stroke="url(#brass)" stroke-width="3"/>
           <ellipse cx="300" cy="439" rx="204" ry="31" stroke="#fff6d8" stroke-width="1.5"/>
           <g id="lineup"></g>
+          <g id="frontSnow" fill="white" clip-path="url(#dome)"></g>
           <g id="stars">
             <use href="#glint" transform="translate(113 104) scale(1.45)"/>
             <use href="#glint" transform="translate(158 142) scale(.6)"/>
@@ -113,7 +114,7 @@
             <use href="#glint" transform="translate(56 0) scale(.26)"/>
           </g>
         </svg>
-      </div>
+      </button>
       <div class="offer">
         <div class="price"><strong></strong><s></s><span></span></div>
         <button id="details" aria-haspopup="dialog">

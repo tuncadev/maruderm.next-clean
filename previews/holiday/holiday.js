@@ -49,13 +49,79 @@ function addSnow() {
       --size:${1+Math.random()*3.2}px;--speed:${14+Math.random()*18}s;--start:-${Math.random()*32}s`;
     $("#snow").append(speck);
   }
-  for (let i = 0; i < 165; i++) {
-    svg("circle", {
-      cx: 40 + Math.random()*520, cy: 12 + Math.random()*390, r: .45 + Math.random()**3*2.4,
-      fill: i % 4 ? "#fff" : "#ffe4a1", opacity: .26 + Math.random()*.65
-    }, $("#dust"));
-  }
 }
+
+// Use the globe's own coordinates so the snow stays behind the rim at any size.
+function globeSnow() {
+  const glass = $(".scene");
+  let frame, lastTime, elapsed = 0, stir = 0;
+  const flakes = Array.from({length: 105}, (_, i) => {
+    const near = i < 20;
+    const radius = (near ? 1.8 : .65) + Math.random() * 1.45;
+    const node = svg("circle", {r: radius}, $(near ? "#frontSnow" : "#backSnow"));
+    const floor = near ? 452 : 398;
+    return {
+      node, floor, x: (Math.random() - .5) * 440, y: 20 + Math.random() * (floor - 20),
+      phase: Math.random() * Math.PI * 2, speed: 12 + radius * 6 + Math.random() * 8,
+      alpha: near ? .62 : .88, age: 1
+    };
+  });
+
+  function move(f, dt) {
+    const wave = Math.sin(elapsed * 1.3 + f.phase);
+    // A brief rotating current lifts the flakes, then gravity takes over.
+    const dx = 10 * wave + stir * (260 - f.y);
+    const dy = f.speed + 4 * wave + stir * (f.x - 68);
+    f.x += dx * dt;
+    f.y += dy * dt;
+    f.age += dt;
+    const distance = Math.hypot(f.x, f.y - 272);
+    if (distance > 252) {
+      f.x *= 252 / distance;
+      f.y = 272 + (f.y - 272) * 252 / distance;
+    }
+    if (f.y >= f.floor) {
+      f.x = (Math.random() - .5) * 420;
+      f.y = 272 - Math.sqrt(252 ** 2 - f.x ** 2);
+      f.age = 0;
+    }
+    const fade = Math.min(1, f.age, (f.floor - f.y) / 24, (f.y - 20) / 28);
+    f.node.setAttribute("cx", 300 + f.x);
+    f.node.setAttribute("cy", f.y);
+    f.node.setAttribute("opacity", f.alpha * fade * (.86 + .14 * wave));
+  }
+
+  function tick(now) {
+    if (paused && stir < .01) return;
+    frame = requestAnimationFrame(tick);
+    if (now - lastTime < 32) return;
+    const dt = Math.min((now - lastTime) / 1000, .08);
+    lastTime = now;
+    elapsed += dt;
+    stir *= Math.exp(-dt * 1.35);
+    for (const flake of flakes) move(flake, dt);
+  }
+
+  // Browsing manually pauses autoplay. A tap can still stir this one globe.
+  glass.onclick = () => {
+    stir = 1.65;
+    cancelAnimationFrame(frame);
+    lastTime = performance.now();
+    frame = requestAnimationFrame(tick);
+  };
+  for (const flake of flakes) move(flake, 0);
+  return function syncGlobe(stopped) {
+    cancelAnimationFrame(frame);
+    glass.disabled = motion.matches;
+    label(glass, lang ? "Встряхнуть снежный шар" : "Струсити снігову кулю");
+    if (!stopped && !glass.disabled) {
+      lastTime = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  };
+}
+
+const syncGlobe = globeSnow();
 
 function arrange(set) {
   const stage = $("#lineup");
@@ -84,7 +150,9 @@ function fitTitle() {
 }
 
 function syncMotion() {
-  campaign.classList.toggle("paused", paused || dialog.open || document.hidden);
+  const stopped = paused || dialog.open || document.hidden;
+  campaign.classList.toggle("paused", stopped);
+  syncGlobe(stopped);
   const text = translations[lang][paused ? 7 : 6];
   label($("#motion"), text);
   $("#motion").title = text;
@@ -173,7 +241,7 @@ document.addEventListener("keydown", event => {
 });
 let start;
 campaign.addEventListener("pointerdown", e => {
-  if (e.isPrimary && !e.target.closest("button")) start = [e.clientX, e.clientY];
+  if (e.isPrimary && !e.target.closest("button:not(.scene)")) start = [e.clientX, e.clientY];
 });
 campaign.addEventListener("pointercancel", () => { start = null; });
 campaign.addEventListener("pointerup", e => {
