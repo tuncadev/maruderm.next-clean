@@ -37,17 +37,19 @@ export default async function SiteHeader() {
   return (
     <header className="site-header">
       <Link className="opening-announcement" href={localizePathname("/catalog", locale)}>
-        <span className="opening-announcement__track">
-          {[false, true].map((duplicate) => (
-            <span className="opening-announcement__group" aria-hidden={duplicate || undefined} key={String(duplicate)}>
-              {announcementMessages.map((message) => (
-                <span className="opening-announcement__message" key={message}>
-                  <span aria-hidden="true">✦</span>
-                  {message}
-                </span>
-              ))}
-            </span>
-          ))}
+        <span className="opening-announcement__viewport">
+          <span className="opening-announcement__track">
+            {[false, true].map((duplicate) => (
+              <span className="opening-announcement__group" aria-hidden={duplicate || undefined} key={String(duplicate)}>
+                {announcementMessages.map((message) => (
+                  <span className="opening-announcement__message" key={message}>
+                    <span aria-hidden="true">✦</span>
+                    {message}
+                  </span>
+                ))}
+              </span>
+            ))}
+          </span>
         </span>
       </Link>
       <div className="site-header__top">
