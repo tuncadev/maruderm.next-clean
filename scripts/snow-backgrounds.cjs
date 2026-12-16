@@ -28,6 +28,8 @@ module.exports = ({ brightness }) => {
         const file = decl.source?.input.file ?? "";
         if (!/[/\\]src[/\\](app|components)[/\\]/.test(file)) return;
         if (/payment-brands|bank-payment-qr/.test(file)) return;
+        // The seasonal hero already has a dark, hand-tuned palette.
+        if (file.endsWith("holiday.module.css")) return;
         if (/language-switcher__flag|footer-socials/.test(decl.parent.selector)) return;
         if (/url\(|var\(--menu-art\)|color-mix\(/.test(decl.value)) return;
         decl.value = decl.value.replace(color, darken);

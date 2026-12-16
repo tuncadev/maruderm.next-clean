@@ -1,0 +1,102 @@
+import Image from "next/image";
+import { useRef } from "react";
+import type { Locale } from "@/i18n/config";
+import { products, type HolidaySet } from "./sets";
+import styles from "./holiday.module.css";
+
+function money(amount: number) {
+  return amount.toLocaleString("uk-UA") + " ₴";
+}
+
+function Price({ set }: { set: HolidaySet }) {
+  const discount = Math.floor(((set.regular - set.price) * 100) / set.regular);
+  return (
+    <div className={styles.price}>
+      <strong>{money(set.price)}</strong>
+      <s>{money(set.regular)}</s>
+      <span>−{discount}%</span>
+    </div>
+  );
+}
+
+type Props = {
+  set: HolidaySet;
+  locale: Locale;
+  onOpenChange: (open: boolean) => void;
+};
+
+export default function SetOffer({ set, locale, onOpenChange }: Props) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const ru = locale === "ru";
+
+  return (
+    <div className={styles.offer}>
+      <Price set={set} />
+      <button
+        className={styles.details}
+        type="button"
+        aria-haspopup="dialog"
+        onClick={() => {
+          dialog.current?.showModal();
+          onOpenChange(true);
+        }}
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        >
+          <path d="M2 8h20v4H2zM4 12v9h16v-9M12 8v13m0-13C-2 8 7-5 12 8Zm0 0c14 0 5-13 0 0Z" />
+        </svg>
+        {ru ? "Показать состав набора" : "Показати склад набору"}
+      </button>
+      <dialog
+        ref={dialog}
+        className={styles.modal}
+        aria-labelledby="holiday-set-title"
+        onClose={() => onOpenChange(false)}
+        onClick={(event) => {
+          if (event.target !== event.currentTarget) return;
+          const { left, top, right, bottom } = event.currentTarget.getBoundingClientRect();
+          if (
+            event.clientX < left ||
+            event.clientX > right ||
+            event.clientY < top ||
+            event.clientY > bottom
+          ) {
+            event.currentTarget.close();
+          }
+        }}
+      >
+        <button
+          className={styles.close}
+          type="button"
+          aria-label={ru ? "Закрыть" : "Закрити"}
+          onClick={() => dialog.current?.close()}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 5l14 14M19 5 5 19" />
+          </svg>
+        </button>
+        <h2 id="holiday-set-title">{set.title[locale].replace("|", " ")}</h2>
+        <ol>
+          {set.items.map(([id]) => (
+            <li key={id}>
+              <Image src={products[id].photo} alt="" width={62} height={62} unoptimized />
+              {products[id][locale]}
+            </li>
+          ))}
+        </ol>
+        <Price set={set} />
+        <p className={styles.saving}>
+          {ru ? "Экономия" : "Економія"} {money(set.regular - set.price)}
+        </p>
+      </dialog>
+    </div>
+  );
+}
