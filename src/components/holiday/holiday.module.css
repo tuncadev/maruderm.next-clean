@@ -599,6 +599,7 @@
   padding-block: 32px 80px;
 }
 .setCard {
+  scroll-margin-top: calc(var(--holiday-header-height, 220px) + 12px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -606,6 +607,10 @@
   padding: 12px clamp(16px, 2vw, 32px) 32px;
   border-radius: 24px;
   background: radial-gradient(ellipse 78% 53% at 50% 28%, var(--light) -14%, var(--mid) 48%, transparent), var(--deep);
+}
+.setCard:target {
+  outline: 2px solid #b98842;
+  outline-offset: 4px;
 }
 .displayCase {
   width: min(100%, 380px);

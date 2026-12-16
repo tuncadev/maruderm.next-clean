@@ -8,6 +8,7 @@ import { isCatalogIndexable } from "@/lib/catalogFilters";
 import { breadcrumbSchema, createMetadata, JsonLd } from "@/lib/seo";
 import { HOLIDAY_CATALOG_PATH, holidayOrigin, holidayTracking } from "@/lib/holidayLinks";
 import Lineup, { ProductShadow } from "@/components/holiday/Lineup";
+import HolidayGrid from "@/components/holiday/HolidayGrid";
 import SetOffer from "@/components/holiday/SetOffer";
 import { palette, sets } from "@/components/holiday/sets";
 import styles from "@/components/holiday/holiday.module.css";
@@ -44,10 +45,11 @@ export default async function HolidayCatalog({ searchParams }: Props) {
   ];
 
   const placement = holidayOrigin(params);
-  const featured =
-    placement === "home_hero"
-      ? sets.find((set) => holidayTracking(placement, set.slug).utm_content === params.utm_content)
-      : undefined;
+  // Some social redirects drop the fragment. Still put the advertised set first.
+  const featured = sets.find((set) => {
+    if (typeof placement === "object") return set.slug === placement.slug;
+    return placement === "home_hero" && holidayTracking(placement, set.slug).utm_content === params.utm_content;
+  });
   const ordered = featured ? [featured, ...sets.filter((set) => set !== featured)] : sets;
 
   return (
@@ -76,7 +78,7 @@ export default async function HolidayCatalog({ searchParams }: Props) {
           <path id="set-spark" d="M0-17 Q1-1 12 0 Q1 1 0 17 Q-1 1-12 0 Q-1-1 0-17" />
         </defs>
       </svg>
-      <div className={`shell ${styles.collectionGrid}`}>
+      <HolidayGrid>
         {ordered.map((set) => (
           <article
             key={set.slug}
@@ -109,7 +111,7 @@ export default async function HolidayCatalog({ searchParams }: Props) {
             </div>
           </article>
         ))}
-      </div>
+      </HolidayGrid>
     </main>
   );
 }
