@@ -1,7 +1,12 @@
 import Image from "next/image";
-import { useRef } from "react";
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { useCart } from "@/components/cart/CartProvider";
+import { CartIcon, CheckIcon } from "@/components/icons";
+import { useStorefrontI18n } from "@/i18n/StorefrontI18nProvider";
+import { localizePathname } from "@/i18n/pathname";
 import type { Locale } from "@/i18n/config";
-import { products, type HolidaySet } from "./sets";
+import { products, productNames, type HolidaySet } from "./sets";
 import styles from "./holiday.module.css";
 
 function money(amount: number) {
@@ -28,6 +33,20 @@ type Props = {
 export default function SetOffer({ set, locale, onOpenChange }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const ru = locale === "ru";
+  const { dictionary } = useStorefrontI18n();
+  const { addHolidaySet, ready, pending } = useCart();
+  const [result, setResult] = useState<{
+    slug: string;
+    status: "pending" | "added" | "unavailable" | "failed";
+  } | null>(null);
+  const status = result?.slug === set.slug ? result.status : null;
+
+  async function addSet() {
+    if (pending || !ready || status === "pending") return;
+    setResult({ slug: set.slug, status: "pending" });
+    const outcome = await addHolidaySet(set.slug);
+    setResult({ slug: set.slug, status: outcome });
+  }
 
   return (
     <div className={styles.offer}>
@@ -37,6 +56,7 @@ export default function SetOffer({ set, locale, onOpenChange }: Props) {
         type="button"
         aria-haspopup="dialog"
         onClick={() => {
+          if (!pending) setResult(null);
           dialog.current?.showModal();
           onOpenChange(true);
         }}
@@ -88,7 +108,7 @@ export default function SetOffer({ set, locale, onOpenChange }: Props) {
           {set.items.map(([id]) => (
             <li key={id}>
               <Image src={products[id].photo} alt="" width={62} height={62} unoptimized />
-              {products[id][locale]}
+              {productNames[id][locale]}
             </li>
           ))}
         </ol>
@@ -96,6 +116,47 @@ export default function SetOffer({ set, locale, onOpenChange }: Props) {
         <p className={styles.saving}>
           {ru ? "Экономия" : "Економія"} {money(set.regular - set.price)}
         </p>
+        {status === "added" ? (
+          <Link className={styles.addSet} href={localizePathname("/cart", locale)}>
+            <CheckIcon /> {dictionary.cart.viewCart}
+          </Link>
+        ) : (
+          <button
+            type="button"
+            className={styles.addSet}
+            onClick={addSet}
+            disabled={!ready || pending || status === "pending"}
+            aria-busy={status === "pending"}
+          >
+            <CartIcon />
+            {status === "pending"
+              ? ru
+                ? "Добавляем набор…"
+                : "Додаємо набір…"
+              : dictionary.product.addToCart}
+          </button>
+        )}
+        <div role="status" aria-live="polite">
+          {status === "added" && (
+            <p className={styles.feedback}>
+              {ru ? "Весь набор добавлен в корзину." : "Увесь набір додано до кошика."}
+            </p>
+          )}
+          {status === "unavailable" && (
+            <p className={styles.feedback}>
+              {ru
+                ? "Не удалось добавить полный набор. Проверьте наличие товаров и количество в корзине."
+                : "Не вдалося додати повний набір. Перевірте наявність товарів і кількість у кошику."}
+            </p>
+          )}
+          {status === "failed" && (
+            <p className={styles.feedback}>
+              {ru
+                ? "Не удалось подтвердить добавление. Проверьте корзину перед повторной попыткой."
+                : "Не вдалося підтвердити додавання. Перевірте кошик перед повторною спробою."}
+            </p>
+          )}
+        </div>
       </dialog>
     </div>
   );

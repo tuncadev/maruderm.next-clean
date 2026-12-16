@@ -1,6 +1,7 @@
 import { getSession, basicAuthHeader, clearSession } from "@/lib/session";
 import { getCartToken, getCartNonce, storeCartTokens } from "@/lib/cartSession";
 import { proxyMediaUrls } from "@/lib/url";
+import { sets } from "@/lib/holidaySets";
 
 const WORDPRESS_URL = process.env.WORDPRESS_URL;
 
@@ -9,6 +10,8 @@ if (!WORDPRESS_URL) {
 }
 
 export interface CartItem {
+  holidaySet?: string;
+  setContents?: string[];
   key: string;
   productId: number;
   name: string;
@@ -93,6 +96,7 @@ interface StoreApiPrices {
 }
 
 interface StoreApiItem {
+  extensions?: { "maruderm-holiday"?: { slug?: string } };
   key: string;
   id: number;
   name: string;
@@ -220,6 +224,7 @@ function mapCart(data: StoreApiCart): Cart {
     billingAddress: mapAddress(data.billing_address),
     shippingAddress: mapAddress(data.shipping_address),
     items: data.items.map((item) => ({
+      holidaySet: item.extensions?.["maruderm-holiday"]?.slug || undefined,
       key: item.key,
       productId: item.id,
       name: item.name,
@@ -347,7 +352,36 @@ export async function addToCart(productId: number, quantity = 1): Promise<Cart> 
   });
 }
 
+// WooCommerce owns the lineup and prices. Send the displayed offer as a
+// precondition so stale storefront code cannot add a different set or price.
+export async function changeHolidaySet(slug: string, quantity?: number): Promise<Cart> {
+  const set = sets.find((entry) => entry.slug === slug);
+  if (!set || (quantity !== undefined && (!Number.isSafeInteger(quantity) || quantity < 0))) {
+    throw new StoreApiError("Invalid set", "maruderm_set_unavailable", 400);
+  }
+  const productIds = set.items.map(([id]) => id);
+  const cart = await storeApiRequest("/cart/extensions", {
+    method: "POST",
+    needsNonce: true,
+    body: JSON.stringify({
+      namespace: "maruderm-holiday",
+      data: { slug, quantity, expectedPrice: set.price, productIds },
+    }),
+  });
+  const lines = cart.items.filter((line) => line.holidaySet === slug);
+  const expected = quantity ?? lines[0]?.quantity;
+  if (expected === 0 ? lines.length !== 0 : (
+    !expected || lines.length !== productIds.length ||
+    !productIds.every((id) => lines.some((line) => line.productId === id && line.quantity === expected && line.currency === "UAH")) ||
+    lines.reduce((sum, line) => sum + Math.round(line.unitPrice * 100), 0) !== set.price * 100
+  )) {
+    throw new StoreApiError("Unexpected set response", "maruderm_set_mismatch", 502);
+  }
+  return cart;
+}
+
 export async function updateCartItem(key: string, quantity: number): Promise<Cart> {
+  if (key.startsWith("holiday:")) return changeHolidaySet(key.slice(8), quantity);
   return storeApiRequest("/cart/update-item", {
     method: "POST",
     needsNonce: true,
@@ -356,6 +390,7 @@ export async function updateCartItem(key: string, quantity: number): Promise<Car
 }
 
 export async function removeCartItem(key: string): Promise<Cart> {
+  if (key.startsWith("holiday:")) return changeHolidaySet(key.slice(8), 0);
   return storeApiRequest("/cart/remove-item", {
     method: "POST",
     needsNonce: true,

@@ -1,6 +1,5 @@
 "use client";
 
-import localFont from "next/font/local";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/i18n/config";
 import Globe from "./Globe";
@@ -8,8 +7,6 @@ import Lineup from "./Lineup";
 import SetOffer from "./SetOffer";
 import { sets, type HolidaySet } from "./sets";
 import styles from "./holiday.module.css";
-
-const display = localFont({ src: "./assets/display.ttf", variable: "--holiday-display", display: "swap" });
 
 function palette({ colors }: HolidaySet) {
   return { "--deep": colors[0], "--mid": colors[1], "--light": colors[2] } as CSSProperties;
@@ -119,7 +116,7 @@ export default function HolidayHero({ locale }: { locale: Locale }) {
       ref={root}
       aria-label={collection}
       aria-roledescription="Карусель"
-      className={[styles.campaign, display.variable, playing ? "" : styles.paused].join(" ")}
+      className={[styles.campaign, playing ? "" : styles.paused].join(" ")}
       style={palette(set)}
       onKeyDown={(event) => {
         if (detailsOpen || event.altKey || event.ctrlKey || event.metaKey) return;

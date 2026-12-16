@@ -133,8 +133,8 @@
 }
 .title,
 .modal h2 {
-  font-family: var(--holiday-display), Georgia, serif;
-  font-weight: 400;
+  font-family: var(--text);
+  font-weight: 700;
   letter-spacing: -0.045em;
 }
 .title {
@@ -422,6 +422,41 @@
 .saving {
   margin-top: 10px;
   color: var(--mid);
+}
+.addSet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 10px 18px;
+  border-radius: 28px;
+  background: var(--deep);
+  color: var(--pearl);
+  font: 500 16px/1.35 var(--text);
+}
+.addSet:hover {
+  background: var(--mid);
+}
+.addSet:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+.addSet svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.addSet:focus-visible {
+  outline-color: var(--deep);
+}
+.feedback {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--deep);
 }
 @media (max-width: 1000px) {
   .hero,

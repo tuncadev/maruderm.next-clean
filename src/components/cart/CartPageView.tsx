@@ -37,6 +37,7 @@ export default function CartPageView() {
             </Link>
             <div className="cart-line__copy">
               <Link href={localizePathname(toInternalPath(item.permalink), locale)}>{item.name}</Link>
+              {item.setContents?.map((name) => <small key={name}>{name}</small>)}
               <span className="cart-line__price">{item.priceHtml}</span>
             </div>
             <div className="quantity-control cart-line__quantity">

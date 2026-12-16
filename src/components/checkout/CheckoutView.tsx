@@ -367,6 +367,7 @@ export default function CheckoutView({
               <img src={item.image} alt={item.name} {...imageDimensions(item.image)} />
               <div>
                 <span>{item.name}</span>
+                {item.setContents?.map((name) => <small key={name}>{name}</small>)}
                 <small>{item.quantity} {labels.unitsShort}</small>
               </div>
               <strong>{item.lineTotalHtml}</strong>
