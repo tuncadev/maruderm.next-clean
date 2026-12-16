@@ -1,10 +1,14 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { useCart } from "@/components/cart/CartProvider";
 import { CartIcon, CheckIcon } from "@/components/icons";
 import { useStorefrontI18n } from "@/i18n/StorefrontI18nProvider";
-import { localizePathname } from "@/i18n/pathname";
+import { useConsent } from "@/components/consent/ConsentProvider";
+import { sendAnalyticsEvent } from "@/lib/analytics";
+import { holidayLink, holidayTracking, type HolidayPlacement } from "@/lib/holidayLinks";
 import type { Locale } from "@/i18n/config";
 import { products, productNames, type HolidaySet } from "./sets";
 import styles from "./holiday.module.css";
@@ -27,11 +31,14 @@ function Price({ set }: { set: HolidaySet }) {
 type Props = {
   set: HolidaySet;
   locale: Locale;
-  onOpenChange: (open: boolean) => void;
+  placement: HolidayPlacement;
+  onOpenChange?: (open: boolean) => void;
 };
 
-export default function SetOffer({ set, locale, onOpenChange }: Props) {
+export default function SetOffer({ set, locale, placement, onOpenChange }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const titleId = `holiday-set-title-${set.slug}`;
+  const { choices } = useConsent();
   const ru = locale === "ru";
   const { dictionary } = useStorefrontI18n();
   const { addHolidaySet, ready, pending } = useCart();
@@ -46,6 +53,15 @@ export default function SetOffer({ set, locale, onOpenChange }: Props) {
     setResult({ slug: set.slug, status: "pending" });
     const outcome = await addHolidaySet(set.slug);
     setResult({ slug: set.slug, status: outcome });
+    if (outcome === "added" && choices.analytics) {
+      void sendAnalyticsEvent({
+        eventType: "add_to_cart",
+        path: window.location.pathname,
+        objectType: "product",
+        objectName: set.title[locale].replace("|", " "),
+        utm: holidayTracking(placement, set.slug),
+      });
+    }
   }
 
   return (
@@ -58,7 +74,7 @@ export default function SetOffer({ set, locale, onOpenChange }: Props) {
         onClick={() => {
           if (!pending) setResult(null);
           dialog.current?.showModal();
-          onOpenChange(true);
+          onOpenChange?.(true);
         }}
       >
         <svg
@@ -78,8 +94,8 @@ export default function SetOffer({ set, locale, onOpenChange }: Props) {
       <dialog
         ref={dialog}
         className={styles.modal}
-        aria-labelledby="holiday-set-title"
-        onClose={() => onOpenChange(false)}
+        aria-labelledby={titleId}
+        onClose={() => onOpenChange?.(false)}
         onClick={(event) => {
           if (event.target !== event.currentTarget) return;
           const { left, top, right, bottom } = event.currentTarget.getBoundingClientRect();
@@ -103,7 +119,7 @@ export default function SetOffer({ set, locale, onOpenChange }: Props) {
             <path d="M5 5l14 14M19 5 5 19" />
           </svg>
         </button>
-        <h2 id="holiday-set-title">{set.title[locale].replace("|", " ")}</h2>
+        <h2 id={titleId}>{set.title[locale].replace("|", " ")}</h2>
         <ol>
           {set.items.map(([id]) => (
             <li key={id}>
@@ -117,7 +133,7 @@ export default function SetOffer({ set, locale, onOpenChange }: Props) {
           {ru ? "Экономия" : "Економія"} {money(set.regular - set.price)}
         </p>
         {status === "added" ? (
-          <Link className={styles.addSet} href={localizePathname("/cart", locale)}>
+          <Link className={styles.addSet} href={holidayLink(locale, "/cart", placement, set.slug)}>
             <CheckIcon /> {dictionary.cart.viewCart}
           </Link>
         ) : (

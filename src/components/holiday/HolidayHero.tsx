@@ -1,16 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
+import Link from "next/link";
+import { holidayLink, HOLIDAY_CATALOG_PATH } from "@/lib/holidayLinks";
 import Globe from "./Globe";
 import Lineup from "./Lineup";
 import SetOffer from "./SetOffer";
-import { sets, type HolidaySet } from "./sets";
+import { palette, sets } from "./sets";
 import styles from "./holiday.module.css";
-
-function palette({ colors }: HolidaySet) {
-  return { "--deep": colors[0], "--mid": colors[1], "--light": colors[2] } as CSSProperties;
-}
 
 function Sky() {
   const snow = useRef<HTMLDivElement>(null);
@@ -173,7 +171,13 @@ export default function HolidayHero({ locale }: { locale: Locale }) {
                 />
               ))}
             </svg>
-            <span>{collection}</span>
+            <Link
+              className={styles.collectionLink}
+              prefetch={false}
+              href={holidayLink(locale, HOLIDAY_CATALOG_PATH, "home_hero", set.slug)}
+            >
+              {collection} <span aria-hidden="true">→</span>
+            </Link>
             <span className={styles.separator} />
             <span>
               {set.items.length} {ru ? "средства" : "засоби"}
@@ -189,7 +193,7 @@ export default function HolidayHero({ locale }: { locale: Locale }) {
         >
           <Lineup key={set.slug} set={set} />
         </Globe>
-        <SetOffer set={set} locale={locale} onOpenChange={setDetailsOpen} />
+        <SetOffer set={set} locale={locale} placement="home_hero" onOpenChange={setDetailsOpen} />
       </div>
       <div className={styles.controls}>
         <button

@@ -35,7 +35,7 @@ export default function CampaignPopup() {
     };
 
     const showPopup = () => {
-      if (document.querySelector("dialog[open]")) {
+      if (document.querySelector("dialog[open], [data-holiday-dropin]")) {
         restartTimer();
         return;
       }

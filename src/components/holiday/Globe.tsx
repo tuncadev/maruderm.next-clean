@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { createSnow } from "./snow";
+import { ProductShadow } from "./Lineup";
 import styles from "./holiday.module.css";
 
 type Props = {
@@ -77,10 +78,7 @@ export default function Globe({ label, playing, reduced, children }: Props) {
             <stop offset=".42" stopColor="#fffdf0" />
             <stop offset="1" stopColor="#dbc8bb" />
           </linearGradient>
-          <radialGradient id="holiday-shadow">
-            <stop stopColor="#160613" stopOpacity=".83" />
-            <stop offset="1" stopColor="#170313" stopOpacity="0" />
-          </radialGradient>
+          <ProductShadow />
           <linearGradient id="holiday-shine" x1="0" y1="1" x2="1" y2=".2">
             <stop stopColor="white" stopOpacity="0" />
             <stop offset=".48" stopColor="white" stopOpacity=".72" />

@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+import type { HolidaySet } from "@/lib/holidaySets";
 import photo5803 from "./assets/5803.webp";
 import photo5810 from "./assets/5810.webp";
 import photo5823 from "./assets/5823.webp";
@@ -52,3 +54,7 @@ export const products = {
 } as const;
 
 export { sets, type HolidaySet, productNames } from "@/lib/holidaySets";
+
+export function palette({ colors }: HolidaySet) {
+  return { "--deep": colors[0], "--mid": colors[1], "--light": colors[2] } as CSSProperties;
+}

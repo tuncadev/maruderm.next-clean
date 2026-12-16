@@ -4,6 +4,7 @@ import "@/app/product-templates.css";
 import "@/app/catalog/catalog.css";
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import HolidayDropIn from "@/components/holiday/dropin/HolidayDropIn";
 import { useRouter } from "next/navigation";
 import type { Catalog } from "@/lib/catalog";
 import { toInternalPath } from "@/lib/url";
@@ -197,6 +198,7 @@ export default function CatalogView({ catalog, initialCategory, searchParams }: 
 
   return (
     <main className="maruderm-catalog">
+      <HolidayDropIn placement="catalog_dropin" locale={locale} />
       <section className="catalog-hero">
         <div className="shell">
           <nav className="breadcrumbs" aria-label={labels.breadcrumbs}>

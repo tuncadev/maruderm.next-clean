@@ -131,6 +131,15 @@
 .edition svg {
   margin-right: -4px;
 }
+.collectionLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #ffe3a37a;
+  text-underline-offset: 0.25em;
+}
+.collectionLink:hover {
+  text-decoration-color: currentColor;
+}
 .title,
 .modal h2 {
   font-family: var(--text);
@@ -581,6 +590,104 @@
   .campaign li {
     gap: 12px;
     font-size: 15px;
+  }
+}
+.collectionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 32px);
+  padding-block: 32px 80px;
+}
+.setCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px clamp(16px, 2vw, 32px) 32px;
+  border-radius: 24px;
+  background: radial-gradient(ellipse 78% 53% at 50% 28%, var(--light) -14%, var(--mid) 48%, transparent), var(--deep);
+}
+.displayCase {
+  width: min(100%, 380px);
+  margin-bottom: 16px;
+}
+.cardCopy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  max-width: 460px;
+  text-wrap: balance;
+}
+.cardCopy > h2 {
+  margin: 0;
+  font: 700 clamp(26px, 2.2vw, 38px)/1.08 var(--text);
+  letter-spacing: -0.04em;
+  color: inherit;
+}
+.cardCopy > p {
+  margin: 12px 0 22px;
+  color: #fff9f1e6;
+}
+.cardCopy .offer {
+  padding: 0;
+  width: 100%;
+  margin-top: auto;
+}
+.cardCopy .offer > .price {
+  justify-content: center;
+  gap: 12px;
+}
+.cardCopy .offer > .price strong {
+  font-size: clamp(28px, 2.4vw, 40px);
+}
+.cardCopy .offer > .price s {
+  font-size: 18px;
+}
+.cardCopy .offer > .price span {
+  font-size: 14px;
+  padding: 6px 9px;
+}
+.cardCopy .details {
+  margin-top: 18px;
+  min-height: 50px;
+  padding: 0 20px;
+  font-size: 16px;
+  gap: 8px;
+}
+@media (max-width: 1100px) {
+  .collectionGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 721px) {
+  .setCard:first-child {
+    grid-column: 1/-1;
+    flex-direction: row-reverse;
+    justify-content: space-evenly;
+    text-align: left;
+    padding: 16px 5%;
+    gap: 4%;
+    background: radial-gradient(ellipse 46% 91% at 72% 48%, var(--light) -14%, var(--mid) 48%, transparent), var(--deep);
+  }
+  .setCard:first-child .displayCase {
+    width: min(46%, 480px);
+    margin: 0;
+  }
+  .setCard:first-child .cardCopy {
+    padding-block: 18px;
+  }
+  .setCard:first-child .cardCopy > h2 {
+    font-size: clamp(36px, 4.2vw, 64px);
+  }
+  .setCard:first-child .offer > .price {
+    justify-content: start;
+  }
+}
+@media (max-width: 720px) {
+  .collectionGrid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
