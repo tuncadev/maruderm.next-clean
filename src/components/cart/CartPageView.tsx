@@ -57,8 +57,22 @@ export default function CartPageView() {
         ))}
       </div>
 
-      <aside className="cart-summary">
+      <aside className="cart-summary cart-summary--gift">
         <h2>{dictionary.cart.total}</h2>
+        <ul className="cart-gift-contents" aria-label={dictionary.ui.goods}>
+          {cart.items.flatMap((item) => "members" in item ? item.members : [item]).map((product) => (
+            <li key={product.key}>
+              <Link
+                href={localizePathname(toInternalPath(product.permalink), locale)}
+                title={product.name}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={product.image} alt={product.name} {...imageDimensions(product.image)} />
+                {product.quantity > 1 && <span>×{product.quantity}</span>}
+              </Link>
+            </li>
+          ))}
+        </ul>
         <CartTotals />
         <Link className="button button--dark cart-summary__cta" href={localizePathname("/checkout", locale)}>
           {dictionary.ui.placeOrder}
