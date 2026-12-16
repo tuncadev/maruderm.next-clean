@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import type { Address, Cart } from "@/lib/cart";
-import { groupHolidaySets } from "@/lib/holidayCart";
+import { groupHolidaySets, type DisplayCart } from "@/lib/holidayCart";
 import {
   addHolidaySetAction,
   addToCartAction,
@@ -25,7 +25,7 @@ import { storefrontErrorCopy } from "@/lib/storefrontError";
 import { trackMetaAddToCart } from "@/lib/metaPixel";
 
 interface CartContextValue {
-  cart: Cart;
+  cart: DisplayCart;
   ready: boolean;
   pending: boolean;
   error: string | null;

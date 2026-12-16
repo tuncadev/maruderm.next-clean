@@ -11,7 +11,7 @@ export default function CartTotals() {
   const labels = dictionary.ui;
   const [code, setCode] = useState("");
   const [message, setMessage] = useState<{ text: string; success: boolean } | null>(null);
-  const hasCoupons = cart.coupons.length > 0;
+  const hasDiscount = cart.coupons.length > 0 || Boolean(cart.setDiscountHtml);
 
   async function handleApply() {
     if (!code.trim()) return;
@@ -33,8 +33,14 @@ export default function CartTotals() {
     <>
       <div className="cart-summary__row">
         <span>{labels.goods} ({cart.itemsCount})</span>
-        <strong>{hasCoupons ? cart.subtotalHtml : cart.totalHtml}</strong>
+        <strong>{hasDiscount ? cart.subtotalHtml : cart.totalHtml}</strong>
       </div>
+      {cart.setDiscountHtml && (
+        <div className="cart-summary__row cart-summary__discount">
+          <span>{labels.setDiscount}</span>
+          <strong>−{cart.setDiscountHtml}</strong>
+        </div>
+      )}
       {cart.coupons.map((coupon) => (
         <div className="cart-summary__row cart-summary__discount" key={coupon.code}>
           <span>
@@ -51,7 +57,7 @@ export default function CartTotals() {
           <strong>−{coupon.discountHtml}</strong>
         </div>
       ))}
-      {hasCoupons && (
+      {hasDiscount && (
         <div className="cart-summary__row cart-summary__total">
           <span>{labels.toPay}</span>
           <strong>{cart.totalHtml}</strong>

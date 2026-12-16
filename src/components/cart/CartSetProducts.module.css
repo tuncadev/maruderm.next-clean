@@ -1,0 +1,98 @@
+.group,
+.compact {
+  --image-size: 68px;
+  --spacing: 16px;
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+  font: 400 14px/1.4 var(--text);
+}
+.compact {
+  --image-size: 44px;
+  --spacing: 10px;
+  padding-block: 8px;
+  font-size: 12px;
+}
+.heading,
+.products li,
+.products a {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+}
+.heading {
+  padding-block: 0 8px;
+  font-size: 1.1em;
+}
+.heading > strong {
+  flex: 1;
+}
+.heading > div {
+  flex: none;
+}
+.remove {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 22px;
+  cursor: pointer;
+}
+.remove:hover {
+  background: var(--soft-surface-hover);
+  color: var(--ink);
+}
+.products {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.products li {
+  padding: 8px 0;
+}
+.products a {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.products a:hover {
+  color: var(--purple);
+}
+.products img {
+  flex: none;
+  width: var(--image-size);
+  height: var(--image-size);
+  object-fit: contain;
+  border-radius: 12px;
+  padding: 4px;
+  background: linear-gradient(145deg, #f1faf3, #f2ecff);
+}
+.products strong {
+  white-space: nowrap;
+}
+.products small {
+  display: block;
+  color: var(--muted);
+  margin-top: 3px;
+}
+@media (width <= 600px) {
+  .group {
+    --image-size: 52px;
+    --spacing: 10px;
+    font-size: 13px;
+  }
+  .group .heading {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .group .heading > div {
+    grid-area: 2 / 1;
+  }
+  .group .remove {
+    grid-area: 1 / 2;
+  }
+}

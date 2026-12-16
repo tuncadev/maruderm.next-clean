@@ -2661,6 +2661,11 @@ a {
   letter-spacing: -0.03em;
   font-size: 23px;
 }
+.header-cart__discount strong {
+  color: #226f3a;
+  font: 600 15px var(--text);
+  white-space: nowrap;
+}
 .header-cart__actions {
   gap: 10px;
   display: grid;

@@ -11,7 +11,6 @@ if (!WORDPRESS_URL) {
 
 export interface CartItem {
   holidaySet?: string;
-  setContents?: string[];
   key: string;
   productId: number;
   name: string;
@@ -21,7 +20,7 @@ export interface CartItem {
   image: string;
   permalink: string;
   priceHtml: string;
-  /** Current unit price (sale price when active) in major currency units. */
+  /** Effective unit price for analytics and offer validation, including set savings. */
   unitPrice: number;
   currency: string;
   lineTotalHtml: string;
@@ -59,8 +58,9 @@ export interface Cart {
   paymentMethods: string[];
   items: CartItem[];
   itemsCount: number;
-  /** Goods before coupon discounts. */
+  /** Goods before set and coupon discounts. */
   subtotalHtml: string;
+  setDiscountHtml?: string;
   coupons: AppliedCoupon[];
   totalHtml: string;
   /** Order total in major currency units, e.g. "630.00". */
@@ -105,7 +105,12 @@ interface StoreApiItem {
   permalink: string;
   images: { thumbnail: string }[];
   prices: StoreApiPrices;
-  totals: { line_subtotal: string; line_subtotal_tax: string } & StoreApiPrices;
+  totals: {
+    line_subtotal: string;
+    line_subtotal_tax: string;
+    line_total: string;
+    line_total_tax: string;
+  } & StoreApiPrices;
 }
 
 interface StoreApiCoupon {
@@ -198,11 +203,47 @@ function formatPrices(amount: number, prices: StoreApiPrices): string {
   );
 }
 
+function lineSubtotal(item: StoreApiItem) {
+  return Number(item.totals.line_subtotal) + Number(item.totals.line_subtotal_tax);
+}
+
+function lineTotal(item: StoreApiItem) {
+  return Number(item.totals.line_total) + Number(item.totals.line_total_tax);
+}
+
+function mapCartItem(item: StoreApiItem): CartItem {
+  const holidaySet = item.extensions?.["maruderm-holiday"]?.slug || undefined;
+  const displayPrice = holidaySet ? lineSubtotal(item) / item.quantity : Number(item.prices.price);
+  const effectivePrice = holidaySet ? lineTotal(item) / item.quantity : displayPrice;
+  return {
+    holidaySet,
+    key: item.key,
+    productId: item.id,
+    name: item.name,
+    quantity: item.quantity,
+    minQuantity: item.quantity_limits.minimum,
+    maxQuantity: item.quantity_limits.maximum,
+    image: proxyMediaUrls(item.images[0]?.thumbnail ?? ""),
+    permalink: item.permalink,
+    priceHtml: formatPrices(displayPrice, item.prices),
+    unitPrice: effectivePrice / 10 ** item.prices.currency_minor_unit,
+    currency: item.prices.currency_code,
+    lineTotalHtml: formatPrices(lineSubtotal(item), item.totals),
+  };
+}
+
 function mapCart(data: StoreApiCart): Cart {
+  // Use the actual gross line amounts, including quantities, in minor currency units.
+  // The payable total already includes these savings and any regular coupons.
+  const setDiscount = data.items.reduce(
+    (sum, item) => item.extensions?.["maruderm-holiday"]?.slug ? sum + lineSubtotal(item) - lineTotal(item) : sum,
+    0,
+  );
   return {
     paymentMethods: data.payment_methods ?? [],
     itemsCount: data.items_count,
     subtotalHtml: formatPrices(Number(data.totals.total_items) + Number(data.totals.total_items_tax), data.totals),
+    setDiscountHtml: setDiscount > 0 ? formatPrices(setDiscount, data.totals) : undefined,
     coupons: (data.coupons ?? []).map((coupon) => ({
       code: coupon.code,
       discountHtml: formatPrices(
@@ -223,33 +264,7 @@ function mapCart(data: StoreApiCart): Cart {
     shippingRates: (data.shipping_rates[0]?.shipping_rates ?? []).map(mapShippingRate),
     billingAddress: mapAddress(data.billing_address),
     shippingAddress: mapAddress(data.shipping_address),
-    items: data.items.map((item) => ({
-      holidaySet: item.extensions?.["maruderm-holiday"]?.slug || undefined,
-      key: item.key,
-      productId: item.id,
-      name: item.name,
-      quantity: item.quantity,
-      minQuantity: item.quantity_limits.minimum,
-      maxQuantity: item.quantity_limits.maximum,
-      image: proxyMediaUrls(item.images[0]?.thumbnail ?? ""),
-      permalink: item.permalink,
-      priceHtml: formatMoney(
-        item.prices.price,
-        item.prices.currency_minor_unit,
-        item.prices.currency_symbol,
-        item.prices.currency_prefix,
-        item.prices.currency_suffix,
-        item.prices.currency_decimal_separator,
-      ),
-      unitPrice: Number(item.prices.price) / 10 ** item.prices.currency_minor_unit,
-      currency: item.prices.currency_code,
-      // Before coupons, so lines add up to the goods subtotal; the summary
-      // shows each coupon's discount separately.
-      lineTotalHtml: formatPrices(
-        Number(item.totals.line_subtotal) + Number(item.totals.line_subtotal_tax),
-        item.totals,
-      ),
-    })),
+    items: data.items.map(mapCartItem),
   };
 }
 
