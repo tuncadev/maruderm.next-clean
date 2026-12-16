@@ -3,18 +3,34 @@ import { localizePathname } from "@/i18n/pathname";
 
 export const HOLIDAY_CATALOG_PATH = "/catalog/sviatkovi-nabory";
 const campaign = "holiday_sets";
-export type HolidayPlacement = "home_hero" | "home_dropin" | "catalog_dropin" | "sets_catalog";
+type InstagramPlacement = { format: "post" | "reel"; slug: string };
+export type HolidayPlacement = "home_hero" | "home_dropin" | "catalog_dropin" | "sets_catalog" | InstagramPlacement;
 
 export function holidayOrigin(params: Record<string, string | string[] | undefined>): HolidayPlacement {
   if (params.utm_campaign === campaign && typeof params.utm_content === "string") {
-    const source = params.utm_content.split(".")[0];
+    const [source, slug, extra] = params.utm_content.split(".");
+    if (
+      params.utm_source === "instagram" && params.utm_medium === "social" &&
+      (source === "post" || source === "reel") && slug && extra === undefined &&
+      /^[a-z0-9-]{1,64}$/.test(slug)
+    ) {
+      return { format: source, slug };
+    }
     if (source === "home_hero" || source === "home_dropin" || source === "catalog_dropin") return source;
   }
   return "sets_catalog";
 }
 
-// Leave utm_source for external acquisition. Internal placements go in utm_content.
-export function holidayTracking(placement: HolidayPlacement, slug?: string) {
+// Retain the original Instagram creative even when the shopper chooses another set.
+export function holidayTracking(placement: HolidayPlacement, slug?: string): Record<string, string> {
+  if (typeof placement === "object") {
+    return {
+      utm_source: "instagram",
+      utm_medium: "social",
+      utm_campaign: campaign,
+      utm_content: `${placement.format}.${placement.slug}`,
+    };
+  }
   return {
     utm_medium: "internal",
     utm_campaign: campaign,
