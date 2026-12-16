@@ -52,6 +52,11 @@ body {
   pointer-events: none;
 }
 
+/* Wait until the animation has sized the canvas before dimming the page. */
+.storefront-snow[width] {
+  background: rgb(12 25 49 / 24%);
+}
+
 @media print, (prefers-reduced-motion: reduce) {
   .storefront-snow { display: none; }
 }
