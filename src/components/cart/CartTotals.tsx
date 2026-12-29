@@ -7,7 +7,7 @@ import { useStorefrontI18n } from "@/i18n/StorefrontI18nProvider";
 /** Goods subtotal, coupon discounts, amount to pay and the promo-code form. */
 export default function CartTotals() {
   const { cart, pending, applyCoupon, removeCoupon } = useCart();
-  const { dictionary } = useStorefrontI18n();
+  const { dictionary, locale } = useStorefrontI18n();
   const labels = dictionary.ui;
   const [code, setCode] = useState("");
   const [message, setMessage] = useState<{ text: string; success: boolean } | null>(null);
@@ -41,22 +41,29 @@ export default function CartTotals() {
           <strong>−{cart.setDiscountHtml}</strong>
         </div>
       )}
-      {cart.coupons.map((coupon) => (
-        <div className="cart-summary__row cart-summary__discount" key={coupon.code}>
-          <span>
-            {labels.discount} · {coupon.code.toUpperCase()}
-            <button
-              type="button"
-              aria-label={`${labels.removePromo} ${coupon.code.toUpperCase()}`}
-              disabled={pending}
-              onClick={() => handleRemove(coupon.code)}
-            >
-              ×
-            </button>
-          </span>
-          <strong>−{coupon.discountHtml}</strong>
-        </div>
-      ))}
+      {cart.coupons.map((coupon) => {
+        const isAzelaicDuo = coupon.code === "maruderm-azelaic-duo-auto";
+        return (
+          <div className="cart-summary__row cart-summary__discount" key={coupon.code}>
+            <span>
+              {isAzelaicDuo
+                ? (locale === "ru" ? "Скидка на азелаиновый дуэт" : "Знижка на азелаїновий дует")
+                : `${labels.discount} · ${coupon.code.toUpperCase()}`}
+              {!isAzelaicDuo && (
+                <button
+                  type="button"
+                  aria-label={`${labels.removePromo} ${coupon.code.toUpperCase()}`}
+                  disabled={pending}
+                  onClick={() => handleRemove(coupon.code)}
+                >
+                  ×
+                </button>
+              )}
+            </span>
+            <strong>−{coupon.discountHtml}</strong>
+          </div>
+        );
+      })}
       {hasDiscount && (
         <div className="cart-summary__row cart-summary__total">
           <span>{labels.toPay}</span>
