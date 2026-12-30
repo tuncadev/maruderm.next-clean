@@ -4,8 +4,8 @@ import { localizePathname } from "@/i18n/pathname";
 export const HOLIDAY_CATALOG_PATH = "/catalog/sviatkovi-nabory";
 const campaign = "holiday_sets";
 type SocialPlacement =
-  | { source: "instagram" | "facebook"; format: "post" | "reel"; slug: string }
-  | { source: "facebook"; format: "ad"; slug: string };
+  | { source: "instagram" | "facebook"; format: "post" | "reel" | "story"; slug: string }
+  | { source: "instagram" | "facebook"; format: "ad"; slug: string };
 export type HolidayPlacement = "home_hero" | "home_dropin" | "catalog_dropin" | "sets_catalog" | SocialPlacement;
 
 export function holidayOrigin(params: Record<string, string | string[] | undefined>): HolidayPlacement {
@@ -15,10 +15,10 @@ export function holidayOrigin(params: Record<string, string | string[] | undefin
     const source = params.utm_source;
     if (slug && extra === undefined && /^[a-z0-9-]{1,64}$/.test(slug)) {
       if ((source === "instagram" || source === "facebook") && params.utm_medium === "social" &&
-          (format === "post" || format === "reel")) {
+          (format === "post" || format === "reel" || format === "story")) {
         return { source, format, slug };
       }
-      if (source === "facebook" && params.utm_medium === "paid_social" && format === "ad") {
+      if ((source === "facebook" || source === "instagram") && params.utm_medium === "paid_social" && format === "ad") {
         return { source, format, slug };
       }
     }

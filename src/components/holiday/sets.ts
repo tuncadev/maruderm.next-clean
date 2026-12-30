@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 import type { HolidaySet } from "@/lib/holidaySets";
+import photo5814 from "./assets/5814.webp";
+import photo5815 from "./assets/5815.webp";
 import photo5803 from "./assets/5803.webp";
 import photo5810 from "./assets/5810.webp";
 import photo5823 from "./assets/5823.webp";
@@ -27,6 +29,8 @@ import photo6034 from "./assets/6034.webp";
 
 // Alpha bounds in a 1000-unit square, independent of the source resolution.
 export const products = {
+  5814: { photo: photo5814, bounds: [349, 31, 302, 938] },
+  5815: { photo: photo5815, bounds: [375, 18, 250, 964] },
   5803: { photo: photo5803, bounds: [81, 132, 838, 737] },
   5810: { photo: photo5810, bounds: [81, 187, 838, 626] },
   5823: { photo: photo5823, bounds: [330, 79, 340, 841] },
